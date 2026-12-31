@@ -28,7 +28,8 @@
     #appShell{display:none;padding-bottom:64px}
     header{position:sticky;top:0;z-index:40;background:var(--bg2);border-bottom:1px solid var(--border);padding:12px 16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
     .net-dot{width:9px;height:9px;border-radius:50%;display:inline-block;background:var(--ok);margin-right:6px}
-    nav{display:flex;overflow-x:auto;gap:6px;padding:10px 14px;background:var(--bg2);border-bottom:1px solid var(--border)}
+    nav{display:flex;overflow-x:auto;gap:6px;padding:10px 14px;background:var(--bg2);border-bottom:1px solid var(--border);scrollbar-width:none}
+    nav::-webkit-scrollbar{display:none}
     nav button{white-space:nowrap;background:transparent;color:var(--muted);border:1px solid transparent;padding:7px 12px;border-radius:9px;cursor:pointer;font-weight:600;font-size:.84rem}
     nav button.active{color:#fff;background:var(--pri);border-color:var(--pri)}
     main{max-width:1160px;margin:16px auto;padding:0 14px}
@@ -43,10 +44,10 @@
     input,textarea,select{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin:6px 0 10px;font-size:.92rem;outline:none}
     textarea{min-height:105px;resize:vertical}
     .row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
-    button.btn{background:var(--pri);color:#fff;border:none;border-radius:10px;padding:9px 14px;font-weight:700;cursor:pointer;font-size:.86rem}
-    button.sec{background:transparent;color:var(--text);border:1px solid var(--border)}
+    button.btn,label.btn{background:var(--pri);color:#fff;border:none;border-radius:10px;padding:9px 14px;font-weight:700;cursor:pointer;font-size:.86rem;display:inline-flex;align-items:center;gap:6px}
+    button.sec,label.sec{background:transparent;color:var(--text);border:1px solid var(--border)}
     button.bad{background:var(--bad);color:#fff}
-    button.sm{padding:6px 10px;font-size:.8rem}
+    button.sm,label.sm{padding:6px 10px;font-size:.8rem}
     .box{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:12px;margin-top:10px;font-size:.88rem}
     .pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:.74rem;font-weight:700}
     .ok{background:rgba(16,185,129,.16);color:var(--ok)} .warn{background:rgba(245,158,11,.16);color:var(--warn)} .bad{background:rgba(239,68,68,.16);color:var(--bad)}
@@ -148,7 +149,7 @@
           <button class="btn sec sm" onclick="closePanel()">✕</button>
         </div>
       </div>
-      <textarea id="aiIn" placeholder="Describe what you feel or paste a suspicious link/log (e.g. 'I got a weird OTP link', 'check my headers', 'hide my passwords')..."></textarea>
+      <textarea id="aiIn" placeholder="Describe what you feel or paste a suspicious link/log..."></textarea>
       <div class="row">
         <button class="btn" id="aiAnalyzeBtn">Understand & Analyze</button>
         <button class="btn sec" id="aiDemoBtn">Sample Threat</button>
@@ -218,7 +219,7 @@
           <button class="btn sec sm" onclick="closePanel()">✕</button>
         </div>
       </div>
-      <textarea id="hdrIn" class="mono" placeholder="Paste HTTP response headers (Content-Security-Policy, Strict-Transport-Security, X-Frame-Options...)"></textarea>
+      <textarea id="hdrIn" class="mono" placeholder="Paste HTTP response headers..."></textarea>
       <div class="row">
         <button class="btn" id="hdrAuditBtn">Audit Headers</button>
         <button class="btn sec" id="hdrSampleBtn">Load Sample</button>
@@ -286,7 +287,9 @@
         </div>
         <div class="box" style="margin:0">
           <input id="admCode" type="password" placeholder="Admin Passcode (ADMIN-SHIELD-2026)" />
-          <button class="btn" id="admView">View Login Audit</button>
+          <div class="row" id="admActions">
+            <button class="btn" id="admView">View Login Audit</button>
+          </div>
           <table><thead><tr><th>Time</th><th>User</th><th>Method</th><th>Status</th></tr></thead><tbody id="admRows"></tbody></table>
         </div>
       </div>
@@ -345,7 +348,8 @@ document.getElementById('appLang').onchange=e=>applyLang(e.target.value);
 
 function openTab(t){
   document.querySelectorAll('#nav button,.panel').forEach(e=>e.classList.remove('active'));
-  document.querySelector(`#nav button[data-t="${t}"]`)?.classList.add('active');
+  const btn=document.querySelector(`#nav button[data-t="${t}"]`);
+  if(btn){btn.classList.add('active');btn.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})}
   const el=document.getElementById(t);if(el)el.classList.add('active');
 }
 function closePanel(){openTab('dash')}
@@ -356,6 +360,7 @@ function addTL(msg){const tl=rd(K.timeline,[]);tl.unshift(`[${new Date().toLocal
 function renderTL(){const tl=rd(K.timeline,[]);document.getElementById('timelineBox').innerHTML=tl.length?tl.map(x=>`<div class="mono" style="font-size:.8rem;padding:4px 0;border-bottom:1px solid var(--border)">${esc(x)}</div>`).join(''):'Timeline empty.'}
 
 async function sha256(v){const b=await crypto.subtle.digest('SHA-256',typeof v==='string'?new TextEncoder().encode(v):v);return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('')}
+function safeRegex(pat){try{return new RegExp(pat,'i')}catch{return null}}
 function logAudit(user,method,status){const a=rd(K.audit,[]);a.unshift({time:new Date().toLocaleTimeString(),user,method,status});wr(K.audit,a.slice(0,100))}
 function bumpStat(threat=false){const s=rd(K.stats,{scans:0,threats:0,quiz:0});s.scans++;if(threat)s.threats++;wr(K.stats,s);renderStats()}
 function renderStats(){const s=rd(K.stats,{scans:0,threats:0,quiz:0});document.getElementById('mScans').textContent=s.scans;document.getElementById('mThreats').textContent=s.threats;document.getElementById('mQuiz').textContent=s.quiz+'%';document.getElementById('mRulesCount').textContent=getRules().length}
@@ -406,7 +411,11 @@ const BASE_RULES=[
   ['XMRig','Malware','High','xmrig|stratum\\+tcp','Block pools & monitor CPU'],
   ['Punycode Spoof','Edge Case','High','xn--[a-z0-9-]+','Verify IDN domains']
 ];
-function getRules(){const custom=rd(K.rules,[]);return [...BASE_RULES,...custom]}
+function getRules(){return [...BASE_RULES,...rd(K.rules,[])]}
+function scanWithSafeRules(text){
+  const src=String(text||'');
+  return getRules().filter(r=>{const rx=safeRegex(r[3]);return rx?rx.test(src):src.toLowerCase().includes(String(r[3]||'').toLowerCase())});
+}
 function renderRules(){document.getElementById('sigRows').innerHTML=getRules().map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td><span class="pill ${r[2]==='Critical'?'bad':'warn'}">${esc(r[2])}</span></td><td>${esc(r[4])}</td></tr>`).join('');renderStats()}
 document.getElementById('addRuleBtn').onclick=()=>{
   const n=document.getElementById('ruleName').value.trim(),p=document.getElementById('rulePattern').value.trim();
@@ -422,7 +431,7 @@ document.getElementById('aiAnalyzeBtn').onclick=()=>{
   if(tl.includes('password')||tl.includes('vault')||tl.includes('passkey')){intent='Credential Protection';targetTab='vault'}
   else if(tl.includes('header')||tl.includes('csp')){intent='Header Hardening';targetTab='headers'}
   else if(tl.includes('dark')||tl.includes('leak')||tl.includes('breach')){intent='Breach OSINT';targetTab='servers'}
-  const hits=getRules().filter(r=>new RegExp(r[3],'i').test(t));
+  const hits=scanWithSafeRules(t);
   const sc=Math.min(100,hits.length*35+(/http:\/\//i.test(t)?20:0)+(/(otp|pin|urgent|verify)/i.test(t)?20:0));
   bumpStat(sc>=30);addTL(`AI Intent (${intent}): risk ${sc}/100`);
   document.getElementById('aiOut').innerHTML=`<span class="pill ${sc>=60?'bad':sc>=30?'warn':'ok'}">Risk ${sc}/100</span> <b>Intent:</b> ${esc(intent)}<br><button class="btn sec sm" style="margin-top:8px" onclick="openTab('${targetTab}')">Open Recommended Module →</button>`;
@@ -433,10 +442,10 @@ const gq=()=>document.getElementById('gQuery').value.trim();
 document.getElementById('gRun').onclick=()=>{if(gq())window.open('https://www.google.com/search?q='+encodeURIComponent(gq()),'_blank','noopener,noreferrer')};
 document.getElementById('gScamRun').onclick=()=>{if(gq())window.open('https://www.google.com/search?q='+encodeURIComponent(gq()+' scam OR phishing'),'_blank','noopener,noreferrer')};
 document.getElementById('gVtRun').onclick=()=>{if(gq())window.open('https://www.virustotal.com/gui/search/'+encodeURIComponent(gq()),'_blank','noopener,noreferrer')};
-document.getElementById('dwCheck').onclick=async()=>{const q=document.getElementById('dwQuery').value.trim(),px=document.getElementById('dwProxy').value.trim();if(!q)return;if(px){try{const r=await fetch(`${px.replace(/\/$/,'')}/breach-check`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({indicator:q})});document.getElementById('dwOut').innerHTML=`<span class="pill ok">Worker ${r.status}</span> Checked ${esc(q)}`;return}catch{}}const h=await sha256(q.toLowerCase());document.getElementById('dwOut').innerHTML=`<span class="pill warn">OSINT</span> SHA-256 prefix: <span class="mono">${h.slice(0,16)}…</span>`};
+document.getElementById('dwCheck').onclick=async()=>{const q=document.getElementById('dwQuery').value.trim(),px=(document.getElementById('dwProxy').value.trim()||localStorage.getItem('v7_worker')||'').replace(/\/$/,'');if(!q)return;if(px){try{const r=await fetch(`${px}/breach-check`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({indicator:q})});document.getElementById('dwOut').innerHTML=`<span class="pill ok">Worker ${r.status}</span> Checked ${esc(q)}`;return}catch{}}const h=await sha256(q.toLowerCase());document.getElementById('dwOut').innerHTML=`<span class="pill warn">OSINT</span> SHA-256 prefix: <span class="mono">${h.slice(0,16)}…</span>`};
 document.getElementById('dwPasteDork').onclick=()=>{const q=document.getElementById('dwQuery').value.trim();if(q)window.open('https://www.google.com/search?q='+encodeURIComponent(`site:pastebin.com "${q}"`),'_blank','noopener,noreferrer')};
 
-document.getElementById('malRun').onclick=async()=>{const f=document.getElementById('malFile').files[0];let t=document.getElementById('malIn').value,hash='';if(f){const b=await f.arrayBuffer();hash=await sha256(b);const s=new TextDecoder('utf-8',{fatal:false}).decode(b.slice(0,65536));if(!/[\x00-\x08\x0E-\x1F]/.test(s))t+='\n'+s}const hits=getRules().filter(r=>new RegExp(r[3],'i').test(t));bumpStat(hits.length>0);addTL(`Malware scan: ${hits.length} hits`);document.getElementById('malOut').innerHTML=`<span class="pill ${hits.length?'bad':'ok'}">${hits.length} hits</span> ${hash?`<div class="mono" style="font-size:.75rem">SHA-256: ${hash}</div>`:''}`};
+document.getElementById('malRun').onclick=async()=>{const f=document.getElementById('malFile').files[0];let t=document.getElementById('malIn').value,hash='';if(f){const b=await f.arrayBuffer();hash=await sha256(b);const s=new TextDecoder('utf-8',{fatal:false}).decode(b.slice(0,65536));if(!/[\x00-\x08\x0E-\x1F]/.test(s))t+='\n'+s}const hits=scanWithSafeRules(t);bumpStat(hits.length>0);addTL(`Malware scan: ${hits.length} hits`);document.getElementById('malOut').innerHTML=`<span class="pill ${hits.length?'bad':'ok'}">${hits.length} hits</span> ${hash?`<div class="mono" style="font-size:.75rem">SHA-256: ${hash}</div>`:''}`};
 
 document.getElementById('hdrSampleBtn').onclick=()=>{document.getElementById('hdrIn').value='Strict-Transport-Security: max-age=31536000\nX-Content-Type-Options: nosniff';document.getElementById('hdrAuditBtn').click()};
 document.getElementById('hdrAuditBtn').onclick=()=>{
@@ -471,111 +480,33 @@ document.getElementById('accentSel').onchange=e=>{const p=rd(K.pref,{accent:'blu
 document.getElementById('compactChk').onchange=e=>{const p=rd(K.pref,{accent:'blue',compact:false});p.compact=e.target.checked;wr(K.pref,p);renderPref()};
 document.getElementById('resetPrefBtn').onclick=()=>{localStorage.removeItem(K.pref);renderPref()};
 
-applyLang(rd(K.lang,'en'));renderPref();
-const ex=rd(K.sess,null);if(ex&&Date.now()-ex.at<18e5)enterApp(ex.user,ex.method);
-</script>
-</body>
-</html>
-// === UPDATE 1: Crash-Proof Regex, Passkey Login & Audit Export ===
-function safeRegex(pat) {
-  try { return new RegExp(pat, "i"); } catch { return null; }
+// Update 1: Passkey Login + JSON Backup
+async function loginWithPasskey(){
+  const credId=localStorage.getItem('v7_pk');
+  if(!window.PublicKeyCredential||!credId)return alert('No registered Passkey found on this device.');
+  try{const assertion=await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),userVerification:'preferred',timeout:60000}});if(assertion)enterApp('passkey-user','Passkey')}catch(e){alert('Passkey sign-in failed: '+e.message)}
+}
+function exportShieldBackup(){
+  const payload={exportedAt:new Date().toISOString(),audit:rd(K.audit,[]),vault:rd(K.vault,[]),rules:rd(K.rules,[]),stats:rd(K.stats,{})};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='cyber-defence-backup.json';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1500);
 }
 
-// 1) Crash-proof rule matcher (overrides/wraps risky matching safely)
-function scanWithSafeRules(text) {
-  const src = String(text || "");
-  return getRules().filter((r) => {
-    const rx = safeRegex(r[3]);
-    return rx ? rx.test(src) : src.toLowerCase().includes(String(r[3] || "").toLowerCase());
-  });
-}
-
-// 2) Real Passkey Sign-In (WebAuthn assertion)
-async function loginWithPasskey() {
-  const credId = localStorage.getItem("v7_pk");
-  if (!window.PublicKeyCredential || !credId) return alert("No registered Passkey found on this device.");
-  try {
-    const assertion = await navigator.credentials.get({
-      publicKey: {
-        challenge: crypto.getRandomValues(new Uint8Array(32)),
-        userVerification: "preferred",
-        timeout: 60000
-      }
-    });
-    if (assertion) {
-      enterApp("passkey-user", "Passkey");
-    }
-  } catch (e) {
-    alert("Passkey sign-in failed: " + e.message);
+// Update 2 & 3: OTP UI + Worker Test + JSON Restore
+(function wireUpdates(){
+  const gate=document.querySelector('#authGate .auth-card');
+  if(gate&&!document.getElementById('passkeyLoginBtn')){
+    const pkBtn=document.createElement('button');
+    pkBtn.id='passkeyLoginBtn';pkBtn.className='btn sec';pkBtn.style.width='100%';pkBtn.style.marginTop='6px';
+    pkBtn.textContent='🔑 Sign in with Passkey';pkBtn.onclick=loginWithPasskey;
+    gate.insertBefore(pkBtn,document.getElementById('gateMsg'));
   }
-}
-
-// 3) Safe CSV export for Admin Audit + JSON Backup
-function exportShieldBackup() {
-  const payload = {
-    exportedAt: new Date().toISOString(),
-    audit: rd(K.audit, []),
-    vault: rd(K.vault, []),
-    rules: rd(K.rules, []),
-    stats: rd(K.stats, {})
-  };
-  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "cyber-defence-backup.json";
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
-}
-
-// Auto-wire Passkey login button on authGate if present
-(function wireUpdate1() {
-  const gate = document.querySelector("#authGate .auth-card");
-  if (gate && !document.getElementById("passkeyLoginBtn")) {
-    const btn = document.createElement("button");
-    btn.id = "passkeyLoginBtn";
-    btn.className = "btn sec";
-    btn.style.width = "100%";
-    btn.style.marginTop = "6px";
-    btn.textContent = "🔑 Sign in with Passkey";
-    btn.onclick = loginWithPasskey;
-    gate.insertBefore(btn, document.getElementById("gateMsg"));
-  }
-  const admView = document.getElementById("admView");
-  if (admView && admView.parentElement && !document.getElementById("backupJsonBtn")) {
-    const b = document.createElement("button");
-    b.id = "backupJsonBtn";
-    b.className = "btn sec sm";
-    b.style.marginLeft = "6px";
-    b.textContent = "Backup JSON";
-    b.onclick = exportShieldBackup;
-    admView.parentElement.appendChild(b);
-  }
-})();
-
-// === UPDATE 2: OTP UI + Worker Test | UPDATE 3: JSON Restore | Mobile Nav Auto-Scroll ===
-(function wireAllThreeUpdates() {
-  // 1) MOBILE NAV AUTO-SCROLL FIX
-  const origOpenTab = window.openTab;
-  if (typeof origOpenTab === "function") {
-    window.openTab = function (t) {
-      origOpenTab(t);
-      const activeBtn = document.querySelector(`#nav button[data-t="${t}"]`);
-      if (activeBtn && typeof activeBtn.scrollIntoView === "function") {
-        activeBtn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-      }
-    };
-  }
-
-  // 2) EMAIL / PHONE OTP UI & WORKER TEST (Auth Gate)
-  const gateCard = document.querySelector("#authGate .auth-card");
-  if (gateCard && !document.getElementById("otpBoxV7")) {
-    const otpBox = document.createElement("div");
-    otpBox.id = "otpBoxV7";
-    otpBox.className = "box";
-    otpBox.style.marginTop = "12px";
-    otpBox.innerHTML = `
+  if(gate&&!document.getElementById('otpBoxV7')){
+    const otpBox=document.createElement('div');otpBox.id='otpBoxV7';otpBox.className='box';otpBox.style.marginTop='12px';
+    otpBox.innerHTML=`
       <div style="font-weight:700;font-size:.86rem;margin-bottom:6px;">📲 Email / Phone OTP & Worker Test</div>
-      <input id="u2WorkerUrl" class="mono" placeholder="Worker URL (https://...workers.dev) — optional" value="${esc(localStorage.getItem('v7_worker') || '')}" />
+      <input id="u2WorkerUrl" class="mono" placeholder="Worker URL (https://...workers.dev) — optional" value="${esc(localStorage.getItem('v7_worker')||'')}" />
       <div class="row" style="margin:4px 0">
         <button type="button" class="btn sm" id="u2SendOtpBtn" style="flex:1">Send OTP</button>
         <button type="button" class="btn sec sm" id="u2TestWorkerBtn" style="flex:1">Test Worker</button>
@@ -586,99 +517,50 @@ function exportShieldBackup() {
       </div>
       <div id="u2OtpMsg" class="mono" style="font-size:.76rem;color:var(--muted);margin-top:4px;"></div>
     `;
-    gateCard.appendChild(otpBox);
-
-    let pendingOtp = null;
-    const msgEl = document.getElementById("u2OtpMsg");
-    const getWorker = () => {
-      const u = document.getElementById("u2WorkerUrl").value.trim().replace(/\/$/, "");
-      if (u) localStorage.setItem("v7_worker", u);
-      return u;
+    gate.appendChild(otpBox);
+    let pendingOtp=null;
+    const msgEl=document.getElementById('u2OtpMsg');
+    const getWorker=()=>{const u=document.getElementById('u2WorkerUrl').value.trim().replace(/\/$/,'');if(u)localStorage.setItem('v7_worker',u);return u};
+    document.getElementById('u2TestWorkerBtn').onclick=async()=>{
+      const w=getWorker();if(!w){msgEl.textContent='Worker URL empty (Demo OTP mode active).';return}
+      msgEl.textContent='Testing Worker...';
+      try{const r=await fetch(`${w}/breach-check`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({indicator:'test@example.com'})});msgEl.textContent=`Worker reachable (HTTP ${r.status})`}catch(e){msgEl.textContent='Worker unreachable: '+e.message}
     };
-
-    document.getElementById("u2TestWorkerBtn").onclick = async () => {
-      const w = getWorker();
-      if (!w) { msgEl.textContent = "Worker URL empty (Demo OTP mode active)."; return; }
-      msgEl.textContent = "Testing Worker...";
-      try {
-        const r = await fetch(`${w}/breach-check`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ indicator: "test@example.com" })
-        });
-        msgEl.textContent = `Worker reachable (HTTP ${r.status})`;
-      } catch (e) {
-        msgEl.textContent = `Worker unreachable: ${e.message}`;
-      }
+    document.getElementById('u2SendOtpBtn').onclick=async()=>{
+      const target=document.getElementById('authEmail').value.trim();if(!target){msgEl.textContent='Enter email/phone above first.';return}
+      const code=String(Math.floor(100000+Math.random()*900000));pendingOtp={target,code,exp:Date.now()+180000,used:false};
+      const w=getWorker();
+      if(w){try{const r=await fetch(`${w}/send-otp`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({target,otp:code})});msgEl.textContent=r.ok?`Real OTP sent to ${target}`:`Worker error (${r.status}). Demo OTP: ${code}`;return}catch{msgEl.textContent=`Offline/Error. Demo OTP: ${code}`;return}}
+      msgEl.textContent=`Demo OTP (no Worker): ${code}`;
     };
-
-    document.getElementById("u2SendOtpBtn").onclick = async () => {
-      const target = document.getElementById("authEmail").value.trim();
-      if (!target) { msgEl.textContent = "Enter email/phone in the box above first."; return; }
-      const code = String(Math.floor(100000 + Math.random() * 900000));
-      pendingOtp = { target, code, exp: Date.now() + 180000, used: false };
-      const w = getWorker();
-      if (w) {
-        try {
-          const r = await fetch(`${w}/send-otp`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ target, otp: code })
-          });
-          msgEl.textContent = r.ok ? `Real OTP sent to ${target}` : `Worker error (${r.status}). Demo OTP: ${code}`;
-          return;
-        } catch {
-          msgEl.textContent = `Offline/Error. Demo OTP: ${code}`;
-          return;
-        }
-      }
-      msgEl.textContent = `Demo OTP (no Worker): ${code}`;
-    };
-
-    document.getElementById("u2VerifyOtpBtn").onclick = () => {
-      const val = document.getElementById("u2OtpInput").value.trim();
-      if (!pendingOtp || pendingOtp.used || Date.now() > pendingOtp.exp) {
-        msgEl.textContent = "OTP expired or not requested.";
-        return;
-      }
-      if (val !== pendingOtp.code) {
-        msgEl.textContent = "Incorrect OTP.";
-        return;
-      }
-      pendingOtp.used = true;
-      msgEl.textContent = "OTP Verified!";
-      if (typeof enterApp === "function") enterApp(pendingOtp.target, "OTP");
+    document.getElementById('u2VerifyOtpBtn').onclick=()=>{
+      const val=document.getElementById('u2OtpInput').value.trim();
+      if(!pendingOtp||pendingOtp.used||Date.now()>pendingOtp.exp){msgEl.textContent='OTP expired or not requested.';return}
+      if(val!==pendingOtp.code){msgEl.textContent='Incorrect OTP.';return}
+      pendingOtp.used=true;msgEl.textContent='OTP Verified!';enterApp(pendingOtp.target,'OTP');
     };
   }
-
-  // 3) JSON RESTORE BUTTON (Admin Audit / Vault Panel)
-  const admView = document.getElementById("admView");
-  if (admView && admView.parentElement && !document.getElementById("restoreJsonLabel")) {
-    const label = document.createElement("label");
-    label.id = "restoreJsonLabel";
-    label.className = "btn sec sm";
-    label.style.marginLeft = "6px";
-    label.style.cursor = "pointer";
-    label.innerHTML = `Restore JSON <input id="u3RestoreInput" type="file" accept="application/json" style="display:none" />`;
-    admView.parentElement.appendChild(label);
-
-    document.getElementById("u3RestoreInput").onchange = async (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      try {
-        const data = JSON.parse(await file.text());
-        if (Array.isArray(data.audit)) wr(K.audit, data.audit);
-        if (Array.isArray(data.vault)) wr(K.vault, data.vault);
-        if (Array.isArray(data.rules)) wr(K.rules, data.rules);
-        if (data.stats && typeof data.stats === "object") wr(K.stats, data.stats);
-        if (typeof renderRules === "function") renderRules();
-        if (typeof renderStats === "function") renderStats();
-        alert("Backup JSON restored successfully!");
-      } catch (err) {
-        alert("Invalid JSON backup file: " + err.message);
-      } finally {
-        e.target.value = "";
-      }
+  const admActions=document.getElementById('admActions');
+  if(admActions&&!document.getElementById('backupJsonBtn')){
+    const b=document.createElement('button');b.id='backupJsonBtn';b.type='button';b.className='btn sec sm';b.textContent='Backup JSON';b.onclick=exportShieldBackup;
+    const lbl=document.createElement('label');lbl.className='btn sec sm';lbl.style.cursor='pointer';lbl.innerHTML=`Restore JSON <input id="u3RestoreInput" type="file" accept="application/json" style="display:none" />`;
+    admActions.appendChild(b);admActions.appendChild(lbl);
+    document.getElementById('u3RestoreInput').onchange=async e=>{
+      const file=e.target.files[0];if(!file)return;
+      try{
+        const data=JSON.parse(await file.text());
+        if(Array.isArray(data.audit))wr(K.audit,data.audit);
+        if(Array.isArray(data.vault))wr(K.vault,data.vault);
+        if(Array.isArray(data.rules))wr(K.rules,data.rules);
+        if(data.stats&&typeof data.stats==='object')wr(K.stats,data.stats);
+        renderRules();renderStats();alert('Backup JSON restored successfully!');
+      }catch(err){alert('Invalid JSON backup file: '+err.message)}finally{e.target.value=''}
     };
   }
 })();
+
+applyLang(rd(K.lang,'en'));renderPref();
+const ex=rd(K.sess,null);if(ex&&Date.now()-ex.at<18e5)enterApp(ex.user,ex.method);
+</script>
+</body>
+</html>
