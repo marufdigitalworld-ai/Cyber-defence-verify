@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="bn" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1020" />
+  <link rel="manifest" href="manifest.json" />
+  <title>Shurokkha Shield Pro v15.0 — All-in-One Master</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+  <style>
+    :root {
+      --bg: #0b1020; --surface: #111827; --sub-surface: #182235;
+      --text: #f3f4f6; --muted: #9ca3af; --border: #263248;
+      --primary: #38bdf8; --primary-fg: #06131e;
+      --success: #22c55e; --warning: #f59e0b; --error: #ef4444;
+    }
+    [data-theme="light"] {
+      --bg: #f4f7fb; --surface: #ffffff; --sub-surface: #eef2f7;
+      --text: #0f172a; --muted: #475569; --border: #cbd5e1;
+      --primary: #0284c7; --primary-fg: #ffffff;
+      --success: #16a34a; --warning: #d97706; --error: #dc2626;
+    }
+    body { background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, sans-serif; }
+    .card { background: var(--surface); border: 1px solid var(--border); }
+    .sub { background: var(--sub-surface); border: 1px solid var(--border); }
+    .btn-p { background: var(--primary); color: var(--primary-fg); }
+    .btn-s { background: var(--sub-surface); color: var(--text); border: 1px solid var(--border); }
+    .badge-safe { background: rgba(34,197,94,.16); color: var(--success); border: 1px solid rgba(34,197,94,.35); }
+    .badge-warn { background: rgba(245,158,11,.16); color: var(--warning); border: 1px solid rgba(245,158,11,.35); }
+    .badge-danger { background: rgba(239,68,68,.16); color: var(--error); border: 1px solid rgba(239,68,68,.35); }
+    .badge-info { background: rgba(56,189,248,.16); color: var(--primary); border: 1px solid rgba(56,189,248,.35); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; overflow-x: auto; }
+    .diff-add { background: rgba(34,197,94,.14); color: var(--success); }
+    .diff-del { background: rgba(239,68,68,.14); color: var(--error); }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+  <div id="toast" class="fixed bottom-4 right-4 z-50 hidden max-w-sm rounded-lg px-4 py-2.5 text-xs font-medium shadow-lg card"></div>
+
+  <!-- AUTH GATE -->
+  <section id="auth-gate" class="min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-2xl card rounded-2xl p-6 space-y-4 shadow-xl">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1020'/%3E%3Cpath d='M32 10l18 7v14c0 12-7.6 20.5-18 24-10.4-3.5-18-12-18-24V17l18-7z' fill='%2338bdf8'/%3E%3C/svg%3E" alt="Logo" class="w-11 h-11 rounded-xl shrink-0" />
+          <div>
+            <span class="badge-info px-2.5 py-0.5 rounded-full text-xs font-semibold">Shurokkha Shield Pro v15.0 · SINGLE-FILE</span>
+            <h1 id="auth-title" class="text-xl font-bold mt-1">সুরক্ষা শিল্ড প্রো — OTP ও প্রবেশ</h1>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <select id="auth-lang-select" aria-label="Language" class="sub rounded-lg px-2.5 py-1.5 text-xs font-semibold">
+            <option value="bn">বাংলা (BN)</option>
+            <option value="en">English (EN)</option>
+            <option value="hi">हिन्दी (HI)</option>
+            <option value="ar">العربية (AR)</option>
+            <option value="es">Español (ES)</option>
+            <option value="fr">Français (FR)</option>
+            <option value="pt">Português (PT)</option>
+            <option value="de">Deutsch (DE)</option>
+            <option value="ja">日本語 (JA)</option>
+            <option value="zh">中文 (ZH)</option>
+          </select>
+          <button id="auth-theme-btn" type="button" class="btn-s rounded-lg px-2.5 py-1.5 text-xs font-semibold">☀️ Light</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-xs">
+        <button id="tab-otp-email" type="button" class="btn-p rounded-lg py-2 font-semibold">✉️ Gmail OTP</button>
+        <button id="tab-otp-mobile" type="button" class="btn-s rounded-lg py-2 font-semibold">📱 Mobile OTP</button>
+        <button id="tab-otp-fb" type="button" class="btn-s rounded-lg py-2 font-semibold">📘 Facebook</button>
+        <button id="tab-otp-local" type="button" class="btn-s rounded-lg py-2 font-semibold">🔑 Local PIN</button>
+      </div>
+
+      <div id="otp-box" class="space-y-3">
+        <div>
+          <label id="otp-label" for="otp-target" class="block text-xs font-medium mb-1">Gmail / Email Address</label>
+          <div class="flex flex-wrap sm:flex-nowrap gap-2">
+            <input id="otp-target" type="text" placeholder="name@gmail.com" class="flex-1 rounded-lg px-3 py-2 text-sm sub" />
+            <button id="send-otp-btn" type="button" class="btn-p rounded-lg px-3 py-2 text-xs font-semibold shrink-0">Send OTP</button>
+            <button id="resend-otp-btn" type="button" disabled class="btn-s rounded-lg px-2.5 py-2 text-xs font-semibold shrink-0 opacity-60">Resend</button>
+          </div>
+        </div>
+
+        <details class="sub rounded-xl p-3 text-xs">
+          <summary class="cursor-pointer font-semibold">⚙️ রিয়েল Gmail/SMS/Facebook কেন সরাসরি যায় না? (Worker / OAuth সেটিংস)</summary>
+          <div class="mt-2.5 space-y-2">
+            <p class="text-[var(--muted)]">শুধু HTML ফাইলে সরাসরি Google/SMS/Meta API কল করা যায় না। নিচে Cloudflare Worker URL দিলে Gmail OTP পাঠানো যাবে; না থাকলে Local Demo OTP ও Mailto Draft দিয়ে সাথে সাথে ঢুকতে পারবেন।</p>
+            <input id="otp-webhook-url" type="text" placeholder="https://shurokkha-otp.<subdomain>.workers.dev" class="w-full rounded-lg px-2.5 py-1.5 mono card" />
+            <input id="fb-app-id" type="text" placeholder="Optional Facebook App ID (OAuth redirect)" class="w-full rounded-lg px-2.5 py-1.5 mono card" />
+            <div class="flex flex-wrap gap-2">
+              <button id="save-webhook-btn" type="button" class="btn-s rounded-lg px-2.5 py-1 font-semibold">Save</button>
+              <button id="clear-webhook-btn" type="button" class="btn-s rounded-lg px-2.5 py-1 font-semibold">Clear</button>
+              <a id="mailto-otp-link" href="#" class="btn-s rounded-lg px-2.5 py-1 font-semibold">📧 Mailto Draft</a>
+              <button id="fb-oauth-btn" type="button" class="btn-s rounded-lg px-2.5 py-1 font-semibold">📘 FB OAuth Test</button>
+            </div>
+          </div>
+        </details>
+
+        <div id="otp-status" class="hidden flex justify-between text-[11px] text-[var(--muted)]">
+          <span>TTL: <strong id="otp-ttl">03:00</strong></span>
+          <span>Attempts: <strong id="otp-att">0</strong>/5</span>
+        </div>
+
+        <div id="otp-demo" class="hidden badge-info rounded-lg px-3 py-2 text-xs flex items-center justify-between gap-2">
+          <span>Local Demo OTP: <strong id="otp-code-val" class="mono"></strong></span>
+          <button id="autofill-otp-btn" type="button" class="btn-s rounded px-2 py-0.5 text-xs font-semibold">Auto-Fill</button>
+        </div>
+
+        <div id="otp-verify-box" class="hidden flex gap-2">
+          <input id="otp-input" type="text" maxlength="6" inputmode="numeric" placeholder="6-digit OTP" class="flex-1 rounded-lg px-3 py-2 text-sm mono sub" />
+          <button id="verify-otp-btn" type="button" class="btn-p rounded-lg px-4 py-2 text-xs font-semibold">Verify & Enter</button>
+        </div>
+      </div>
+
+      <div id="fb-box" class="hidden sub rounded-xl p-4 space-y-3 text-xs">
+        <div class="font-semibold">Facebook Login Mode</div>
+        <p class="text-[var(--muted)]">Live Facebook OAuth-এর জন্য HTTPS হোস্টিং ও Meta App ID লাগে। লোকাল/অফলাইন টেস্টিংয়ের জন্য নিচের বাটনে চাপুন।</p>
+        <div class="flex flex-wrap gap-2">
+          <button id="fb-demo-login-btn" type="button" class="btn-p rounded-lg px-4 py-2 font-semibold">📘 Continue as FB Demo User</button>
+          <button id="fb-launch-oauth-btn" type="button" class="btn-s rounded-lg px-4 py-2 font-semibold">Open Meta OAuth URL</button>
+        </div>
+      </div>
+
+      <form id="local-auth-form" class="hidden space-y-3" novalidate>
+        <input id="local-user" type="text" placeholder="Username / Email" class="w-full rounded-lg px-3 py-2 text-sm sub" />
+        <input id="local-pin" type="password" placeholder="PIN (min 4 chars)" class="w-full rounded-lg px-3 py-2 text-sm sub" />
+        <button type="submit" class="w-full btn-p rounded-lg py-2.5 text-sm font-semibold">Create / Enter</button>
+      </form>
+
+      <div id="auth-err" class="hidden badge-danger rounded-lg px-3 py-2 text-xs"></div>
+
+      <div id="saved-profile" class="hidden sub rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div><span class="text-[var(--muted)]">Saved Profile:</span> <strong id="saved-profile-name"></strong></div>
+        <div class="flex gap-1.5">
+          <button id="quick-enter-btn" type="button" class="btn-p rounded-lg px-3 py-1 font-semibold">Quick Enter</button>
+          <button id="forget-profile-btn" type="button" class="btn-s rounded-lg px-2.5 py-1">Forget</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APP SHELL -->
+  <div id="app-shell" class="hidden min-h-screen flex flex-col">
+    <header class="sticky top-0 z-30 card border-b">
+      <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="font-bold text-base">🛡️ Shurokkha Shield Pro v15.0</span>
+          <span class="badge-safe px-2 py-0.5 rounded-full text-xs" id="pwa-status">PWA Ready</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span class="badge-info px-2.5 py-1 rounded-full font-semibold" id="user-badge">User</span>
+          <select id="app-lang-select" aria-label="App Language" class="sub rounded-lg px-2.5 py-1.5 font-semibold">
+            <option value="bn">বাংলা (BN)</option>
+            <option value="en">English (EN)</option>
+            <option value="hi">हिन्दी (HI)</option>
+            <option value="ar">العربية (AR)</option>
+            <option value="es">Español (ES)</option>
+            <option value="fr">Français (FR)</option>
+            <option value="pt">Português (PT)</option>
+            <option value="de">Deutsch (DE)</option>
+            <option value="ja">日本語 (JA)</option>
+            <option value="zh">中文 (ZH)</option>
+          </select>
+          <button id="theme-btn" type="button" class="btn-s rounded-lg px-2.5 py-1.5">☀️ Light</button>
+          <button id="logout-btn" type="button" class="badge-danger rounded-lg px-2.5 py-1.5 font-semibold">Logout</button>
+        </div>
+      </div>
+      <nav class="max-w-7xl mx-auto px-4 pb-2.5 flex flex-wrap gap-1.5 text-xs">
+        <button data-nav="overview" class="btn-p rounded-lg px-3 py-1.5 font-semibold">Overview</button>
+        <button data-nav="codefix" class="btn-s rounded-lg px-3 py-1.5 font-semibold">🛠️ Auditor & Diff</button>
+        <button data-nav="scan" class="btn-s rounded-lg px-3 py-1.5 font-semibold">🔍 Smart Scan</button>
+        <button data-nav="jwt" class="btn-s rounded-lg px-3 py-1.5 font-semibold">🎟️ JWT & Entropy</button>
+        <button data-nav="qr" class="btn-s rounded-lg px-3 py-1.5 font-semibold">📷 Camera QR</button>
+        <button data-nav="speech" class="btn-s rounded-lg px-3 py-1.5 font-semibold">🎤 Speech</button>
+        <button data-nav="prog" class="btn-s rounded-lg px-3 py-1.5 font-semibold">💻 Crypto & Codec</button>
+        <button data-nav="regex2fa" class="btn-s rounded-lg px-3 py-1.5 font-semibold">🧪 Regex & 2FA</button>
+        <button data-nav="headers" class="btn-s rounded-lg px-3 py-1.5 font-semibold">🧱 CSP & Notes</button>
+        <button data-nav="db" class="btn-s rounded-lg px-3 py-1.5 font-semibold">🗄️ Multi-User DB</button>
+        <button data-nav="deploy" class="btn-s rounded-lg px-3 py-1.5 font-semibold">☁️ Bundle Files</button>
+      </nav>
+    </header>
+
+    <main class="max-w-7xl w-full mx-auto px-4 py-6 flex-1 space-y-6">
+      <!-- OVERVIEW -->
+      <section id="sec-overview" class="space-y-4">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 text-xs">
+          <div class="card rounded-xl p-4"><div class="text-[var(--muted)]">Database</div><div class="text-lg font-bold mt-1">IndexedDB v15</div></div>
+          <div class="card rounded-xl p-4"><div class="text-[var(--muted)]">Total Scans</div><div id="ov-scans" class="text-lg font-bold mt-1">0</div></div>
+          <div class="card rounded-xl p-4"><div class="text-[var(--muted)]">Max Risk</div><div id="ov-max-risk" class="text-lg font-bold mt-1">0</div></div>
+          <div class="card rounded-xl p-4"><div class="text-[var(--muted)]">Audit Logs</div><div id="ov-audits" class="text-lg font-bold mt-1">0</div></div>
+        </div>
+        <div class="card rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div>
+            <h2 class="text-base font-bold">Shurokkha Shield Pro v15.0 — All-in-One Master</h2>
+            <p class="text-[var(--muted)] mt-1">10 languages (RTL), Gmail/Mobile/Facebook/PIN Auth, Auditor + LCS Diff, Smart Scan, JWT/Entropy, QR + History, Speech, WebCrypto/Codec, Regex, 2FA, CSP, Notes, Multi-User DB & Embedded Bundle Files.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="export-json-btn" type="button" class="btn-p rounded-lg px-3.5 py-2 font-semibold">JSON Backup</button>
+            <label class="btn-s rounded-lg px-3.5 py-2 font-semibold cursor-pointer">
+              JSON Restore <input id="import-json-file" type="file" accept="application/json" class="hidden" />
+            </label>
+            <button id="go-codefix-btn" type="button" class="btn-s rounded-lg px-3.5 py-2 font-semibold">Open Auditor →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- AUDITOR & DIFF -->
+      <section id="sec-codefix" class="hidden space-y-4 text-xs">
+        <div class="card rounded-2xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-base font-bold">🛠️ Universal Code Bug, Secret, Auto-Fix & LCS Diff</h2>
+            <div class="flex flex-wrap gap-1.5">
+              <select id="code-lang" class="sub rounded-lg px-2.5 py-1.5 font-semibold">
+                <option value="auto">Auto Detect</option><option value="js">JS/TS</option><option value="python">Python</option>
+                <option value="c">C/C++</option><option value="php">PHP</option><option value="sql">SQL</option><option value="env">ENV</option>
+              </select>
+              <label class="btn-s rounded-lg px-2.5 py-1.5 font-semibold cursor-pointer">Load <input id="code-file" type="file" class="hidden" /></label>
+              <button type="button" data-csample="multi" class="btn-s rounded-lg px-2.5 py-1.5">Sample: Code+Secret</button>
+              <button type="button" data-csample="py" class="btn-s rounded-lg px-2.5 py-1.5">Python</button>
+              <button type="button" data-csample="c" class="btn-s rounded-lg px-2.5 py-1.5">C/C++</button>
+            </div>
+          </div>
+          <textarea id="code-raw" rows="7" placeholder="Paste code, SQL, config, or secrets..." class="w-full rounded-xl p-3 mono sub"></textarea>
+          <div class="flex flex-wrap gap-2">
+            <button id="code-run-btn" type="button" class="btn-p rounded-lg px-4 py-2 font-semibold">Audit & Auto-Fix</button>
+            <button id="code-copy-fixed-btn" type="button" class="btn-s rounded-lg px-3.5 py-2 font-semibold">Copy Patched</button>
+            <button id="code-dl-fixed-btn" type="button" class="btn-s rounded-lg px-3.5 py-2 font-semibold">Download</button>
+          </div>
+          <div id="code-summary" class="hidden grid grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="sub rounded-xl p-3"><div class="text-[var(--muted)]">Language</div><div id="cs-lang" class="text-base font-bold mt-0.5">—</div></div>
+            <div class="sub rounded-xl p-3"><div class="text-[var(--muted)]">Bugs</div><div id="cs-bugs" class="text-base font-bold mt-0.5">0</div></div>
+            <div class="sub rounded-xl p-3"><div class="text-[var(--muted)]">Secrets</div><div id="cs-secrets" class="text-base font-bold mt-0.5">0</div></div>
+            <div class="sub rounded-xl p-3"><div class="text-[var(--muted)]">Risk</div><div id="cs-score" class="text-base font-bold mt-0.5">0/100</div></div>
+          </div>
+          <div id="code-issues" class="space-y-2"></div>
+          <div id="code-fixed-wrap" class="hidden grid lg:grid-cols-2 gap-3">
+            <div class="space-y-1.5"><div class="font-bold">✅ Patched Code</div><pre id="code-fixed-out" class="sub rounded-xl p-4 mono text-[var(--success)] whitespace-pre-wrap max-h-80 overflow-y-auto"></pre></div>
+            <div class="space-y-1.5"><div class="font-bold">🔀 LCS Diff</div><div id="code-diff-out" class="sub rounded-xl p-3 mono whitespace-pre-wrap max-h-80 overflow-y-auto space-y-0.5"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SMART SCAN -->
+      <section id="sec-scan" class="hidden space-y-4 text-xs">
+        <div class="card rounded-2xl p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-base font-bold">🔍 Smart Scanner (URL/Punycode/IP/SQLi/JWT)</h2>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-sample="normal" class="btn-s rounded-lg px-2.5 py-1">Normal</button>
+              <button type="button" data-sample="phish" class="btn-s rounded-lg px-2.5 py-1">Phishing</button>
+              <button type="button" data-sample="code" class="btn-s rounded-lg px-2.5 py-1">SQLi/RCE</button>
+            </div>
+          </div>
+          <textarea id="smart-input" rows="4" class="w-full rounded-lg p-3 mono sub"></textarea>
+          <button id="smart-scan-btn" type="button" class="btn-p rounded-lg px-4 py-2 font-semibold">Analyze</button>
+          <div id="smart-result" class="hidden sub rounded-xl p-4"></div>
+        </div>
+      </section>
+
+      <!-- JWT & ENTROPY -->
+      <section id="sec-jwt" class="hidden space-y-4 text-xs">
+        <div class="grid lg:grid-cols-2 gap-4">
+          <div class="card rounded-2xl p-5 space-y-3">
+            <h2 class="text-base font-bold">🎟️ JWT Decoder</h2>
+            <textarea id="jwt-in" rows="4" class="w-full rounded-lg p-3 mono sub"></textarea>
+            <button id="jwt-decode-btn" type="button" class="btn-p rounded-lg px-4 py-2 font-semibold">Decode</button>
+            <pre id="jwt-out" class="sub rounded-xl p-3 mono whitespace-pre-wrap">—</pre>
+          </div>
+          <div class="card rounded-2xl p-5 space-y-3">
+            <h2 class="text-base font-bold">📊 Entropy Calculator</h2>
+            <textarea id="ent-in" rows="4" class="w-full rounded-lg p-3 mono sub"></textarea>
+            <button id="ent-calc-btn" type="button" class="btn-p rounded-lg px-4 py-2 font-semibold">Calculate</button>
+            <div id="ent-out" class="sub rounded-xl p-3 mono">—</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CAMERA QR -->
+      <section id="sec-qr" class="hidden space-y-4 text-xs">
+        <div class="grid lg:grid-cols-2 gap-4">
+          <div class="card rounded-2xl p-5 space-y-3">
+            <div class="flex flex-wrap gap-1.5">
+              <button id="cam-open-btn" type="button" class="btn-p rounded-lg px-3 py-1.5 font-semibold">Start</button>
+              <button id="cam-flip-btn" type="button" class="btn-s rounded-lg px-3 py-1.5 font-semibold">Flip</button>
+              <button id="cam-stop-btn" type="button" class="btn-s rounded-lg px-3 py-1.5 font-semibold">Stop</button>
+              <label class="btn-s rounded-lg px-3 py-1.5 font-semibold cursor-pointer">QR Image <input id="qr-file" type="file" accept="image/*" class="hidden" /></label>
+            </div>
+            <div id="cam-diag" class="sub rounded-lg px-3 py-2 text-[var(--muted)]">Ready</div>
+            <div class="sub rounded-xl overflow-hidden aspect-video flex items-center justify-center relative">
+              <video id="qr-vid" class="w-full h-full object-cover hidden" playsinline muted></video>
+              <canvas id="qr-cvs" class="hidden"></canvas>
+              <div id="qr-ph" class="text-[var(--muted)] p-4 text-center">Camera preview</div>
+            </div>
+          </div>
+          <div class="card rounded-2xl p-5 space-y-3">
+            <h3 class="text-base font-bold">QR Output & History</h3>
+            <div id="qr-out" class="sub rounded-xl p-4 mono break-all">—</div>
+            <div id="qr-hist" class="space-y-1.5 max-h-48 overflow-y-auto"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SPEECH -->
+      <section id="sec-speech" class="hidden space-y-4 text-xs">
+        <div class="card rounded-2xl p-6 space-y-4">
+          <div class="flex flex-wrap justify-between gap-2">
+            <h2 class="text-lg font-bold">🎤 Speech Studio</h2>
+            <div class="flex flex-wrap gap-1.5">
+              <select id="speech-topic" class="sub rounded-lg px-2.5 py-1.5 font-semibold">
+                <option value="awareness">Cyber Awareness (BN)</option><option value="launch">Launch (BN)</option><option value="english">Resilience (EN)</option>
+              </select>
+              <button id="speech-speak-btn" type="button" class="btn-p rounded-lg px-3 py-1.5 font-semibold">Speak</button>
+              <button id="speech-stop-btn" type="button" class="btn-s rounded-lg px-3 py-1.5 font-semibold">Stop</button>
+              <button id="speech-copy-btn" type="button" class="btn-s rounded-lg px-3 py-1.5 font-semibold">Copy</button>
+            </div>
+          </div>
+          <textarea id="speech-text" rows="7" class="w-full rounded-xl p-4 sub text-sm"></textarea>
+        </div>
+      </section>
+
+      <!-- CRYPTO & CODEC -->
+      <section id="sec-prog" class="hidden space-y-4 text-xs">
+        <div class="grid lg:grid-cols-2 gap-4">
+          <div class="card rounded-2xl p-5 space-y-3">
+            <h2 class="text-base font-bold">💻 JSON / SQL Formatter</h2>
+            <textarea id="fmt-in" rows="4" class="w-full rounded-lg p-3 mono sub"></textarea>
+            <div class="flex gap-2"><button id="fmt-json-btn" type="button" class="btn-p rounded-lg px-3 py-1.5 font-semibold">JSON</button><button id="fmt-sql-btn" type="button" class="btn-s rounded-lg px-3 py-1.5 font-semibold">SQL</button></div>
+            <pre id="fmt-out" class="sub rounded-xl p-3 mono whitespace-pre-wrap">—</pre>
+          </div>
+          <div class="card rounded-2xl p-5 space-y-3">
+            <h2 class="text-base font-bold">🔐 WebCrypto Hasher</h2>
+            <input id="hash-in" type="text" class="w-full rounded-lg p-2.5 mono sub" />
+            <div class="flex gap-2"><button id="hash-256-btn" type="button" class="btn-p rounded-lg px-3 py-1.5 font-semibold">SHA-256</button><button id="hash-512-btn" type="button" class="btn-s rounded-lg px-3 py-1.5 font-semibold">SHA-512</button></div>
+            <pre id="hash-out" class="sub rounded-xl p-3 mono break-all">—</pre>
+          </div>
+          <div class="card rounded-2xl p-5 space-y-3">
+            <h2 class="text-base font-bold">🔁 Base64 & URL Codec</h2>
+            <input id="codec-in" type="text" class="w-full rounded-lg p-2.5 mono sub" />
+            <div class="flex flex-wrap gap-2">
+              <button id="b64-enc-btn" type="button" class="btn-p rounded-lg px-2.5 py-1.5 font-semibold">B64 Enc</button>
+              <button id="b64-dec-btn" type="button" class="btn-s rounded-lg px-2.5 py-1.5 font-semibold">B64 Dec</button>
+              <button id="url-enc-btn" type="button" class="btn-s rounded-lg px-2.5 py-1.5 font-semibold">URL Enc</button>
+              <button id="url-dec-btn" type="button" class="btn-s rounded-lg px-2.5 py-1.5 font-semibold">URL Dec</button>
+            </div>
+            <pre id="codec-out" class="sub rounded-xl p-3 mono break-all">—</pre>
+          </div>
+          <div class="card rounded-2xl p-5 space-y-3">
+            <h2 class="text-base font-bold">🔑 Password Generator & UA</h2>
+            <div class="flex gap-2"><input id="pwd-len" type="number" min="8" max="64" value="20" class="w-20 rounded-lg p-2 mono sub" /><button id="pwd-gen-btn" type="button" class="btn-p rounded-lg px-3 py-1.5 font-semibold">Gen</button><button id="pwd-copy-btn" type="button" class="btn-s rounded-lg px-3 py-1.5 font-semibold">Copy</button></div>
+            <div id="pwd-out" class="sub rounded-xl p-3 mono break-all">—</div>
+            <input id="ua-in" type="text" class="w-full rounded-lg p-2 mono sub" />
+            <button id="ua-btn" type="button" class="btn-s rounded-lg px-3 py-1.5 font-semibold">Inspect UA</button>
+            <div id="ua-out" class="sub rounded-xl p-2.5 mono">—</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- REGEX & 2FA -->
+      <section id="sec-regex2fa" class="hidden space-y-4 text-xs">
+        <div class="grid lg:grid-cols-2 gap-4">
+          <div class="card rounded-2xl p-5 space-y-3">
+            <h2 class="text-base font-bold">🧪 Regex Tester</h2>
+            <div class="flex gap-2">
+              <input id="rx-pat" type="text" placeholder="\\b[A-Z]{4}\\d+\\b" class="flex-1 rounded-lg p-2 mono sub" />
+              <input id="rx-flags" type="text" value="gi" class="w-16 rounded-lg p-2 mono sub" />
+            </div>
+            <textarea id="rx-text" rows="4" class="w-full rounded-lg p-3 mono sub"></textarea>
+            <button id="rx-run-btn" type="button" class="btn-p rounded-lg px-3 py-1.5 font-semibold">Test Regex</button>
+            <pre id="rx-out" class="sub rounded-xl p-3 mono whitespace-pre-wrap">—</pre>
+          </div>
+          <div class="card rounded-2xl p-5 space-y-3">
+            <h2 class="text-base font-bold">📲 2FA / TOTP Simulator</h2>
+            <input id="totp-secret" type="text" value="SHUROKKHA-SECRET-KEY" class="w-full rounded-lg p-2.5 mono sub" />
+            <div class="flex items-center justify-between sub rounded-xl p-4">
+              <div><div class="text-[var(--muted)]">6-Digit Code</div><div id="totp-code" class="text-2xl font-bold mono">------</div></div>
+              <div class="badge-info px-3 py-1.5 rounded-full font-semibold" id="totp-rem">30s</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CSP & NOTES -->
+      <section id="sec-headers" class="hidden space-y-4 text-xs">
+        <div class="grid lg:grid-cols-2 gap-4">
+          <div class="card rounded-2xl p-5 space-y-3">
+            <h2 class="text-base font-bold">🧱 CSP Auditor</h2>
+            <textarea id="csp-in" rows="4" class="w-full rounded-lg p-3 mono sub" placeholder="default-src 'self'; script-src 'self' 'unsafe-inline' *"></textarea>
+            <button id="csp-check-btn" type="button" class="btn-p rounded-lg px-4 py-2 font-semibold">Audit CSP</button>
+            <div id="csp-out" class="space-y-1.5"></div>
+          </div>
+          <div class="card rounded-2xl p-5 space-y-3">
+            <h2 class="text-base font-bold">📝 Incident Notes (Saved to Audits)</h2>
+            <textarea id="note-in" rows="4" placeholder="Incident summary or playbook note..." class="w-full rounded-lg p-3 mono sub"></textarea>
+            <button id="note-save-btn" type="button" class="btn-p rounded-lg px-4 py-2 font-semibold">Save Note</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- MULTI-USER DB -->
+      <section id="sec-db" class="hidden space-y-4 text-xs">
+        <div class="card rounded-2xl p-5 space-y-3">
+          <div class="flex flex-wrap justify-between gap-2">
+            <h2 class="text-base font-bold">🗄️ Multi-User IndexedDB Center</h2>
+            <div class="flex flex-wrap gap-2">
+              <select id="db-store-tab" class="sub rounded-lg px-2.5 py-1.5"><option value="scans">Scans</option><option value="audits">Audit Logs</option></select>
+              <select id="db-user-filter" class="sub rounded-lg px-2.5 py-1.5"><option value="ALL">All Users</option></select>
+              <input id="db-search" type="text" placeholder="Search..." class="sub rounded-lg px-2.5 py-1.5" />
+              <button id="db-csv-btn" type="button" class="btn-p rounded-lg px-3 py-1.5 font-semibold">CSV Export</button>
+              <button id="db-clear-btn" type="button" class="badge-danger rounded-lg px-3 py-1.5 font-semibold">Clear</button>
+            </div>
+          </div>
+          <div id="db-records" class="space-y-2 max-h-96 overflow-y-auto"></div>
+        </div>
+      </section>
+
+      <!-- BUNDLE FILES -->
+      <section id="sec-deploy" class="hidden space-y-4 text-xs">
+        <div class="card rounded-2xl p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-base font-bold">☁️ Embedded Bundle Files (manifest.json, sw.js, worker.js)</h2>
+            <div class="flex flex-wrap gap-2">
+              <button id="dl-manifest-btn" type="button" class="btn-s rounded-lg px-3 py-1.5 font-semibold">Download manifest.json</button>
+              <button id="dl-sw-btn" type="button" class="btn-s rounded-lg px-3 py-1.5 font-semibold">Download sw.js</button>
+              <button id="dl-worker-btn" type="button" class="btn-p rounded-lg px-3 py-1.5 font-semibold">Download worker.js</button>
+            </div>
+          </div>
+          <div class="grid lg:grid-cols-2 gap-3">
+            <pre id="pre-manifest" class="sub rounded-xl p-3 mono"></pre>
+            <pre id="pre-sw" class="sub rounded-xl p-3 mono"></pre>
+          </div>
+          <pre id="pre-worker" class="sub rounded-xl p-3 mono"></pre>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- EMBEDDED BUNDLE DATA -->
+  <script type="application/json" id="bundle-manifest">
+  {
+    "name": "Shurokkha Shield Pro v15.0",
+    "short_name": "Shurokkha",
+    "start_url": "./index.html",
+    "display": "standalone",
+    "background_color": "#0b1020",
+    "theme_color": "#38bdf8"
+  }
+  </script>
+  <script type="text/plain" id="bundle-sw">
+const CACHE = 'shurokkha-v15';
+self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', './index.html', './manifest.json']))));
+self.addEventListener('fetch', e => e.respondWith(caches.match(e.request).then(r => r || fetch(e.request))));
+  </script>
+  <script type="text/plain" id="bundle-worker">
+export default {
+  async fetch(request, env) {
+    const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type' };
+    if (request.method === 'OPTIONS') return new Response(null, { headers: cors });
+    const { email, otp } = await request.json().catch(() => ({}));
+    if (!email || !otp) return new Response(JSON.stringify({ ok: false }), { status: 400, headers: cors });
+    const res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { 'Authorization': 'Bearer ' + env.RESEND_API_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ from: 'Shurokkha <noreply@yourdomain.com>', to: [email], subject: 'Your OTP Code', text: 'OTP: ' + otp })
+    });
+    return new Response(JSON.stringify({ ok: res.ok }), { status: res.ok ? 200 : 502, headers: { ...cors, 'Content-Type': 'application/json' } });
+  }
+};
+  </script>
+
+  <script>
+  (() => {
+    const I18N = {
+      bn: { title: 'সুরক্ষা শিল্ড প্রো — OTP ও প্রবেশ', otpLbl: 'Gmail / ইমেইল ঠিকানা', send: 'OTP পাঠান', verify: 'যাচাই ও প্রবেশ' },
+      en: { title: 'Shurokkha Shield Pro — OTP & Login', otpLbl: 'Gmail / Email Address', send: 'Send OTP', verify: 'Verify & Enter' },
+      hi: { title: 'सुरक्षा शील्ड प्रो — OTP और लॉगिन', otpLbl: 'Gmail / ईमेल पता', send: 'OTP भेजें', verify: 'सत्यापित करें' },
+      ar: { title: 'شروكشا شيلد برو — رمز OTP والدخول', otpLbl: 'البريد الإلكتروني Gmail', send: 'إرسال OTP', verify: 'تحقق ودخول' },
+      es: { title: 'Shurokkha Shield Pro — OTP y Acceso', otpLbl: 'Correo Gmail', send: 'Enviar OTP', verify: 'Verificar' },
+      fr: { title: 'Shurokkha Shield Pro — OTP et Connexion', otpLbl: 'Adresse Gmail', send: 'Envoyer OTP', verify: 'Vérifier' },
+      pt: { title: 'Shurokkha Shield Pro — OTP e Acesso', otpLbl: 'E-mail Gmail', send: 'Enviar OTP', verify: 'Verificar' },
+      de: { title: 'Shurokkha Shield Pro — OTP & Login', otpLbl: 'Gmail-Adresse', send: 'OTP senden', verify: 'Prüfen' },
+      ja: { title: 'Shurokkha Shield Pro — OTPログイン', otpLbl: 'Gmailアドレス', send: 'OTP送信', verify: '確認して入る' },
+      zh: { title: 'Shurokkha Shield Pro — OTP 登录', otpLbl: 'Gmail 邮箱', send: '发送 OTP', verify: '验证进入' }
+    };
+    const RTL = new Set(['ar']), BN = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+    let lang = 'bn', db = null, otpCode = '', otpExp = 0, otpCooldown = 0, otpAtt = 0, otpMode = 'email';
+    let camStream = null, camFacing = 'environment', camBusy = false, qrTimer = null;
+    let lastFixedCode = '', cachedScans = [], cachedAudits = [], lastPwd = '', qrHistory = [];
+
+    const toBn = s => lang === 'bn' ? String(s).replace(/\d/g, d => BN[d]) : String(s);
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const csvCell = v => { let s = String(v ?? ''); if (/^[=+\-@]/.test(s)) s = "'" + s; return `"${s.replace(/"/g, '""')}"`; };
+    const toast = m => { const el = document.getElementById('toast'); el.textContent = m; el.classList.remove('hidden'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.add('hidden'), 2600); };
+    const rand6 = () => { const a = new Uint32Array(1); crypto.getRandomValues(a); return String(100000 + (a[0] % 900000)); };
+    const currentUser = () => { try { return (JSON.parse(localStorage.getItem('shurokkha_v15_session') || '{}')).user || 'guest'; } catch (_) { return 'guest'; } };
+    const safeStorageSet = (k, v) => { try { localStorage.setItem(k, v); } catch (_) { toast('Storage quota full'); } };
+    const dlFile = (name, content, type = 'text/plain') => { const url = URL.createObjectURL(new Blob([content], { type })); const a = document.createElement('a'); a.href = url; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); };
+
+    const MANIFEST_JSON = document.getElementById('bundle-manifest').textContent.trim();
+    const SW_JS = document.getElementById('bundle-sw').textContent.trim();
+    const WORKER_JS = document.getElementById('bundle-worker').textContent.trim();
+    document.getElementById('pre-manifest').textContent = MANIFEST_JSON;
+    document.getElementById('pre-sw').textContent = SW_JS;
+    document.getElementById('pre-worker').textContent = WORKER_JS;
+    document.getElementById('dl-manifest-btn').onclick = () => dlFile('manifest.json', MANIFEST_JSON, 'application/json');
+    document.getElementById('dl-sw-btn').onclick = () => dlFile('sw.js', SW_JS, 'application/javascript');
+    document.getElementById('dl-worker-btn').onclick = () => dlFile('worker.js', WORKER_JS, 'application/javascript');
+
+    function applyLang(nextLang) {
+      lang = I18N[nextLang] ? nextLang : 'bn';
+      document.documentElement.lang = lang; document.documentElement.dir = RTL.has(lang) ? 'rtl' : 'ltr';
+      document.getElementById('auth-lang-select').value = lang; document.getElementById('app-lang-select').value = lang;
+      const t = I18N[lang];
+      document.getElementById('auth-title').textContent = t.title;
+      document.getElementById('otp-label').textContent = otpMode === 'mobile' ? 'Mobile / SMS' : t.otpLbl;
+      document.getElementById('send-otp-btn').textContent = t.send; document.getElementById('verify-otp-btn').textContent = t.verify;
+      safeStorageSet('shurokkha_v15_lang', lang); refreshStats();
+    }
+    document.getElementById('auth-lang-select').onchange = e => applyLang(e.target.value);
+    document.getElementById('app-lang-select').onchange = e => applyLang(e.target.value);
+
+    function openDB() {
+      return new Promise(resolve => {
+        if (!window.indexedDB) return resolve(null);
+        const req = indexedDB.open('ShurokkhaDB_v15', 1);
+        req.onupgradeneeded = e => {
+          const d = e.target.result;
+          if (!d.objectStoreNames.contains('scans')) d.createObjectStore('scans', { keyPath: 'id', autoIncrement: true });
+          if (!d.objectStoreNames.contains('audits')) d.createObjectStore('audits', { keyPath: 'id', autoIncrement: true });
+        };
+        req.onsuccess = e => { db = e.target.result; resolve(db); }; req.onerror = () => resolve(null);
+      });
+    }
+    async function dbAdd(store, obj, opts = {}) {
+      const rec = { user: opts.preserveMeta && obj.user ? obj.user : currentUser(), at: opts.preserveMeta && obj.at ? obj.at : new Date().toISOString(), ...obj };
+      const k = 'shurokkha_v15_' + store, arr = JSON.parse(localStorage.getItem(k) || '[]');
+      if (opts.dedupe && arr.some(x => x.at === rec.at && x.input === rec.input && x.action === rec.action)) return;
+      arr.unshift(rec); safeStorageSet(k, JSON.stringify(arr.slice(0, 500)));
+      if (db) { try { await new Promise(res => { const tx = db.transaction(store, 'readwrite'); tx.objectStore(store).add(rec); tx.oncomplete = res; tx.onerror = res; }); } catch (_) {} }
+      await refreshStats();
+    }
+    async function dbGetAll(store) {
+      if (db) { try { return await new Promise(res => { const r = db.transaction(store, 'readonly').objectStore(store).getAll(); r.onsuccess = () => res((r.result || []).reverse()); r.onerror = () => res(JSON.parse(localStorage.getItem('shurokkha_v15_' + store) || '[]')); }); } catch (_) {} }
+      return JSON.parse(localStorage.getItem('shurokkha_v15_' + store) || '[]');
+    }
+    async function refreshStats() {
+      cachedScans = await dbGetAll('scans'); cachedAudits = await dbGetAll('audits');
+      document.getElementById('ov-scans').textContent = toBn(cachedScans.length);
+      document.getElementById('ov-max-risk').textContent = toBn(cachedScans.length ? Math.max(...cachedScans.map(s => Number(s.score) || 0)) : 0);
+      document.getElementById('ov-audits').textContent = toBn(cachedAudits.length);
+    }
+
+    const toggleTheme = () => { const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', cur); const lbl = cur === 'dark' ? '☀️ Light' : '🌙 Dark'; document.getElementById('theme-btn').textContent = lbl; document.getElementById('auth-theme-btn').textContent = lbl; };
+    document.getElementById('theme-btn').onclick = toggleTheme; document.getElementById('auth-theme-btn').onclick = toggleTheme;
+
+    function setAuthTab(m) {
+      otpMode = m; document.getElementById('auth-err').classList.add('hidden');
+      document.getElementById('otp-box').classList.toggle('hidden', !(m === 'email' || m === 'mobile'));
+      document.getElementById('fb-box').classList.toggle('hidden', m !== 'fb');
+      document.getElementById('local-auth-form').classList.toggle('hidden', m !== 'local');
+      ['email','mobile','fb','local'].forEach(k => document.getElementById('tab-otp-' + k).className = k === m ? 'btn-p rounded-lg py-2 font-semibold' : 'btn-s rounded-lg py-2 font-semibold');
+      applyLang(lang);
+    }
+    ['email','mobile','fb','local'].forEach(k => document.getElementById('tab-otp-' + k).onclick = () => setAuthTab(k));
+
+    document.getElementById('otp-webhook-url').value = localStorage.getItem('shurokkha_v15_worker') || '';
+    document.getElementById('fb-app-id').value = localStorage.getItem('shurokkha_v15_fb_id') || '';
+    document.getElementById('save-webhook-btn').onclick = () => { safeStorageSet('shurokkha_v15_worker', document.getElementById('otp-webhook-url').value.trim()); safeStorageSet('shurokkha_v15_fb_id', document.getElementById('fb-app-id').value.trim()); toast('Saved'); };
+    document.getElementById('clear-webhook-btn').onclick = () => { document.getElementById('otp-webhook-url').value = ''; document.getElementById('fb-app-id').value = ''; localStorage.removeItem('shurokkha_v15_worker'); localStorage.removeItem('shurokkha_v15_fb_id'); toast('Cleared'); };
+
+    async function sendOtp() {
+      const target = document.getElementById('otp-target').value.trim(), err = document.getElementById('auth-err');
+      if (otpAtt >= 5) { err.textContent = 'Max attempts reached; use Local PIN or Facebook demo.'; err.classList.remove('hidden'); return; }
+      if (otpMode === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(target)) { err.textContent = 'Valid email required'; err.classList.remove('hidden'); return; }
+      if (otpMode === 'mobile' && !/^\+?\d{8,15}$/.test(target.replace(/[\s-]/g,''))) { err.textContent = 'Valid mobile required'; err.classList.remove('hidden'); return; }
+      err.classList.add('hidden'); otpCode = rand6(); otpExp = Date.now() + 180000; otpCooldown = Date.now() + 30000;
+      const worker = localStorage.getItem('shurokkha_v15_worker') || '';
+      if (worker && otpMode === 'email') {
+        try { const r = await fetch(worker, { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ email: target, otp: otpCode }) }); toast(r.ok ? 'OTP sent via Worker' : 'Worker failed; use Local Demo OTP'); }
+        catch (_) { toast('Worker blocked/offline; use Local Demo OTP'); }
+      } else {
+        toast('Direct Gmail/SMS API unavailable in static HTML; Demo OTP ready');
+      }
+      document.getElementById('mailto-otp-link').href = `mailto:${encodeURIComponent(target)}?subject=Shurokkha%20OTP&body=OTP:%20${otpCode}`;
+      document.getElementById('otp-code-val').textContent = otpCode;
+      document.getElementById('otp-demo').classList.remove('hidden'); document.getElementById('otp-verify-box').classList.remove('hidden'); document.getElementById('otp-status').classList.remove('hidden');
+    }
+    document.getElementById('send-otp-btn').onclick = sendOtp; document.getElementById('resend-otp-btn').onclick = sendOtp;
+    document.getElementById('autofill-otp-btn').onclick = () => { if (otpCode) document.getElementById('otp-input').value = otpCode; };
+
+    document.getElementById('fb-demo-login-btn').onclick = () => loginSuccess('fb_user@facebook.local', 'Facebook Demo');
+    const launchFbOAuth = () => {
+      const appId = (localStorage.getItem('shurokkha_v15_fb_id') || document.getElementById('fb-app-id').value || '').trim();
+      if (!appId) { const err = document.getElementById('auth-err'); err.textContent = 'Set Facebook App ID first or use FB Demo User.'; err.classList.remove('hidden'); return; }
+      const url = `https://www.facebook.com/v20.0/dialog/oauth?client_id=${encodeURIComponent(appId)}&redirect_uri=${encodeURIComponent(location.href)}&response_type=token`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    };
+    document.getElementById('fb-oauth-btn').onclick = launchFbOAuth;
+    document.getElementById('fb-launch-oauth-btn').onclick = launchFbOAuth;
+
+    setInterval(() => {
+      const now = Date.now();
+      if (otpExp) document.getElementById('otp-ttl').textContent = now < otpExp ? `${String(Math.floor((otpExp-now)/60000)).padStart(2,'0')}:${String(Math.floor(((otpExp-now)%60000)/1000)).padStart(2,'0')}` : 'Expired';
+      const cd = Math.ceil((otpCooldown - now) / 1000), rb = document.getElementById('resend-otp-btn');
+      rb.disabled = cd > 0 || !otpCode; rb.classList.toggle('opacity-60', rb.disabled); rb.textContent = cd > 0 ? `Resend (${cd}s)` : 'Resend';
+      document.getElementById('otp-att').textContent = toBn(otpAtt);
+      const sec = document.getElementById('totp-secret')?.value || 'KEY', step = Math.floor(now / 30000), rem = 30 - (Math.floor(now / 1000) % 30);
+      let h = 2166136261; const raw = `${sec}:${step}`; for (let i = 0; i < raw.length; i++) { h ^= raw.charCodeAt(i); h = Math.imul(h, 16777619); }
+      const tc = document.getElementById('totp-code'), tr = document.getElementById('totp-rem');
+      if (tc) tc.textContent = String(Math.abs(h) % 1000000).padStart(6, '0');
+      if (tr) tr.textContent = `${rem}s`;
+    }, 1000);
+
+    async function loginSuccess(user, prov) {
+      document.getElementById('auth-err').classList.add('hidden');
+      safeStorageSet('shurokkha_v15_session', JSON.stringify({ user, prov, at: Date.now() }));
+      safeStorageSet('shurokkha_v15_profile', JSON.stringify({ user, prov }));
+      document.getElementById('auth-gate').classList.add('hidden'); document.getElementById('app-shell').classList.remove('hidden');
+      document.getElementById('user-badge').textContent = `${user} · ${prov}`; await dbAdd('audits', { action: 'LOGIN', detail: prov });
+    }
+    document.getElementById('verify-otp-btn').onclick = () => {
+      const err = document.getElementById('auth-err');
+      if (!otpCode || Date.now() > otpExp) { err.textContent = 'OTP expired'; err.classList.remove('hidden'); return; }
+      if (document.getElementById('otp-input').value.trim() !== otpCode) { otpAtt++; err.textContent = `Wrong OTP (${Math.max(0,5-otpAtt)} left)`; err.classList.remove('hidden'); return; }
+      const u = document.getElementById('otp-target').value.trim(); if (!u) return;
+      otpCode = ''; otpExp = 0; otpAtt = 0; loginSuccess(u, otpMode === 'email' ? 'Gmail OTP' : 'Mobile OTP');
+    };
+    document.getElementById('local-auth-form').onsubmit = e => {
+      e.preventDefault(); const u = document.getElementById('local-user').value.trim(), p = document.getElementById('local-pin').value, err = document.getElementById('auth-err');
+      if (!u || p.length < 4) { err.textContent = 'Username & PIN (4+ chars) required'; err.classList.remove('hidden'); return; }
+      loginSuccess(u, 'Local PIN');
+    };
+    const sp = JSON.parse(localStorage.getItem('shurokkha_v15_profile') || 'null');
+    if (sp?.user) { document.getElementById('saved-profile').classList.remove('hidden'); document.getElementById('saved-profile-name').textContent = `${sp.user} (${sp.prov})`; document.getElementById('quick-enter-btn').onclick = () => loginSuccess(sp.user, sp.prov); document.getElementById('forget-profile-btn').onclick = () => { localStorage.removeItem('shurokkha_v15_profile'); document.getElementById('saved-profile').classList.add('hidden'); }; }
+    document.getElementById('logout-btn').onclick = () => { stopCam(); localStorage.removeItem('shurokkha_v15_session'); location.reload(); };
+
+    const NAVS = ['overview','codefix','scan','jwt','qr','speech','prog','regex2fa','headers','db','deploy'];
+    document.querySelectorAll('[data-nav]').forEach(btn => btn.onclick = () => {
+      const t = btn.dataset.nav; if (t !== 'qr') stopCam();
+      document.querySelectorAll('[data-nav]').forEach(b => b.className = b === btn ? 'btn-p rounded-lg px-3 py-1.5 font-semibold' : 'btn-s rounded-lg px-3 py-1.5 font-semibold');
+      NAVS.forEach(s => document.getElementById('sec-' + s).classList.toggle('hidden', s !== t));
+      if (t === 'db') renderMultiUserDB();
+    });
+    document.getElementById('go-codefix-btn').onclick = () => document.querySelector('[data-nav="codefix"]').click();
+
+    // Auditor + Diff
+    const codeRules = [
+      { kind: 'secret', name: 'GitHub Token', re: /\b(ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{16,}\b/g, fix: () => 'process.env.GITHUB_TOKEN' },
+      { kind: 'secret', name: 'AWS Key', re: /\bAKIA[0-9A-Z]{16}\b/g, fix: () => 'process.env.AWS_ACCESS_KEY_ID' },
+      { kind: 'secret', name: 'Stripe Key', re: /\b(sk|rk)_(live|test)_[0-9a-zA-Z]{12,}\b/g, fix: () => 'process.env.STRIPE_SECRET_KEY' },
+      { kind: 'secret', name: 'Hardcoded Secret', re: /\b(password|passwd|api[_-]?key|secret|token)\s*[:=]\s*(['"`])[^'"`\n]{6,}\2/gi, fix: m => m.split(/[:=]/)[0].trim() + ' = process.env.SECRET_VALUE' },
+      { kind: 'bug', name: 'DOM XSS', re: /\.(innerHTML|outerHTML)\s*=\s*([^;\n]+)/g, fix: (_, __, rhs) => `.textContent = ${rhs}` },
+      { kind: 'bug', name: 'Eval/RCE', re: /\beval\s*\(([^)]+)\)/g, fix: (_, arg) => `JSON.parse(${arg})` },
+      { kind: 'bug', name: 'shell=True', re: /\bshell\s*=\s*True/g, fix: () => 'shell=False' },
+      { kind: 'bug', name: 'C gets()', re: /\bgets\s*\(([^)]+)\)/g, fix: (_, arg) => `fgets(${arg}, sizeof(${arg}), stdin)` },
+      { kind: 'bug', name: 'C strcpy()', re: /\bstrcpy\s*\(\s*([^,]+)\s*,\s*([^)]+)\s*\)/g, fix: (_, dst, src) => `strncpy(${dst}, ${src}, sizeof(${dst})-1); ${dst}[sizeof(${dst})-1]=0` }
+    ];
+    document.querySelectorAll('[data-csample]').forEach(btn => btn.onclick = () => {
+      const m = { multi: `const apiKey = "sk_live_9999888877776666";\nbox.innerHTML = userInput;\nconst data = eval(payload);`, py: `import subprocess\nsubprocess.run("ls -la", shell=True)`, c: `char buf[32];\ngets(buf);\nstrcpy(buf, argv[1]);` };
+      document.getElementById('code-raw').value = m[btn.dataset.csample];
+    });
+    document.getElementById('code-file').onchange = e => { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = ev => { document.getElementById('code-raw').value = String(ev.target.result || ''); }; r.readAsText(f); };
+    function buildLcsDiff(orig, fixed) {
+      const a = orig.split('\n'), b = fixed.split('\n'), n = a.length, m = b.length;
+      if (n * m > 40000) return a.map((l, i) => `<div class="px-2 py-0.5 text-[var(--muted)]">  ${i+1}: ${esc(l)}</div>`).join('');
+      const dp = Array.from({ length: n + 1 }, () => Array(m + 1).fill(0));
+      for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) dp[i][j] = a[i] === b[j] ? dp[i+1][j+1] + 1 : Math.max(dp[i+1][j], dp[i][j+1]);
+      let i = 0, j = 0; const rows = [];
+      while (i < n && j < m) { if (a[i] === b[j]) { rows.push(`<div class="px-2 py-0.5 text-[var(--muted)]">  ${esc(a[i])}</div>`); i++; j++; } else if (dp[i+1][j] >= dp[i][j+1]) { rows.push(`<div class="diff-del px-2 py-0.5">- ${esc(a[i])}</div>`); i++; } else { rows.push(`<div class="diff-add px-2 py-0.5">+ ${esc(b[j])}</div>`); j++; } }
+      while (i < n) rows.push(`<div class="diff-del px-2 py-0.5">- ${esc(a[i++])}</div>`);
+      while (j < m) rows.push(`<div class="diff-add px-2 py-0.5">+ ${esc(b[j++])}</div>`);
+      return rows.join('');
+    }
+    document.getElementById('code-run-btn').onclick = async () => {
+      const raw = document.getElementById('code-raw').value; if (!raw.trim()) return toast('Paste code');
+      const langName = document.getElementById('code-lang').value.toUpperCase();
+      let patched = raw, bugCount = 0, secretCount = 0; const issues = [], lines = raw.split('\n');
+      codeRules.forEach(r => {
+        const flags = r.re.flags.includes('g') ? r.re.flags : r.re.flags + 'g';
+        const matches = raw.match(new RegExp(r.re.source, flags));
+        if (matches?.length) {
+          const hitLines = []; lines.forEach((ln, i) => { if (new RegExp(r.re.source, flags.replace('g','')).test(ln)) hitLines.push(i + 1); });
+          issues.push({ kind: r.kind, name: r.name, count: matches.length, lines: hitLines.slice(0, 5) });
+          if (r.kind === 'secret') secretCount += matches.length; else bugCount += matches.length;
+          patched = patched.replace(new RegExp(r.re.source, flags), r.fix);
+        }
+      });
+      const score = Math.min(100, bugCount * 18 + secretCount * 35); lastFixedCode = patched;
+      document.getElementById('code-summary').classList.remove('hidden');
+      document.getElementById('cs-lang').textContent = langName; document.getElementById('cs-bugs').textContent = toBn(bugCount); document.getElementById('cs-secrets').textContent = toBn(secretCount); document.getElementById('cs-score').textContent = `${toBn(score)}/100`;
+      document.getElementById('code-issues').innerHTML = issues.length ? issues.map(i => `<div class="${i.kind==='secret'?'badge-danger':'badge-warn'} rounded-lg px-3 py-2 flex justify-between"><span><strong>${esc(i.name)}</strong> · lines: ${esc(i.lines.join(', ')||'-')}</span><span>${toBn(i.count)}</span></div>`).join('') : '<div class="badge-safe rounded-lg px-3 py-2">Clean</div>';
+      document.getElementById('code-fixed-wrap').classList.remove('hidden'); document.getElementById('code-fixed-out').textContent = patched; document.getElementById('code-diff-out').innerHTML = buildLcsDiff(raw, patched);
+      await dbAdd('scans', { type: 'CODE-v15', input: `${langName}: bugs=${bugCount}, secrets=${secretCount}`, score });
+    };
+    document.getElementById('code-copy-fixed-btn').onclick = () => { if (lastFixedCode) { navigator.clipboard?.writeText(lastFixedCode); toast('Copied'); } };
+    document.getElementById('code-dl-fixed-btn').onclick = () => { if (lastFixedCode) dlFile('fixed-code.txt', lastFixedCode); };
+
+    // Smart Scan + QR History
+    function pushQrHistory(val) {
+      qrHistory = [val, ...qrHistory.filter(x => x !== val)].slice(0, 8);
+      document.getElementById('qr-hist').innerHTML = qrHistory.map(v => `<div class="sub rounded-lg px-3 py-1.5 mono break-all">${esc(v)}</div>`).join('');
+    }
+    document.querySelectorAll('[data-sample]').forEach(b => b.onclick = () => { const m = { normal: 'Hello team', phish: 'http://xn--verify-auth.xyz/otp', code: 'SELECT * FROM users WHERE id=1 UNION SELECT 1' }; document.getElementById('smart-input').value = m[b.dataset.sample]; });
+    document.getElementById('smart-scan-btn').onclick = async () => {
+      const raw = document.getElementById('smart-input').value.trim(); if (!raw) return;
+      let score = 0; const notes = [];
+      if (/^(javascript|data|vbscript):/i.test(raw)) { score += 90; notes.push('Scheme'); }
+      if (/xn--/i.test(raw)) { score += 50; notes.push('Punycode'); }
+      if (/https?:\/\/\d+\.\d+\.\d+\.\d+/i.test(raw)) { score += 45; notes.push('IP-URL'); }
+      if (/\.(xyz|top|tk|ml|gq|click|icu)\b/i.test(raw)) { score += 45; notes.push('TLD'); }
+      if (/\b(union\s+select|drop\s+table)\b/i.test(raw)) { score += 75; notes.push('SQLi'); }
+      score = Math.min(100, score); const out = document.getElementById('smart-result'); out.classList.remove('hidden'); out.textContent = `Risk: ${toBn(score)}/100 (${notes.join(', ') || 'Clean'})`;
+      await dbAdd('scans', { type: 'SMART-v15', input: raw.slice(0, 120), score });
+    };
+
+    document.getElementById('jwt-decode-btn').onclick = () => { const p = document.getElementById('jwt-in').value.trim().split('.'); if (p.length < 2) return; try { const pad = s => JSON.parse(decodeURIComponent(atob(s.replace(/-/g,'+').replace(/_/g,'/').padEnd(Math.ceil(s.length/4)*4,'=')).split('').map(c=>'%'+('00'+c.charCodeAt(0).toString(16)).slice(-2)).join(''))); document.getElementById('jwt-out').textContent = JSON.stringify({ header: pad(p[0]), payload: pad(p[1]) }, null, 2); } catch (e) { document.getElementById('jwt-out').textContent = e.message; } };
+    const calcEntropy = str => { if (!str) return 0; const f = {}; for (const c of str) f[c] = (f[c]||0)+1; return Object.values(f).reduce((s,n)=>{const p=n/str.length;return s-p*Math.log2(p);},0); };
+    document.getElementById('ent-calc-btn').onclick = () => { const s = document.getElementById('ent-in').value, e = calcEntropy(s); document.getElementById('ent-out').textContent = `Per-char: ${e.toFixed(2)} bits | Total: ${(e*s.length).toFixed(1)} bits`; };
+    function stopCam() { clearInterval(qrTimer); qrTimer = null; if (camStream) { camStream.getTracks().forEach(t => t.stop()); camStream = null; } const v = document.getElementById('qr-vid'); v.pause(); v.srcObject = null; v.classList.add('hidden'); document.getElementById('qr-ph').classList.remove('hidden'); }
+    async function openCam() { if (camBusy) return; camBusy = true; try { stopCam(); camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: camFacing } } }); const v = document.getElementById('qr-vid'); v.srcObject = camStream; v.classList.remove('hidden'); document.getElementById('qr-ph').classList.add('hidden'); await v.play(); const cvs = document.getElementById('qr-cvs'), ctx = cvs.getContext('2d'); qrTimer = setInterval(() => { if (v.readyState < 2 || !window.jsQR) return; cvs.width = v.videoWidth; cvs.height = v.videoHeight; ctx.drawImage(v,0,0); const code = jsQR(ctx.getImageData(0,0,cvs.width,cvs.height).data, cvs.width, cvs.height); if (code?.data) { document.getElementById('qr-out').textContent = code.data; pushQrHistory(code.data); stopCam(); } }, 350); } catch (e) { document.getElementById('cam-diag').textContent = e.message; } finally { camBusy = false; } }
+    document.getElementById('cam-open-btn').onclick = openCam; document.getElementById('cam-flip-btn').onclick = () => { camFacing = camFacing === 'environment' ? 'user' : 'environment'; openCam(); }; document.getElementById('cam-stop-btn').onclick = stopCam;
+    document.getElementById('qr-file').onchange = e => { const f = e.target.files?.[0]; if (!f || !window.jsQR) return; const url = URL.createObjectURL(f), img = new Image(); img.onload = () => { const cvs = document.getElementById('qr-cvs'), ctx = cvs.getContext('2d'); cvs.width = img.width; cvs.height = img.height; ctx.drawImage(img,0,0); const code = jsQR(ctx.getImageData(0,0,cvs.width,cvs.height).data, cvs.width, cvs.height); document.getElementById('qr-out').textContent = code ? code.data : 'No QR'; if (code?.data) pushQrHistory(code.data); URL.revokeObjectURL(url); }; img.src = url; };
+    const speeches = { awareness: 'ডিজিটাল নিরাপত্তায় সচেতনতা ও যাচাই সবচেয়ে জরুরি।', launch: 'Shurokkha Shield Pro v15.0 All-in-One চালু হলো।', english: 'Shurokkha Shield Pro v15.0 All-in-One ready.' };
+    const speechEl = document.getElementById('speech-text'), loadSpeech = () => speechEl.value = speeches[document.getElementById('speech-topic').value] || '';
+    document.getElementById('speech-topic').onchange = loadSpeech;
+    document.getElementById('speech-speak-btn').onclick = () => { if ('speechSynthesis' in window) { speechSynthesis.cancel(); speechSynthesis.speak(new SpeechSynthesisUtterance(speechEl.value)); } };
+    document.getElementById('speech-stop-btn').onclick = () => speechSynthesis.cancel();
+    document.getElementById('speech-copy-btn').onclick = () => { navigator.clipboard?.writeText(speechEl.value); toast('Copied'); };
+    document.getElementById('fmt-json-btn').onclick = () => { try { document.getElementById('fmt-out').textContent = JSON.stringify(JSON.parse(document.getElementById('fmt-in').value), null, 2); } catch (e) { document.getElementById('fmt-out').textContent = e.message; } };
+    document.getElementById('fmt-sql-btn').onclick = () => { document.getElementById('fmt-out').textContent = document.getElementById('fmt-in').value.replace(/\b(select|from|where|and|or|join)\b/gi, m => '\n' + m.toUpperCase()).trim(); };
+    async function digest(alg) { const buf = await crypto.subtle.digest(alg, new TextEncoder().encode(document.getElementById('hash-in').value)); document.getElementById('hash-out').textContent = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join(''); }
+    document.getElementById('hash-256-btn').onclick = () => digest('SHA-256'); document.getElementById('hash-512-btn').onclick = () => digest('SHA-512');
+    document.getElementById('b64-enc-btn').onclick = () => { try { document.getElementById('codec-out').textContent = btoa(unescape(encodeURIComponent(document.getElementById('codec-in').value))); } catch (e) { document.getElementById('codec-out').textContent = e.message; } };
+    document.getElementById('b64-dec-btn').onclick = () => { try { document.getElementById('codec-out').textContent = decodeURIComponent(escape(atob(document.getElementById('codec-in').value))); } catch (e) { document.getElementById('codec-out').textContent = e.message; } };
+    document.getElementById('url-enc-btn').onclick = () => { document.getElementById('codec-out').textContent = encodeURIComponent(document.getElementById('codec-in').value); };
+    document.getElementById('url-dec-btn').onclick = () => { try { document.getElementById('codec-out').textContent = decodeURIComponent(document.getElementById('codec-in').value); } catch (e) { document.getElementById('codec-out').textContent = e.message; } };
+    document.getElementById('pwd-gen-btn').onclick = () => { const len = Math.min(64, Math.max(8, Number(document.getElementById('pwd-len').value)||20)); const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%^&*_-+='; const arr = new Uint32Array(len); crypto.getRandomValues(arr); lastPwd = Array.from(arr, n => chars[n % chars.length]).join(''); const weak = /(1234|password|qwerty|admin)/i.test(lastPwd); document.getElementById('pwd-out').textContent = lastPwd + (weak ? ' (Weak pattern)' : ''); };
+    document.getElementById('pwd-copy-btn').onclick = () => { if (lastPwd) { navigator.clipboard?.writeText(lastPwd); toast('Copied'); } };
+    document.getElementById('ua-in').value = navigator.userAgent;
+    document.getElementById('ua-btn').onclick = () => { document.getElementById('ua-out').textContent = `Entropy: ${calcEntropy(document.getElementById('ua-in').value).toFixed(2)} bits/char`; };
+    document.getElementById('rx-run-btn').onclick = () => { try { const re = new RegExp(document.getElementById('rx-pat').value, document.getElementById('rx-flags').value || 'g'); const m = [...document.getElementById('rx-text').value.matchAll(re)].map(x => x[0]); document.getElementById('rx-out').textContent = JSON.stringify(m, null, 2); } catch (e) { document.getElementById('rx-out').textContent = e.message; } };
+    document.getElementById('csp-check-btn').onclick = () => { const csp = document.getElementById('csp-in').value.trim(), notes = []; if (/unsafe-inline/i.test(csp)) notes.push('unsafe-inline'); if (/unsafe-eval/i.test(csp)) notes.push('unsafe-eval'); if (/\*/.test(csp)) notes.push('wildcard *'); document.getElementById('csp-out').innerHTML = notes.length ? notes.map(n => `<div class="badge-warn rounded-lg px-3 py-2">${esc(n)}</div>`).join('') : '<div class="badge-safe rounded-lg px-3 py-2">OK</div>'; };
+    document.getElementById('note-save-btn').onclick = async () => { const v = document.getElementById('note-in').value.trim(); if (!v) return; await dbAdd('audits', { action: 'NOTE', detail: v }); document.getElementById('note-in').value = ''; toast('Note saved'); };
+
+    function getFilteredDbRows() { const storeName = document.getElementById('db-store-tab').value; const rows = storeName === 'audits' ? cachedAudits : cachedScans; const uf = document.getElementById('db-user-filter').value; const q = document.getElementById('db-search').value.trim().toLowerCase(); return { storeName, list: rows.filter(s => (uf === 'ALL' || s.user === uf) && (!q || JSON.stringify(s).toLowerCase().includes(q))) }; }
+    window.__deleteDbRow = async (storeName, at, inputOrDetail) => {
+      const k = 'shurokkha_v15_' + storeName;
+      const arr = JSON.parse(localStorage.getItem(k) || '[]').filter(x => !(x.at === at && (x.input || `${x.action}: ${x.detail}`) === inputOrDetail));
+      safeStorageSet(k, JSON.stringify(arr));
+      if (db) {
+        try {
+          await new Promise(res => {
+            const tx = db.transaction(storeName, 'readwrite'), st = tx.objectStore(storeName), req = st.openCursor();
+            req.onsuccess = ev => { const cur = ev.target.result; if (!cur) return res(); if (cur.value.at === at && (cur.value.input || `${cur.value.action}: ${cur.value.detail}`) === inputOrDetail) cur.delete(); cur.continue(); };
+            req.onerror = res;
+          });
+        } catch (_) {}
+      }
+      renderMultiUserDB(); toast('Deleted');
+    };
+    async function renderMultiUserDB() {
+      await refreshStats(); const storeName = document.getElementById('db-store-tab').value; const rows = storeName === 'audits' ? cachedAudits : cachedScans;
+      const users = Array.from(new Set(rows.map(s => s.user || 'guest'))); const sel = document.getElementById('db-user-filter'), prev = sel.value || 'ALL';
+      sel.innerHTML = '<option value="ALL">All Users</option>' + users.map(u => `<option value="${esc(u)}">${esc(u)}</option>`).join(''); sel.value = users.includes(prev) ? prev : 'ALL';
+      const { list } = getFilteredDbRows();
+      document.getElementById('db-records').innerHTML = list.length ? list.map(s => {
+        const text = s.input || `${s.action}: ${s.detail}`;
+        return `<div class="sub rounded-lg p-3 flex justify-between items-center gap-2"><span><span class="badge-info px-2 py-0.5 rounded mr-1.5">${esc(s.user)}</span>${esc(text)}</span><span class="flex items-center gap-2 shrink-0"><span class="badge-safe px-2 py-0.5 rounded-full">${toBn(s.score ?? 'LOG')}</span><button type="button" class="badge-danger px-2 py-0.5 rounded" onclick="window.__deleteDbRow('${storeName}','${esc(s.at)}','${esc(text)}')">×</button></span></div>`;
+      }).join('') : '<div class="text-[var(--muted)]">No records.</div>';
+    }
+    ['db-store-tab','db-user-filter'].forEach(id => document.getElementById(id).onchange = renderMultiUserDB);
+    document.getElementById('db-search').oninput = renderMultiUserDB;
+    document.getElementById('db-clear-btn').onclick = async () => { localStorage.removeItem('shurokkha_v15_scans'); localStorage.removeItem('shurokkha_v15_audits'); if (db) { try { db.transaction('scans','readwrite').objectStore('scans').clear(); db.transaction('audits','readwrite').objectStore('audits').clear(); } catch(_){} } renderMultiUserDB(); toast('Cleared'); };
+    document.getElementById('db-csv-btn').onclick = () => { const { storeName, list } = getFilteredDbRows(); const csv = storeName === 'audits' ? ['User,Action,Detail,At', ...list.map(s => [csvCell(s.user), csvCell(s.action), csvCell(s.detail), csvCell(s.at)].join(','))].join('\n') : ['User,Type,Score,At,Input', ...list.map(s => [csvCell(s.user), csvCell(s.type), csvCell(s.score), csvCell(s.at), csvCell(s.input)].join(','))].join('\n'); dlFile(`shurokkha-${storeName}-v15.csv`, '\uFEFF' + csv, 'text/csv'); };
+    document.getElementById('export-json-btn').onclick = async () => { dlFile('shurokkha-v15-backup.json', JSON.stringify({ version: '15.0', scans: await dbGetAll('scans'), audits: await dbGetAll('audits') }, null, 2), 'application/json'); };
+    document.getElementById('import-json-file').onchange = async e => { const f = e.target.files?.[0]; if (!f) return; try { const d = JSON.parse(await f.text()); for (const s of (d.scans||[])) await dbAdd('scans', s, { preserveMeta: true, dedupe: true }); for (const a of (d.audits||[])) await dbAdd('audits', a, { preserveMeta: true, dedupe: true }); if (!document.getElementById('sec-db').classList.contains('hidden')) await renderMultiUserDB(); toast('Restored'); } catch (_) { toast('Invalid JSON'); } e.target.value = ''; };
+
+    (async () => {
+      applyLang(localStorage.getItem('shurokkha_v15_lang') || 'bn'); await openDB(); loadSpeech();
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) { try { const reg = await navigator.serviceWorker.getRegistration('./sw.js'); if (!reg) await navigator.serviceWorker.register('./sw.js'); document.getElementById('pwa-status').textContent = 'Offline PWA Active'; } catch (_) {} }
+      const sess = JSON.parse(localStorage.getItem('shurokkha_v15_session') || 'null'); if (sess?.user) await loginSuccess(sess.user, sess.prov || 'Session');
+    })();
+  })();
+  </script>
+</body>
+</html>
