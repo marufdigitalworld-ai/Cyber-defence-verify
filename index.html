@@ -346,3 +346,120 @@ if(existing&&Date.now()-existing.at<18e5)enterApp(existing.user,existing.method)
 </script>
 </body>
 </html>
+export default {
+  async fetch(request, env) {
+    const cors = {
+      "Access-Control-Allow-Origin": "*", // প্রোডাকশনে আপনার GitHub Pages URL দিন
+      "Access-Control-Allow-Methods": "POST, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type"
+    };
+    if (request.method === "OPTIONS") return new Response(null, { headers: cors });
+
+    const url = new URL(request.url);
+    const body = await request.json().catch(() => ({}));
+
+    // ১) Email/Phone OTP পাঠানো (Resend / Email API উদাহরণ)
+    if (url.pathname === "/send-otp") {
+      const { target, otp } = body;
+      if (!target || !otp) return Response.json({ ok: false, error: "Missing fields" }, { status: 400, headers: cors });
+
+      // env.RESEND_API_KEY Cloudflare Dashboard-এ Secret হিসেবে রাখবেন
+      const res = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          "Authorization": `Bearer ${env.RESEND_API_KEY}`,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          from: "Shield Protector <onboarding@resend.dev>",
+          to: [target],
+          subject: "Your Shield Protector Verification Code",
+          text: `Your OTP code is: ${otp}. It expires in 3 minutes.`
+        })
+      });
+      return Response.json({ ok: res.ok }, { status: res.status, headers: cors });
+    }
+
+    // ২) Dark Web / Breach চেক (HaveIBeenPwned / VirusTotal উদাহরণ)
+    if (url.pathname === "/breach-check") {
+      const { indicator } = body;
+      if (!indicator) return Response.json({ ok: false }, { status: 400, headers: cors });
+
+      // env.HIBP_API_KEY থাকলে রিয়েল চেক হবে
+      if (!env.HIBP_API_KEY) {
+        return Response.json({ ok: true, mode: "advisory", message: "API key not configured on Worker" }, { headers: cors });
+      }
+      const res = await fetch(`https://haveibeenpwned.com/api/v3/breachedaccount/${encodeURIComponent(indicator)}`, {
+        headers: { "hibp-api-key": env.HIBP_API_KEY, "user-agent": "Shield-Protector" }
+      });
+      if (res.status === 404) return Response.json({ ok: true, breached: false }, { headers: cors });
+      const data = await res.json().catch(() => []);
+      return Response.json({ ok: true, breached: true, count: data.length, breaches: data }, { headers: cors });
+    }
+
+    return Response.json({ ok: false, error: "Route not found" }, { status: 404, headers: cors });
+  }
+};
+// === ADVANCED UPGRADE: Passkey (WebAuthn) + Worker Bridge ===
+const WORKER_BASE = ""; // আপনার Cloudflare Worker URL এখানে বসান (যেমন: https://shield-api.yourname.workers.dev)
+
+// ১) Worker-এ রিয়েল OTP পাঠানো
+async function sendRealOtpViaWorker(target, otp) {
+  if (!WORKER_BASE) return { ok: false, reason: "No Worker URL configured" };
+  try {
+    const r = await fetch(`${WORKER_BASE}/send-otp`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ target, otp })
+    });
+    return await r.json();
+  } catch (e) {
+    return { ok: false, reason: e.message };
+  }
+}
+
+// ২) Worker দিয়ে Dark Web / Breach চেক
+async function checkBreachViaWorker(indicator) {
+  if (!WORKER_BASE) return null;
+  try {
+    const r = await fetch(`${WORKER_BASE}/breach-check`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ indicator })
+    });
+    return await r.json();
+  } catch {
+    return null;
+  }
+}
+
+// ৩) WebAuthn / Passkey (Fingerprint / FaceID) লোকাল রেজিস্ট্রেশন (HTTPS আবশ্যক)
+async function registerPasskey(userEmail) {
+  if (!window.PublicKeyCredential) {
+    alert("এই ব্রাউজার বা ডিভাইসে Passkey সাপোর্ট নেই।");
+    return false;
+  }
+  try {
+    const challenge = crypto.getRandomValues(new Uint8Array(32));
+    const userId = new TextEncoder().encode(userEmail || "shield-user");
+    const cred = await navigator.credentials.create({
+      publicKey: {
+        challenge,
+        rp: { name: "Shield Protector" },
+        user: { id: userId, name: userEmail, displayName: userEmail },
+        pubKeyCredParams: [{ type: "public-key", alg: -7 }],
+        authenticatorSelection: { userVerification: "preferred" },
+        timeout: 60000
+      }
+    });
+    if (cred) {
+      localStorage.setItem("ult_passkey_id", cred.id);
+      alert("Passkey (Biometric) সফলভাবে যুক্ত হয়েছে!");
+      return true;
+    }
+  } catch (e) {
+    alert("Passkey বাতিল বা ব্যর্থ হয়েছে: " + e.message);
+  }
+  return false;
+}
+
