@@ -3,29 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0b1020" />
+  <meta name="theme-color" content="#071326" />
   <link rel="manifest" href="manifest.json" />
-  <title>Shurokkha Shield Pro v15.0 — All-in-One Master</title>
+  <title>Shurokkha Shield Pro v16.0 — Cyber Defense & Toolkit</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
   <style>
     :root {
-      --bg: #0b1020; --surface: #111827; --sub-surface: #182235;
-      --text: #f3f4f6; --muted: #9ca3af; --border: #263248;
-      --primary: #38bdf8; --primary-fg: #06131e;
+      --bg: #060e1f; --surface: #0d1a33; --sub-surface: #132547;
+      --text: #f1f5f9; --muted: #93c5fd; --border: #1e3a6e;
+      --primary: #38bdf8; --primary-fg: #041222;
       --success: #22c55e; --warning: #f59e0b; --error: #ef4444;
     }
     [data-theme="light"] {
-      --bg: #f4f7fb; --surface: #ffffff; --sub-surface: #eef2f7;
-      --text: #0f172a; --muted: #475569; --border: #cbd5e1;
+      --bg: #eef5ff; --surface: #ffffff; --sub-surface: #e2eeff;
+      --text: #0f172a; --muted: #1d4ed8; --border: #93c5fd;
       --primary: #0284c7; --primary-fg: #ffffff;
       --success: #16a34a; --warning: #d97706; --error: #dc2626;
     }
     body { background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, sans-serif; }
     .card { background: var(--surface); border: 1px solid var(--border); }
     .sub { background: var(--sub-surface); border: 1px solid var(--border); }
-    .btn-p { background: var(--primary); color: var(--primary-fg); }
-    .btn-s { background: var(--sub-surface); color: var(--text); border: 1px solid var(--border); }
+    .btn-p { background: var(--primary); color: var(--primary-fg); cursor: pointer; }
+    .btn-s { background: var(--sub-surface); color: var(--text); border: 1px solid var(--border); cursor: pointer; }
+    .btn-clear { background: rgba(239,68,68,.18); color: #fca5a5; border: 1px solid rgba(239,68,68,.45); cursor: pointer; min-width: 44px; min-height: 38px; font-weight: 700; }
     .badge-safe { background: rgba(34,197,94,.16); color: var(--success); border: 1px solid rgba(34,197,94,.35); }
     .badge-warn { background: rgba(245,158,11,.16); color: var(--warning); border: 1px solid rgba(245,158,11,.35); }
     .badge-danger { background: rgba(239,68,68,.16); color: var(--error); border: 1px solid rgba(239,68,68,.35); }
@@ -33,33 +34,34 @@
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; overflow-x: auto; }
     .diff-add { background: rgba(34,197,94,.14); color: var(--success); }
     .diff-del { background: rgba(239,68,68,.14); color: var(--error); }
+    .cyber-hero {
+      background:
+        radial-gradient(circle at 80% 20%, rgba(56,189,248,.28), transparent 45%),
+        radial-gradient(circle at 15% 80%, rgba(29,78,216,.35), transparent 50%),
+        linear-gradient(135deg, #071936 0%, #0c2b5e 55%, #071326 100%);
+      border: 1px solid rgba(56,189,248,.35);
+    }
   </style>
 </head>
 <body class="min-h-screen antialiased">
-  <div id="toast" class="fixed bottom-4 right-4 z-50 hidden max-w-sm rounded-lg px-4 py-2.5 text-xs font-medium shadow-lg card"></div>
+  <div id="toast" class="fixed bottom-4 right-4 z-50 hidden max-w-sm rounded-lg px-4 py-2.5 text-xs font-semibold shadow-lg card"></div>
 
   <!-- AUTH GATE -->
-  <section id="auth-gate" class="min-h-screen flex items-center justify-center p-4">
-    <div class="w-full max-w-2xl card rounded-2xl p-6 space-y-4 shadow-xl">
+  <section id="auth-gate" class="min-h-screen flex items-center justify-center p-4 cyber-hero">
+    <div class="w-full max-w-2xl card rounded-2xl p-6 space-y-4 shadow-2xl">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
-          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1020'/%3E%3Cpath d='M32 10l18 7v14c0 12-7.6 20.5-18 24-10.4-3.5-18-12-18-24V17l18-7z' fill='%2338bdf8'/%3E%3C/svg%3E" alt="Logo" class="w-11 h-11 rounded-xl shrink-0" />
+          <div class="w-12 h-12 rounded-xl sub flex items-center justify-center text-2xl shrink-0">🛡️</div>
           <div>
-            <span class="badge-info px-2.5 py-0.5 rounded-full text-xs font-semibold">Shurokkha Shield Pro v15.0 · SINGLE-FILE</span>
-            <h1 id="auth-title" class="text-xl font-bold mt-1">সুরক্ষা শিল্ড প্রো — OTP ও প্রবেশ</h1>
+            <span class="badge-info px-2.5 py-0.5 rounded-full text-xs font-semibold">Shurokkha Shield Pro v16.0</span>
+            <h1 id="auth-title" class="text-xl font-bold mt-1">সুরক্ষা শিল্ড প্রো — লগইন ও প্রবেশ</h1>
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-1.5">
           <select id="auth-lang-select" aria-label="Language" class="sub rounded-lg px-2.5 py-1.5 text-xs font-semibold">
-            <option value="bn">বাংলা (BN)</option>
-            <option value="en">English (EN)</option>
-            <option value="hi">हिन्दी (HI)</option>
-            <option value="ar">العربية (AR)</option>
-            <option value="es">Español (ES)</option>
-            <option value="fr">Français (FR)</option>
-            <option value="pt">Português (PT)</option>
-            <option value="de">Deutsch (DE)</option>
-            <option value="ja">日本語 (JA)</option>
+            <option value="bn">বাংলা (BN)</option><option value="en">English (EN)</option><option value="hi">हिन्दी (HI)</option>
+            <option value="ar">العربية (AR)</option><option value="es">Español (ES)</option><option value="fr">Français (FR)</option>
+            <option value="pt">Português (PT)</option><option value="de">Deutsch (DE)</option><option value="ja">日本語 (JA)</option>
             <option value="zh">中文 (ZH)</option>
           </select>
           <button id="auth-theme-btn" type="button" class="btn-s rounded-lg px-2.5 py-1.5 text-xs font-semibold">☀️ Light</button>
@@ -67,36 +69,22 @@
       </div>
 
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-xs">
-        <button id="tab-otp-email" type="button" class="btn-p rounded-lg py-2 font-semibold">✉️ Gmail OTP</button>
-        <button id="tab-otp-mobile" type="button" class="btn-s rounded-lg py-2 font-semibold">📱 Mobile OTP</button>
-        <button id="tab-otp-fb" type="button" class="btn-s rounded-lg py-2 font-semibold">📘 Facebook</button>
-        <button id="tab-otp-local" type="button" class="btn-s rounded-lg py-2 font-semibold">🔑 Local PIN</button>
+        <button id="tab-otp-email" type="button" class="btn-p rounded-lg py-2.5 font-semibold">✉️ Gmail OTP</button>
+        <button id="tab-otp-mobile" type="button" class="btn-s rounded-lg py-2.5 font-semibold">📱 Mobile OTP</button>
+        <button id="tab-otp-fb" type="button" class="btn-s rounded-lg py-2.5 font-semibold">📘 Facebook</button>
+        <button id="tab-otp-local" type="button" class="btn-s rounded-lg py-2.5 font-semibold">🔑 Local PIN</button>
       </div>
 
       <div id="otp-box" class="space-y-3">
         <div>
           <label id="otp-label" for="otp-target" class="block text-xs font-medium mb-1">Gmail / Email Address</label>
           <div class="flex flex-wrap sm:flex-nowrap gap-2">
-            <input id="otp-target" type="text" placeholder="name@gmail.com" class="flex-1 rounded-lg px-3 py-2 text-sm sub" />
-            <button id="send-otp-btn" type="button" class="btn-p rounded-lg px-3 py-2 text-xs font-semibold shrink-0">Send OTP</button>
-            <button id="resend-otp-btn" type="button" disabled class="btn-s rounded-lg px-2.5 py-2 text-xs font-semibold shrink-0 opacity-60">Resend</button>
+            <input id="otp-target" type="text" placeholder="name@gmail.com" class="flex-1 rounded-lg px-3 py-2.5 text-sm sub" />
+            <button type="button" data-clear-for="otp-target" class="btn-clear rounded-lg px-3 text-sm" title="Clear">×</button>
+            <button id="send-otp-btn" type="button" class="btn-p rounded-lg px-3.5 py-2.5 text-xs font-semibold shrink-0">Send OTP</button>
+            <button id="resend-otp-btn" type="button" disabled class="btn-s rounded-lg px-2.5 py-2.5 text-xs font-semibold shrink-0 opacity-60">Resend</button>
           </div>
         </div>
-
-        <details class="sub rounded-xl p-3 text-xs">
-          <summary class="cursor-pointer font-semibold">⚙️ রিয়েল Gmail/SMS/Facebook কেন সরাসরি যায় না? (Worker / OAuth সেটিংস)</summary>
-          <div class="mt-2.5 space-y-2">
-            <p class="text-[var(--muted)]">শুধু HTML ফাইলে সরাসরি Google/SMS/Meta API কল করা যায় না। নিচে Cloudflare Worker URL দিলে Gmail OTP পাঠানো যাবে; না থাকলে Local Demo OTP ও Mailto Draft দিয়ে সাথে সাথে ঢুকতে পারবেন।</p>
-            <input id="otp-webhook-url" type="text" placeholder="https://shurokkha-otp.<subdomain>.workers.dev" class="w-full rounded-lg px-2.5 py-1.5 mono card" />
-            <input id="fb-app-id" type="text" placeholder="Optional Facebook App ID (OAuth redirect)" class="w-full rounded-lg px-2.5 py-1.5 mono card" />
-            <div class="flex flex-wrap gap-2">
-              <button id="save-webhook-btn" type="button" class="btn-s rounded-lg px-2.5 py-1 font-semibold">Save</button>
-              <button id="clear-webhook-btn" type="button" class="btn-s rounded-lg px-2.5 py-1 font-semibold">Clear</button>
-              <a id="mailto-otp-link" href="#" class="btn-s rounded-lg px-2.5 py-1 font-semibold">📧 Mailto Draft</a>
-              <button id="fb-oauth-btn" type="button" class="btn-s rounded-lg px-2.5 py-1 font-semibold">📘 FB OAuth Test</button>
-            </div>
-          </div>
-        </details>
 
         <div id="otp-status" class="hidden flex justify-between text-[11px] text-[var(--muted)]">
           <span>TTL: <strong id="otp-ttl">03:00</strong></span>
@@ -105,37 +93,58 @@
 
         <div id="otp-demo" class="hidden badge-info rounded-lg px-3 py-2 text-xs flex items-center justify-between gap-2">
           <span>Local Demo OTP: <strong id="otp-code-val" class="mono"></strong></span>
-          <button id="autofill-otp-btn" type="button" class="btn-s rounded px-2 py-0.5 text-xs font-semibold">Auto-Fill</button>
+          <button id="autofill-otp-btn" type="button" class="btn-s rounded px-2.5 py-1 text-xs font-semibold">Auto-Fill</button>
         </div>
 
         <div id="otp-verify-box" class="hidden flex gap-2">
-          <input id="otp-input" type="text" maxlength="6" inputmode="numeric" placeholder="6-digit OTP" class="flex-1 rounded-lg px-3 py-2 text-sm mono sub" />
-          <button id="verify-otp-btn" type="button" class="btn-p rounded-lg px-4 py-2 text-xs font-semibold">Verify & Enter</button>
+          <input id="otp-input" type="text" maxlength="6" inputmode="numeric" placeholder="6-digit OTP" class="flex-1 rounded-lg px-3 py-2.5 text-sm mono sub" />
+          <button type="button" data-clear-for="otp-input" class="btn-clear rounded-lg px-3 text-sm">×</button>
+          <button id="verify-otp-btn" type="button" class="btn-p rounded-lg px-4 py-2.5 text-xs font-semibold">Verify & Enter</button>
         </div>
+
+        <details class="sub rounded-xl p-3 text-xs">
+          <summary class="cursor-pointer font-semibold">⚙️ Worker / OAuth সেটিংস (রিয়েল Gmail/SMS/FB)</summary>
+          <div class="mt-2.5 space-y-2">
+            <input id="otp-webhook-url" type="text" placeholder="https://shurokkha-otp.<subdomain>.workers.dev" class="w-full rounded-lg px-2.5 py-2 mono card" />
+            <input id="fb-app-id" type="text" placeholder="Optional Facebook App ID" class="w-full rounded-lg px-2.5 py-2 mono card" />
+            <div class="flex flex-wrap gap-2">
+              <button id="save-webhook-btn" type="button" class="btn-s rounded-lg px-3 py-1.5 font-semibold">Save</button>
+              <button id="clear-webhook-btn" type="button" class="btn-clear rounded-lg px-3 text-xs">× Clear</button>
+              <a id="mailto-otp-link" href="#" class="btn-s rounded-lg px-3 py-1.5 font-semibold">📧 Mailto Draft</a>
+              <button id="fb-oauth-btn" type="button" class="btn-s rounded-lg px-3 py-1.5 font-semibold">📘 FB OAuth</button>
+            </div>
+          </div>
+        </details>
       </div>
 
       <div id="fb-box" class="hidden sub rounded-xl p-4 space-y-3 text-xs">
-        <div class="font-semibold">Facebook Login Mode</div>
-        <p class="text-[var(--muted)]">Live Facebook OAuth-এর জন্য HTTPS হোস্টিং ও Meta App ID লাগে। লোকাল/অফলাইন টেস্টিংয়ের জন্য নিচের বাটনে চাপুন।</p>
+        <div class="font-semibold">Facebook Login</div>
         <div class="flex flex-wrap gap-2">
-          <button id="fb-demo-login-btn" type="button" class="btn-p rounded-lg px-4 py-2 font-semibold">📘 Continue as FB Demo User</button>
-          <button id="fb-launch-oauth-btn" type="button" class="btn-s rounded-lg px-4 py-2 font-semibold">Open Meta OAuth URL</button>
+          <button id="fb-demo-login-btn" type="button" class="btn-p rounded-lg px-4 py-2.5 font-semibold">📘 Continue as FB Demo User</button>
+          <button id="fb-launch-oauth-btn" type="button" class="btn-s rounded-lg px-4 py-2.5 font-semibold">Open Meta OAuth URL</button>
         </div>
       </div>
 
       <form id="local-auth-form" class="hidden space-y-3" novalidate>
-        <input id="local-user" type="text" placeholder="Username / Email" class="w-full rounded-lg px-3 py-2 text-sm sub" />
-        <input id="local-pin" type="password" placeholder="PIN (min 4 chars)" class="w-full rounded-lg px-3 py-2 text-sm sub" />
+        <div class="flex gap-2">
+          <input id="local-user" type="text" placeholder="Username / Email" class="flex-1 rounded-lg px-3 py-2.5 text-sm sub" />
+          <button type="button" data-clear-for="local-user" class="btn-clear rounded-lg px-3 text-sm">×</button>
+        </div>
+        <div class="flex gap-2">
+          <input id="local-pin" type="password" placeholder="PIN (min 4 chars)" class="flex-1 rounded-lg px-3 py-2.5 text-sm sub" />
+          <button type="button" data-clear-for="local-pin" class="btn-clear rounded-lg px-3 text-sm">×</button>
+        </div>
         <button type="submit" class="w-full btn-p rounded-lg py-2.5 text-sm font-semibold">Create / Enter</button>
       </form>
 
       <div id="auth-err" class="hidden badge-danger rounded-lg px-3 py-2 text-xs"></div>
 
-      <div id="saved-profile" class="hidden sub rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
-        <div><span class="text-[var(--muted)]">Saved Profile:</span> <strong id="saved-profile-name"></strong></div>
-        <div class="flex gap-1.5">
-          <button id="quick-enter-btn" type="button" class="btn-p rounded-lg px-3 py-1 font-semibold">Quick Enter</button>
-          <button id="forget-profile-btn" type="button" class="btn-s rounded-lg px-2.5 py-1">Forget</button>
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[var(--border)] text-xs">
+        <button id="instant-guest-btn" type="button" class="btn-s rounded-lg px-3.5 py-2 font-semibold">⚡ Instant Guest Access</button>
+        <div id="saved-profile" class="hidden flex items-center gap-2">
+          <span id="saved-profile-name" class="font-semibold"></span>
+          <button id="quick-enter-btn" type="button" class="btn-p rounded-lg px-3 py-1.5 font-semibold">Quick Enter</button>
+          <button id="forget-profile-btn" type="button" class="btn-clear rounded-lg px-2.5 text-xs">×</button>
         </div>
       </div>
     </div>
@@ -146,21 +155,15 @@
     <header class="sticky top-0 z-30 card border-b">
       <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-2.5">
-          <span class="font-bold text-base">🛡️ Shurokkha Shield Pro v15.0</span>
+          <span class="font-bold text-base">🛡️ Shurokkha Shield Pro v16.0</span>
           <span class="badge-safe px-2 py-0.5 rounded-full text-xs" id="pwa-status">PWA Ready</span>
         </div>
         <div class="flex flex-wrap items-center gap-2 text-xs">
           <span class="badge-info px-2.5 py-1 rounded-full font-semibold" id="user-badge">User</span>
           <select id="app-lang-select" aria-label="App Language" class="sub rounded-lg px-2.5 py-1.5 font-semibold">
-            <option value="bn">বাংলা (BN)</option>
-            <option value="en">English (EN)</option>
-            <option value="hi">हिन्दी (HI)</option>
-            <option value="ar">العربية (AR)</option>
-            <option value="es">Español (ES)</option>
-            <option value="fr">Français (FR)</option>
-            <option value="pt">Português (PT)</option>
-            <option value="de">Deutsch (DE)</option>
-            <option value="ja">日本語 (JA)</option>
+            <option value="bn">বাংলা (BN)</option><option value="en">English (EN)</option><option value="hi">हिन्दी (HI)</option>
+            <option value="ar">العربية (AR)</option><option value="es">Español (ES)</option><option value="fr">Français (FR)</option>
+            <option value="pt">Português (PT)</option><option value="de">Deutsch (DE)</option><option value="ja">日本語 (JA)</option>
             <option value="zh">中文 (ZH)</option>
           </select>
           <button id="theme-btn" type="button" class="btn-s rounded-lg px-2.5 py-1.5">☀️ Light</button>
@@ -168,7 +171,7 @@
         </div>
       </div>
       <nav class="max-w-7xl mx-auto px-4 pb-2.5 flex flex-wrap gap-1.5 text-xs">
-        <button data-nav="overview" class="btn-p rounded-lg px-3 py-1.5 font-semibold">Overview</button>
+        <button data-nav="overview" class="btn-p rounded-lg px-3 py-1.5 font-semibold">🏠 Home</button>
         <button data-nav="codefix" class="btn-s rounded-lg px-3 py-1.5 font-semibold">🛠️ Auditor & Diff</button>
         <button data-nav="scan" class="btn-s rounded-lg px-3 py-1.5 font-semibold">🔍 Smart Scan</button>
         <button data-nav="jwt" class="btn-s rounded-lg px-3 py-1.5 font-semibold">🎟️ JWT & Entropy</button>
@@ -183,26 +186,68 @@
     </header>
 
     <main class="max-w-7xl w-full mx-auto px-4 py-6 flex-1 space-y-6">
-      <!-- OVERVIEW -->
-      <section id="sec-overview" class="space-y-4">
+      <!-- HOMEPAGE / OVERVIEW -->
+      <section id="sec-overview" class="space-y-5">
+        <div class="cyber-hero rounded-2xl p-6 grid lg:grid-cols-3 gap-6 items-center">
+          <div class="lg:col-span-2 space-y-2.5">
+            <span class="badge-info px-3 py-1 rounded-full text-xs font-semibold">BLUE CYBER COMMAND · DEFENSIVE TOOLKIT</span>
+            <h2 class="text-2xl font-bold text-white">Cyber Security & Ethical Hacking Defense Hub</h2>
+            <p class="text-xs sm:text-sm text-sky-100/85">কোড অডিট, ফিশিং/পুনিকোড বিশ্লেষণ, JWT ডিকোডিং, CSP হেডার যাচাই, TOTP 2FA এবং লোকাল এনক্রিপ্টেড রেকর্ড—সব এক জায়গায়।</p>
+            <div class="flex flex-wrap gap-2 pt-1 text-xs">
+              <button data-jump="codefix" type="button" class="btn-p rounded-lg px-4 py-2 font-semibold">🛠️ Code Auditor</button>
+              <button data-jump="scan" type="button" class="btn-s rounded-lg px-4 py-2 font-semibold">🔍 Phishing Scan</button>
+              <button data-jump="headers" type="button" class="btn-s rounded-lg px-4 py-2 font-semibold">🧱 CSP Audit</button>
+            </div>
+          </div>
+          <svg viewBox="0 0 240 150" class="w-full h-36 rounded-xl bg-sky-950/60 border border-sky-400/30 p-3">
+            <g stroke="#38bdf8" stroke-opacity=".22" fill="none">
+              <path d="M0 30H240M0 60H240M0 90H240M0 120H240M48 0V150M96 0V150M144 0V150M192 0V150"/>
+            </g>
+            <path d="M120 20l44 18v34c0 30-18 52-44 62-26-10-44-32-44-62V38l44-18z" fill="#0ea5e9" fill-opacity=".22" stroke="#38bdf8" stroke-width="2.5"/>
+            <path d="M104 75l11 11 22-24" stroke="#7dd3fc" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="42" cy="40" r="4" fill="#38bdf8"/><circle cx="198" cy="112" r="4" fill="#22c55e"/>
+          </svg>
+        </div>
+
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 text-xs">
-          <div class="card rounded-xl p-4"><div class="text-[var(--muted)]">Database</div><div class="text-lg font-bold mt-1">IndexedDB v15</div></div>
+          <div class="card rounded-xl p-4"><div class="text-[var(--muted)]">Database</div><div class="text-lg font-bold mt-1">IndexedDB v16</div></div>
           <div class="card rounded-xl p-4"><div class="text-[var(--muted)]">Total Scans</div><div id="ov-scans" class="text-lg font-bold mt-1">0</div></div>
           <div class="card rounded-xl p-4"><div class="text-[var(--muted)]">Max Risk</div><div id="ov-max-risk" class="text-lg font-bold mt-1">0</div></div>
           <div class="card rounded-xl p-4"><div class="text-[var(--muted)]">Audit Logs</div><div id="ov-audits" class="text-lg font-bold mt-1">0</div></div>
         </div>
-        <div class="card rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3 text-xs">
-          <div>
-            <h2 class="text-base font-bold">Shurokkha Shield Pro v15.0 — All-in-One Master</h2>
-            <p class="text-[var(--muted)] mt-1">10 languages (RTL), Gmail/Mobile/Facebook/PIN Auth, Auditor + LCS Diff, Smart Scan, JWT/Entropy, QR + History, Speech, WebCrypto/Codec, Regex, 2FA, CSP, Notes, Multi-User DB & Embedded Bundle Files.</p>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <button id="export-json-btn" type="button" class="btn-p rounded-lg px-3.5 py-2 font-semibold">JSON Backup</button>
-            <label class="btn-s rounded-lg px-3.5 py-2 font-semibold cursor-pointer">
-              JSON Restore <input id="import-json-file" type="file" accept="application/json" class="hidden" />
-            </label>
-            <button id="go-codefix-btn" type="button" class="btn-s rounded-lg px-3.5 py-2 font-semibold">Open Auditor →</button>
-          </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5 text-xs">
+          <button data-jump="codefix" type="button" class="card rounded-xl p-4 text-left hover:border-sky-400 transition">
+            <div class="font-bold text-sm">🛠️ Exploit-Pattern & Secret Auditor</div>
+            <p class="text-[var(--muted)] mt-1">XSS, eval, C gets/strcpy ও API key শনাক্ত করে LCS diff দেখায়।</p>
+          </button>
+          <button data-jump="scan" type="button" class="card rounded-xl p-4 text-left hover:border-sky-400 transition">
+            <div class="font-bold text-sm">🔍 URL / Punycode / SQLi Scanner</div>
+            <p class="text-[var(--muted)] mt-1">সন্দেহজনক লিংক, IP-URL ও ইনজেকশন পেলোড স্কোর করে।</p>
+          </button>
+          <button data-jump="jwt" type="button" class="card rounded-xl p-4 text-left hover:border-sky-400 transition">
+            <div class="font-bold text-sm">🎟️ JWT & Entropy Analyzer</div>
+            <p class="text-[var(--muted)] mt-1">টোকেন হেডার/পেলোড ডিকোড ও র‍্যান্ডমনেস বিট হিসাব করে।</p>
+          </button>
+          <button data-jump="regex2fa" type="button" class="card rounded-xl p-4 text-left hover:border-sky-400 transition">
+            <div class="font-bold text-sm">🧪 Regex Lab & TOTP 2FA</div>
+            <p class="text-[var(--muted)] mt-1">লাইভ Regex ম্যাচিং এবং ৩০ সেকেন্ডের 2FA কোড।</p>
+          </button>
+          <button data-jump="prog" type="button" class="card rounded-xl p-4 text-left hover:border-sky-400 transition">
+            <div class="font-bold text-sm">🔐 SHA Hash, Codec & Password</div>
+            <p class="text-[var(--muted)] mt-1">SHA-256/512, Base64/URL ও শক্তিশালী পাসওয়ার্ড জেনারেটর।</p>
+          </button>
+          <button data-jump="db" type="button" class="card rounded-xl p-4 text-left hover:border-sky-400 transition">
+            <div class="font-bold text-sm">🗄️ Multi-User DB & Backup</div>
+            <p class="text-[var(--muted)] mt-1">JSON/CSV ব্যাকআপ, রিস্টোর ও একক রেকর্ড ডিলিট।</p>
+          </button>
+        </div>
+
+        <div class="card rounded-2xl p-4 flex flex-wrap gap-2 text-xs">
+          <button id="export-json-btn" type="button" class="btn-p rounded-lg px-3.5 py-2 font-semibold">JSON Backup</button>
+          <label class="btn-s rounded-lg px-3.5 py-2 font-semibold cursor-pointer">
+            JSON Restore <input id="import-json-file" type="file" accept="application/json" class="hidden" />
+          </label>
         </div>
       </section>
 
@@ -217,12 +262,15 @@
                 <option value="c">C/C++</option><option value="php">PHP</option><option value="sql">SQL</option><option value="env">ENV</option>
               </select>
               <label class="btn-s rounded-lg px-2.5 py-1.5 font-semibold cursor-pointer">Load <input id="code-file" type="file" class="hidden" /></label>
-              <button type="button" data-csample="multi" class="btn-s rounded-lg px-2.5 py-1.5">Sample: Code+Secret</button>
+              <button type="button" data-csample="multi" class="btn-s rounded-lg px-2.5 py-1.5">Sample</button>
               <button type="button" data-csample="py" class="btn-s rounded-lg px-2.5 py-1.5">Python</button>
               <button type="button" data-csample="c" class="btn-s rounded-lg px-2.5 py-1.5">C/C++</button>
             </div>
           </div>
-          <textarea id="code-raw" rows="7" placeholder="Paste code, SQL, config, or secrets..." class="w-full rounded-xl p-3 mono sub"></textarea>
+          <div class="flex gap-2 items-start">
+            <textarea id="code-raw" rows="7" placeholder="Paste code, SQL, config, or secrets..." class="flex-1 rounded-xl p-3 mono sub"></textarea>
+            <button type="button" data-clear-for="code-raw" class="btn-clear rounded-lg px-3 text-sm" title="Clear">×</button>
+          </div>
           <div class="flex flex-wrap gap-2">
             <button id="code-run-btn" type="button" class="btn-p rounded-lg px-4 py-2 font-semibold">Audit & Auto-Fix</button>
             <button id="code-copy-fixed-btn" type="button" class="btn-s rounded-lg px-3.5 py-2 font-semibold">Copy Patched</button>
@@ -253,7 +301,10 @@
               <button type="button" data-sample="code" class="btn-s rounded-lg px-2.5 py-1">SQLi/RCE</button>
             </div>
           </div>
-          <textarea id="smart-input" rows="4" class="w-full rounded-lg p-3 mono sub"></textarea>
+          <div class="flex gap-2 items-start">
+            <textarea id="smart-input" rows="4" class="flex-1 rounded-lg p-3 mono sub"></textarea>
+            <button type="button" data-clear-for="smart-input" class="btn-clear rounded-lg px-3 text-sm">×</button>
+          </div>
           <button id="smart-scan-btn" type="button" class="btn-p rounded-lg px-4 py-2 font-semibold">Analyze</button>
           <div id="smart-result" class="hidden sub rounded-xl p-4"></div>
         </div>
@@ -264,13 +315,19 @@
         <div class="grid lg:grid-cols-2 gap-4">
           <div class="card rounded-2xl p-5 space-y-3">
             <h2 class="text-base font-bold">🎟️ JWT Decoder</h2>
-            <textarea id="jwt-in" rows="4" class="w-full rounded-lg p-3 mono sub"></textarea>
+            <div class="flex gap-2 items-start">
+              <textarea id="jwt-in" rows="4" class="flex-1 rounded-lg p-3 mono sub"></textarea>
+              <button type="button" data-clear-for="jwt-in" class="btn-clear rounded-lg px-3 text-sm">×</button>
+            </div>
             <button id="jwt-decode-btn" type="button" class="btn-p rounded-lg px-4 py-2 font-semibold">Decode</button>
             <pre id="jwt-out" class="sub rounded-xl p-3 mono whitespace-pre-wrap">—</pre>
           </div>
           <div class="card rounded-2xl p-5 space-y-3">
             <h2 class="text-base font-bold">📊 Entropy Calculator</h2>
-            <textarea id="ent-in" rows="4" class="w-full rounded-lg p-3 mono sub"></textarea>
+            <div class="flex gap-2 items-start">
+              <textarea id="ent-in" rows="4" class="flex-1 rounded-lg p-3 mono sub"></textarea>
+              <button type="button" data-clear-for="ent-in" class="btn-clear rounded-lg px-3 text-sm">×</button>
+            </div>
             <button id="ent-calc-btn" type="button" class="btn-p rounded-lg px-4 py-2 font-semibold">Calculate</button>
             <div id="ent-out" class="sub rounded-xl p-3 mono">—</div>
           </div>
@@ -316,7 +373,10 @@
               <button id="speech-copy-btn" type="button" class="btn-s rounded-lg px-3 py-1.5 font-semibold">Copy</button>
             </div>
           </div>
-          <textarea id="speech-text" rows="7" class="w-full rounded-xl p-4 sub text-sm"></textarea>
+          <div class="flex gap-2 items-start">
+            <textarea id="speech-text" rows="7" class="flex-1 rounded-xl p-4 sub text-sm"></textarea>
+            <button type="button" data-clear-for="speech-text" class="btn-clear rounded-lg px-3 text-sm">×</button>
+          </div>
         </div>
       </section>
 
@@ -325,19 +385,28 @@
         <div class="grid lg:grid-cols-2 gap-4">
           <div class="card rounded-2xl p-5 space-y-3">
             <h2 class="text-base font-bold">💻 JSON / SQL Formatter</h2>
-            <textarea id="fmt-in" rows="4" class="w-full rounded-lg p-3 mono sub"></textarea>
+            <div class="flex gap-2 items-start">
+              <textarea id="fmt-in" rows="4" class="flex-1 rounded-lg p-3 mono sub"></textarea>
+              <button type="button" data-clear-for="fmt-in" class="btn-clear rounded-lg px-3 text-sm">×</button>
+            </div>
             <div class="flex gap-2"><button id="fmt-json-btn" type="button" class="btn-p rounded-lg px-3 py-1.5 font-semibold">JSON</button><button id="fmt-sql-btn" type="button" class="btn-s rounded-lg px-3 py-1.5 font-semibold">SQL</button></div>
             <pre id="fmt-out" class="sub rounded-xl p-3 mono whitespace-pre-wrap">—</pre>
           </div>
           <div class="card rounded-2xl p-5 space-y-3">
             <h2 class="text-base font-bold">🔐 WebCrypto Hasher</h2>
-            <input id="hash-in" type="text" class="w-full rounded-lg p-2.5 mono sub" />
+            <div class="flex gap-2">
+              <input id="hash-in" type="text" class="flex-1 rounded-lg p-2.5 mono sub" />
+              <button type="button" data-clear-for="hash-in" class="btn-clear rounded-lg px-3 text-sm">×</button>
+            </div>
             <div class="flex gap-2"><button id="hash-256-btn" type="button" class="btn-p rounded-lg px-3 py-1.5 font-semibold">SHA-256</button><button id="hash-512-btn" type="button" class="btn-s rounded-lg px-3 py-1.5 font-semibold">SHA-512</button></div>
             <pre id="hash-out" class="sub rounded-xl p-3 mono break-all">—</pre>
           </div>
           <div class="card rounded-2xl p-5 space-y-3">
             <h2 class="text-base font-bold">🔁 Base64 & URL Codec</h2>
-            <input id="codec-in" type="text" class="w-full rounded-lg p-2.5 mono sub" />
+            <div class="flex gap-2">
+              <input id="codec-in" type="text" class="flex-1 rounded-lg p-2.5 mono sub" />
+              <button type="button" data-clear-for="codec-in" class="btn-clear rounded-lg px-3 text-sm">×</button>
+            </div>
             <div class="flex flex-wrap gap-2">
               <button id="b64-enc-btn" type="button" class="btn-p rounded-lg px-2.5 py-1.5 font-semibold">B64 Enc</button>
               <button id="b64-dec-btn" type="button" class="btn-s rounded-lg px-2.5 py-1.5 font-semibold">B64 Dec</button>
@@ -350,7 +419,10 @@
             <h2 class="text-base font-bold">🔑 Password Generator & UA</h2>
             <div class="flex gap-2"><input id="pwd-len" type="number" min="8" max="64" value="20" class="w-20 rounded-lg p-2 mono sub" /><button id="pwd-gen-btn" type="button" class="btn-p rounded-lg px-3 py-1.5 font-semibold">Gen</button><button id="pwd-copy-btn" type="button" class="btn-s rounded-lg px-3 py-1.5 font-semibold">Copy</button></div>
             <div id="pwd-out" class="sub rounded-xl p-3 mono break-all">—</div>
-            <input id="ua-in" type="text" class="w-full rounded-lg p-2 mono sub" />
+            <div class="flex gap-2">
+              <input id="ua-in" type="text" class="flex-1 rounded-lg p-2 mono sub" />
+              <button type="button" data-clear-for="ua-in" class="btn-clear rounded-lg px-3 text-sm">×</button>
+            </div>
             <button id="ua-btn" type="button" class="btn-s rounded-lg px-3 py-1.5 font-semibold">Inspect UA</button>
             <div id="ua-out" class="sub rounded-xl p-2.5 mono">—</div>
           </div>
@@ -364,18 +436,28 @@
             <h2 class="text-base font-bold">🧪 Regex Tester</h2>
             <div class="flex gap-2">
               <input id="rx-pat" type="text" placeholder="\\b[A-Z]{4}\\d+\\b" class="flex-1 rounded-lg p-2 mono sub" />
+              <button type="button" data-clear-for="rx-pat" class="btn-clear rounded-lg px-3 text-sm">×</button>
               <input id="rx-flags" type="text" value="gi" class="w-16 rounded-lg p-2 mono sub" />
             </div>
-            <textarea id="rx-text" rows="4" class="w-full rounded-lg p-3 mono sub"></textarea>
+            <div class="flex gap-2 items-start">
+              <textarea id="rx-text" rows="4" class="flex-1 rounded-lg p-3 mono sub"></textarea>
+              <button type="button" data-clear-for="rx-text" class="btn-clear rounded-lg px-3 text-sm">×</button>
+            </div>
             <button id="rx-run-btn" type="button" class="btn-p rounded-lg px-3 py-1.5 font-semibold">Test Regex</button>
             <pre id="rx-out" class="sub rounded-xl p-3 mono whitespace-pre-wrap">—</pre>
           </div>
           <div class="card rounded-2xl p-5 space-y-3">
             <h2 class="text-base font-bold">📲 2FA / TOTP Simulator</h2>
-            <input id="totp-secret" type="text" value="SHUROKKHA-SECRET-KEY" class="w-full rounded-lg p-2.5 mono sub" />
+            <div class="flex gap-2">
+              <input id="totp-secret" type="text" value="SHUROKKHA-SECRET-KEY" class="flex-1 rounded-lg p-2.5 mono sub" />
+              <button type="button" data-clear-for="totp-secret" class="btn-clear rounded-lg px-3 text-sm">×</button>
+            </div>
             <div class="flex items-center justify-between sub rounded-xl p-4">
               <div><div class="text-[var(--muted)]">6-Digit Code</div><div id="totp-code" class="text-2xl font-bold mono">------</div></div>
-              <div class="badge-info px-3 py-1.5 rounded-full font-semibold" id="totp-rem">30s</div>
+              <div class="flex items-center gap-2">
+                <button id="totp-copy-btn" type="button" class="btn-s rounded-lg px-2.5 py-1 font-semibold">Copy</button>
+                <div class="badge-info px-3 py-1.5 rounded-full font-semibold" id="totp-rem">30s</div>
+              </div>
             </div>
           </div>
         </div>
@@ -386,13 +468,19 @@
         <div class="grid lg:grid-cols-2 gap-4">
           <div class="card rounded-2xl p-5 space-y-3">
             <h2 class="text-base font-bold">🧱 CSP Auditor</h2>
-            <textarea id="csp-in" rows="4" class="w-full rounded-lg p-3 mono sub" placeholder="default-src 'self'; script-src 'self' 'unsafe-inline' *"></textarea>
+            <div class="flex gap-2 items-start">
+              <textarea id="csp-in" rows="4" class="flex-1 rounded-lg p-3 mono sub" placeholder="default-src 'self'; script-src 'self' 'unsafe-inline' *"></textarea>
+              <button type="button" data-clear-for="csp-in" class="btn-clear rounded-lg px-3 text-sm">×</button>
+            </div>
             <button id="csp-check-btn" type="button" class="btn-p rounded-lg px-4 py-2 font-semibold">Audit CSP</button>
             <div id="csp-out" class="space-y-1.5"></div>
           </div>
           <div class="card rounded-2xl p-5 space-y-3">
             <h2 class="text-base font-bold">📝 Incident Notes (Saved to Audits)</h2>
-            <textarea id="note-in" rows="4" placeholder="Incident summary or playbook note..." class="w-full rounded-lg p-3 mono sub"></textarea>
+            <div class="flex gap-2 items-start">
+              <textarea id="note-in" rows="4" placeholder="Incident summary or playbook note..." class="flex-1 rounded-lg p-3 mono sub"></textarea>
+              <button type="button" data-clear-for="note-in" class="btn-clear rounded-lg px-3 text-sm">×</button>
+            </div>
             <button id="note-save-btn" type="button" class="btn-p rounded-lg px-4 py-2 font-semibold">Save Note</button>
           </div>
         </div>
@@ -406,7 +494,10 @@
             <div class="flex flex-wrap gap-2">
               <select id="db-store-tab" class="sub rounded-lg px-2.5 py-1.5"><option value="scans">Scans</option><option value="audits">Audit Logs</option></select>
               <select id="db-user-filter" class="sub rounded-lg px-2.5 py-1.5"><option value="ALL">All Users</option></select>
-              <input id="db-search" type="text" placeholder="Search..." class="sub rounded-lg px-2.5 py-1.5" />
+              <div class="flex gap-1">
+                <input id="db-search" type="text" placeholder="Search..." class="sub rounded-lg px-2.5 py-1.5" />
+                <button type="button" data-clear-for="db-search" class="btn-clear rounded-lg px-2.5 text-xs">×</button>
+              </div>
               <button id="db-csv-btn" type="button" class="btn-p rounded-lg px-3 py-1.5 font-semibold">CSV Export</button>
               <button id="db-clear-btn" type="button" class="badge-danger rounded-lg px-3 py-1.5 font-semibold">Clear</button>
             </div>
@@ -438,17 +529,10 @@
 
   <!-- EMBEDDED BUNDLE DATA -->
   <script type="application/json" id="bundle-manifest">
-  {
-    "name": "Shurokkha Shield Pro v15.0",
-    "short_name": "Shurokkha",
-    "start_url": "./index.html",
-    "display": "standalone",
-    "background_color": "#0b1020",
-    "theme_color": "#38bdf8"
-  }
+  { "name": "Shurokkha Shield Pro v16.0", "short_name": "Shurokkha", "start_url": "./index.html", "display": "standalone", "background_color": "#060e1f", "theme_color": "#38bdf8" }
   </script>
   <script type="text/plain" id="bundle-sw">
-const CACHE = 'shurokkha-v15';
+const CACHE = 'shurokkha-v16';
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', './index.html', './manifest.json']))));
 self.addEventListener('fetch', e => e.respondWith(caches.match(e.request).then(r => r || fetch(e.request))));
   </script>
@@ -472,7 +556,7 @@ export default {
   <script>
   (() => {
     const I18N = {
-      bn: { title: 'সুরক্ষা শিল্ড প্রো — OTP ও প্রবেশ', otpLbl: 'Gmail / ইমেইল ঠিকানা', send: 'OTP পাঠান', verify: 'যাচাই ও প্রবেশ' },
+      bn: { title: 'সুরক্ষা শিল্ড প্রো — লগইন ও প্রবেশ', otpLbl: 'Gmail / ইমেইল ঠিকানা', send: 'OTP পাঠান', verify: 'যাচাই ও প্রবেশ' },
       en: { title: 'Shurokkha Shield Pro — OTP & Login', otpLbl: 'Gmail / Email Address', send: 'Send OTP', verify: 'Verify & Enter' },
       hi: { title: 'सुरक्षा शील्ड प्रो — OTP और लॉगिन', otpLbl: 'Gmail / ईमेल पता', send: 'OTP भेजें', verify: 'सत्यापित करें' },
       ar: { title: 'شروكشا شيلد برو — رمز OTP والدخول', otpLbl: 'البريد الإلكتروني Gmail', send: 'إرسال OTP', verify: 'تحقق ودخول' },
@@ -493,9 +577,21 @@ export default {
     const csvCell = v => { let s = String(v ?? ''); if (/^[=+\-@]/.test(s)) s = "'" + s; return `"${s.replace(/"/g, '""')}"`; };
     const toast = m => { const el = document.getElementById('toast'); el.textContent = m; el.classList.remove('hidden'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.add('hidden'), 2600); };
     const rand6 = () => { const a = new Uint32Array(1); crypto.getRandomValues(a); return String(100000 + (a[0] % 900000)); };
-    const currentUser = () => { try { return (JSON.parse(localStorage.getItem('shurokkha_v15_session') || '{}')).user || 'guest'; } catch (_) { return 'guest'; } };
+    const currentUser = () => { try { return (JSON.parse(localStorage.getItem('shurokkha_v16_session') || '{}')).user || 'guest'; } catch (_) { return 'guest'; } };
     const safeStorageSet = (k, v) => { try { localStorage.setItem(k, v); } catch (_) { toast('Storage quota full'); } };
     const dlFile = (name, content, type = 'text/plain') => { const url = URL.createObjectURL(new Blob([content], { type })); const a = document.createElement('a'); a.href = url; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); };
+
+    // Large Clear (×) buttons for all inputs/textareas
+    document.querySelectorAll('[data-clear-for]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const el = document.getElementById(btn.dataset.clearFor);
+        if (!el) return;
+        el.value = '';
+        el.dispatchEvent(new Event('input'));
+        el.focus();
+        toast('Cleared');
+      });
+    });
 
     const MANIFEST_JSON = document.getElementById('bundle-manifest').textContent.trim();
     const SW_JS = document.getElementById('bundle-sw').textContent.trim();
@@ -515,7 +611,7 @@ export default {
       document.getElementById('auth-title').textContent = t.title;
       document.getElementById('otp-label').textContent = otpMode === 'mobile' ? 'Mobile / SMS' : t.otpLbl;
       document.getElementById('send-otp-btn').textContent = t.send; document.getElementById('verify-otp-btn').textContent = t.verify;
-      safeStorageSet('shurokkha_v15_lang', lang); refreshStats();
+      safeStorageSet('shurokkha_v16_lang', lang); refreshStats();
     }
     document.getElementById('auth-lang-select').onchange = e => applyLang(e.target.value);
     document.getElementById('app-lang-select').onchange = e => applyLang(e.target.value);
@@ -523,7 +619,7 @@ export default {
     function openDB() {
       return new Promise(resolve => {
         if (!window.indexedDB) return resolve(null);
-        const req = indexedDB.open('ShurokkhaDB_v15', 1);
+        const req = indexedDB.open('ShurokkhaDB_v16', 1);
         req.onupgradeneeded = e => {
           const d = e.target.result;
           if (!d.objectStoreNames.contains('scans')) d.createObjectStore('scans', { keyPath: 'id', autoIncrement: true });
@@ -534,15 +630,15 @@ export default {
     }
     async function dbAdd(store, obj, opts = {}) {
       const rec = { user: opts.preserveMeta && obj.user ? obj.user : currentUser(), at: opts.preserveMeta && obj.at ? obj.at : new Date().toISOString(), ...obj };
-      const k = 'shurokkha_v15_' + store, arr = JSON.parse(localStorage.getItem(k) || '[]');
+      const k = 'shurokkha_v16_' + store, arr = JSON.parse(localStorage.getItem(k) || '[]');
       if (opts.dedupe && arr.some(x => x.at === rec.at && x.input === rec.input && x.action === rec.action)) return;
       arr.unshift(rec); safeStorageSet(k, JSON.stringify(arr.slice(0, 500)));
       if (db) { try { await new Promise(res => { const tx = db.transaction(store, 'readwrite'); tx.objectStore(store).add(rec); tx.oncomplete = res; tx.onerror = res; }); } catch (_) {} }
       await refreshStats();
     }
     async function dbGetAll(store) {
-      if (db) { try { return await new Promise(res => { const r = db.transaction(store, 'readonly').objectStore(store).getAll(); r.onsuccess = () => res((r.result || []).reverse()); r.onerror = () => res(JSON.parse(localStorage.getItem('shurokkha_v15_' + store) || '[]')); }); } catch (_) {} }
-      return JSON.parse(localStorage.getItem('shurokkha_v15_' + store) || '[]');
+      if (db) { try { return await new Promise(res => { const r = db.transaction(store, 'readonly').objectStore(store).getAll(); r.onsuccess = () => res((r.result || []).reverse()); r.onerror = () => res(JSON.parse(localStorage.getItem('shurokkha_v16_' + store) || '[]')); }); } catch (_) {} }
+      return JSON.parse(localStorage.getItem('shurokkha_v16_' + store) || '[]');
     }
     async function refreshStats() {
       cachedScans = await dbGetAll('scans'); cachedAudits = await dbGetAll('audits');
@@ -559,47 +655,47 @@ export default {
       document.getElementById('otp-box').classList.toggle('hidden', !(m === 'email' || m === 'mobile'));
       document.getElementById('fb-box').classList.toggle('hidden', m !== 'fb');
       document.getElementById('local-auth-form').classList.toggle('hidden', m !== 'local');
-      ['email','mobile','fb','local'].forEach(k => document.getElementById('tab-otp-' + k).className = k === m ? 'btn-p rounded-lg py-2 font-semibold' : 'btn-s rounded-lg py-2 font-semibold');
+      ['email','mobile','fb','local'].forEach(k => document.getElementById('tab-otp-' + k).className = k === m ? 'btn-p rounded-lg py-2.5 font-semibold' : 'btn-s rounded-lg py-2.5 font-semibold');
       applyLang(lang);
     }
     ['email','mobile','fb','local'].forEach(k => document.getElementById('tab-otp-' + k).onclick = () => setAuthTab(k));
 
-    document.getElementById('otp-webhook-url').value = localStorage.getItem('shurokkha_v15_worker') || '';
-    document.getElementById('fb-app-id').value = localStorage.getItem('shurokkha_v15_fb_id') || '';
-    document.getElementById('save-webhook-btn').onclick = () => { safeStorageSet('shurokkha_v15_worker', document.getElementById('otp-webhook-url').value.trim()); safeStorageSet('shurokkha_v15_fb_id', document.getElementById('fb-app-id').value.trim()); toast('Saved'); };
-    document.getElementById('clear-webhook-btn').onclick = () => { document.getElementById('otp-webhook-url').value = ''; document.getElementById('fb-app-id').value = ''; localStorage.removeItem('shurokkha_v15_worker'); localStorage.removeItem('shurokkha_v15_fb_id'); toast('Cleared'); };
+    document.getElementById('otp-webhook-url').value = localStorage.getItem('shurokkha_v16_worker') || '';
+    document.getElementById('fb-app-id').value = localStorage.getItem('shurokkha_v16_fb_id') || '';
+    document.getElementById('save-webhook-btn').onclick = () => { safeStorageSet('shurokkha_v16_worker', document.getElementById('otp-webhook-url').value.trim()); safeStorageSet('shurokkha_v16_fb_id', document.getElementById('fb-app-id').value.trim()); toast('Saved'); };
+    document.getElementById('clear-webhook-btn').onclick = () => { document.getElementById('otp-webhook-url').value = ''; document.getElementById('fb-app-id').value = ''; localStorage.removeItem('shurokkha_v16_worker'); localStorage.removeItem('shurokkha_v16_fb_id'); toast('Cleared'); };
 
     async function sendOtp() {
       const target = document.getElementById('otp-target').value.trim(), err = document.getElementById('auth-err');
-      if (otpAtt >= 5) { err.textContent = 'Max attempts reached; use Local PIN or Facebook demo.'; err.classList.remove('hidden'); return; }
-      if (otpMode === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(target)) { err.textContent = 'Valid email required'; err.classList.remove('hidden'); return; }
-      if (otpMode === 'mobile' && !/^\+?\d{8,15}$/.test(target.replace(/[\s-]/g,''))) { err.textContent = 'Valid mobile required'; err.classList.remove('hidden'); return; }
+      if (otpAtt >= 5) { err.textContent = 'Max attempts reached; use Local PIN, Facebook Demo, or Instant Guest.'; err.classList.remove('hidden'); return; }
+      if (otpMode === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(target)) { err.textContent = 'Valid email required (or use Instant Guest)'; err.classList.remove('hidden'); return; }
+      if (otpMode === 'mobile' && !/^\+?\d{8,15}$/.test(target.replace(/[\s-]/g,''))) { err.textContent = 'Valid mobile required (or use Instant Guest)'; err.classList.remove('hidden'); return; }
       err.classList.add('hidden'); otpCode = rand6(); otpExp = Date.now() + 180000; otpCooldown = Date.now() + 30000;
-      const worker = localStorage.getItem('shurokkha_v15_worker') || '';
+      const worker = localStorage.getItem('shurokkha_v16_worker') || '';
       if (worker && otpMode === 'email') {
-        try { const r = await fetch(worker, { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ email: target, otp: otpCode }) }); toast(r.ok ? 'OTP sent via Worker' : 'Worker failed; use Local Demo OTP'); }
-        catch (_) { toast('Worker blocked/offline; use Local Demo OTP'); }
+        try { const r = await fetch(worker, { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ email: target, otp: otpCode }) }); toast(r.ok ? 'OTP sent via Worker' : 'Worker failed; Demo OTP ready'); }
+        catch (_) { toast('Worker blocked/offline; Demo OTP ready'); }
       } else {
-        toast('Direct Gmail/SMS API unavailable in static HTML; Demo OTP ready');
+        toast('Demo OTP ready — click Auto-Fill & Verify');
       }
       document.getElementById('mailto-otp-link').href = `mailto:${encodeURIComponent(target)}?subject=Shurokkha%20OTP&body=OTP:%20${otpCode}`;
       document.getElementById('otp-code-val').textContent = otpCode;
       document.getElementById('otp-demo').classList.remove('hidden'); document.getElementById('otp-verify-box').classList.remove('hidden'); document.getElementById('otp-status').classList.remove('hidden');
     }
     document.getElementById('send-otp-btn').onclick = sendOtp; document.getElementById('resend-otp-btn').onclick = sendOtp;
-    document.getElementById('autofill-otp-btn').onclick = () => { if (otpCode) document.getElementById('otp-input').value = otpCode; };
+    document.getElementById('autofill-otp-btn').onclick = () => { if (otpCode) { document.getElementById('otp-input').value = otpCode; toast('OTP Auto-Filled'); } };
 
     document.getElementById('fb-demo-login-btn').onclick = () => loginSuccess('fb_user@facebook.local', 'Facebook Demo');
+    document.getElementById('instant-guest-btn').onclick = () => loginSuccess('analyst@shurokkha.local', 'Instant Guest');
     const launchFbOAuth = () => {
-      const appId = (localStorage.getItem('shurokkha_v15_fb_id') || document.getElementById('fb-app-id').value || '').trim();
+      const appId = (localStorage.getItem('shurokkha_v16_fb_id') || document.getElementById('fb-app-id').value || '').trim();
       if (!appId) { const err = document.getElementById('auth-err'); err.textContent = 'Set Facebook App ID first or use FB Demo User.'; err.classList.remove('hidden'); return; }
-      const url = `https://www.facebook.com/v20.0/dialog/oauth?client_id=${encodeURIComponent(appId)}&redirect_uri=${encodeURIComponent(location.href)}&response_type=token`;
-      window.open(url, '_blank', 'noopener,noreferrer');
+      window.open(`https://www.facebook.com/v20.0/dialog/oauth?client_id=${encodeURIComponent(appId)}&redirect_uri=${encodeURIComponent(location.href)}&response_type=token`, '_blank', 'noopener,noreferrer');
     };
     document.getElementById('fb-oauth-btn').onclick = launchFbOAuth;
     document.getElementById('fb-launch-oauth-btn').onclick = launchFbOAuth;
 
-    setInterval(() => {
+    function updateTotp() {
       const now = Date.now();
       if (otpExp) document.getElementById('otp-ttl').textContent = now < otpExp ? `${String(Math.floor((otpExp-now)/60000)).padStart(2,'0')}:${String(Math.floor(((otpExp-now)%60000)/1000)).padStart(2,'0')}` : 'Expired';
       const cd = Math.ceil((otpCooldown - now) / 1000), rb = document.getElementById('resend-otp-btn');
@@ -610,20 +706,25 @@ export default {
       const tc = document.getElementById('totp-code'), tr = document.getElementById('totp-rem');
       if (tc) tc.textContent = String(Math.abs(h) % 1000000).padStart(6, '0');
       if (tr) tr.textContent = `${rem}s`;
-    }, 1000);
+    }
+    setInterval(updateTotp, 1000);
+    document.getElementById('totp-secret').oninput = updateTotp;
+    document.getElementById('totp-copy-btn').onclick = () => { navigator.clipboard?.writeText(document.getElementById('totp-code').textContent); toast('2FA Copied'); };
 
     async function loginSuccess(user, prov) {
       document.getElementById('auth-err').classList.add('hidden');
-      safeStorageSet('shurokkha_v15_session', JSON.stringify({ user, prov, at: Date.now() }));
-      safeStorageSet('shurokkha_v15_profile', JSON.stringify({ user, prov }));
+      safeStorageSet('shurokkha_v16_session', JSON.stringify({ user, prov, at: Date.now() }));
+      safeStorageSet('shurokkha_v16_profile', JSON.stringify({ user, prov }));
       document.getElementById('auth-gate').classList.add('hidden'); document.getElementById('app-shell').classList.remove('hidden');
-      document.getElementById('user-badge').textContent = `${user} · ${prov}`; await dbAdd('audits', { action: 'LOGIN', detail: prov });
+      document.getElementById('user-badge').textContent = `${user} · ${prov}`;
+      try { await dbAdd('audits', { action: 'LOGIN', detail: prov }); } catch (_) {}
+      updateTotp();
     }
     document.getElementById('verify-otp-btn').onclick = () => {
       const err = document.getElementById('auth-err');
-      if (!otpCode || Date.now() > otpExp) { err.textContent = 'OTP expired'; err.classList.remove('hidden'); return; }
+      if (!otpCode || Date.now() > otpExp) { err.textContent = 'OTP expired; click Send OTP'; err.classList.remove('hidden'); return; }
       if (document.getElementById('otp-input').value.trim() !== otpCode) { otpAtt++; err.textContent = `Wrong OTP (${Math.max(0,5-otpAtt)} left)`; err.classList.remove('hidden'); return; }
-      const u = document.getElementById('otp-target').value.trim(); if (!u) return;
+      const u = document.getElementById('otp-target').value.trim() || 'otp@user.local';
       otpCode = ''; otpExp = 0; otpAtt = 0; loginSuccess(u, otpMode === 'email' ? 'Gmail OTP' : 'Mobile OTP');
     };
     document.getElementById('local-auth-form').onsubmit = e => {
@@ -631,18 +732,20 @@ export default {
       if (!u || p.length < 4) { err.textContent = 'Username & PIN (4+ chars) required'; err.classList.remove('hidden'); return; }
       loginSuccess(u, 'Local PIN');
     };
-    const sp = JSON.parse(localStorage.getItem('shurokkha_v15_profile') || 'null');
-    if (sp?.user) { document.getElementById('saved-profile').classList.remove('hidden'); document.getElementById('saved-profile-name').textContent = `${sp.user} (${sp.prov})`; document.getElementById('quick-enter-btn').onclick = () => loginSuccess(sp.user, sp.prov); document.getElementById('forget-profile-btn').onclick = () => { localStorage.removeItem('shurokkha_v15_profile'); document.getElementById('saved-profile').classList.add('hidden'); }; }
-    document.getElementById('logout-btn').onclick = () => { stopCam(); localStorage.removeItem('shurokkha_v15_session'); location.reload(); };
+    const sp = JSON.parse(localStorage.getItem('shurokkha_v16_profile') || 'null');
+    if (sp?.user) { document.getElementById('saved-profile').classList.remove('hidden'); document.getElementById('saved-profile-name').textContent = `${sp.user} (${sp.prov})`; document.getElementById('quick-enter-btn').onclick = () => loginSuccess(sp.user, sp.prov); document.getElementById('forget-profile-btn').onclick = () => { localStorage.removeItem('shurokkha_v16_profile'); document.getElementById('saved-profile').classList.add('hidden'); }; }
+    document.getElementById('logout-btn').onclick = () => { stopCam(); localStorage.removeItem('shurokkha_v16_session'); location.reload(); };
 
     const NAVS = ['overview','codefix','scan','jwt','qr','speech','prog','regex2fa','headers','db','deploy'];
-    document.querySelectorAll('[data-nav]').forEach(btn => btn.onclick = () => {
-      const t = btn.dataset.nav; if (t !== 'qr') stopCam();
-      document.querySelectorAll('[data-nav]').forEach(b => b.className = b === btn ? 'btn-p rounded-lg px-3 py-1.5 font-semibold' : 'btn-s rounded-lg px-3 py-1.5 font-semibold');
+    const goNav = t => {
+      if (t !== 'qr') stopCam();
+      document.querySelectorAll('[data-nav]').forEach(b => b.className = b.dataset.nav === t ? 'btn-p rounded-lg px-3 py-1.5 font-semibold' : 'btn-s rounded-lg px-3 py-1.5 font-semibold');
       NAVS.forEach(s => document.getElementById('sec-' + s).classList.toggle('hidden', s !== t));
       if (t === 'db') renderMultiUserDB();
-    });
-    document.getElementById('go-codefix-btn').onclick = () => document.querySelector('[data-nav="codefix"]').click();
+      if (t === 'regex2fa') updateTotp();
+    };
+    document.querySelectorAll('[data-nav]').forEach(btn => btn.onclick = () => goNav(btn.dataset.nav));
+    document.querySelectorAll('[data-jump]').forEach(btn => btn.onclick = () => goNav(btn.dataset.jump));
 
     // Auditor + Diff
     const codeRules = [
@@ -691,7 +794,7 @@ export default {
       document.getElementById('cs-lang').textContent = langName; document.getElementById('cs-bugs').textContent = toBn(bugCount); document.getElementById('cs-secrets').textContent = toBn(secretCount); document.getElementById('cs-score').textContent = `${toBn(score)}/100`;
       document.getElementById('code-issues').innerHTML = issues.length ? issues.map(i => `<div class="${i.kind==='secret'?'badge-danger':'badge-warn'} rounded-lg px-3 py-2 flex justify-between"><span><strong>${esc(i.name)}</strong> · lines: ${esc(i.lines.join(', ')||'-')}</span><span>${toBn(i.count)}</span></div>`).join('') : '<div class="badge-safe rounded-lg px-3 py-2">Clean</div>';
       document.getElementById('code-fixed-wrap').classList.remove('hidden'); document.getElementById('code-fixed-out').textContent = patched; document.getElementById('code-diff-out').innerHTML = buildLcsDiff(raw, patched);
-      await dbAdd('scans', { type: 'CODE-v15', input: `${langName}: bugs=${bugCount}, secrets=${secretCount}`, score });
+      await dbAdd('scans', { type: 'CODE-v16', input: `${langName}: bugs=${bugCount}, secrets=${secretCount}`, score });
     };
     document.getElementById('code-copy-fixed-btn').onclick = () => { if (lastFixedCode) { navigator.clipboard?.writeText(lastFixedCode); toast('Copied'); } };
     document.getElementById('code-dl-fixed-btn').onclick = () => { if (lastFixedCode) dlFile('fixed-code.txt', lastFixedCode); };
@@ -703,7 +806,7 @@ export default {
     }
     document.querySelectorAll('[data-sample]').forEach(b => b.onclick = () => { const m = { normal: 'Hello team', phish: 'http://xn--verify-auth.xyz/otp', code: 'SELECT * FROM users WHERE id=1 UNION SELECT 1' }; document.getElementById('smart-input').value = m[b.dataset.sample]; });
     document.getElementById('smart-scan-btn').onclick = async () => {
-      const raw = document.getElementById('smart-input').value.trim(); if (!raw) return;
+      const raw = document.getElementById('smart-input').value.trim(); if (!raw) return toast('Enter text or URL');
       let score = 0; const notes = [];
       if (/^(javascript|data|vbscript):/i.test(raw)) { score += 90; notes.push('Scheme'); }
       if (/xn--/i.test(raw)) { score += 50; notes.push('Punycode'); }
@@ -711,17 +814,17 @@ export default {
       if (/\.(xyz|top|tk|ml|gq|click|icu)\b/i.test(raw)) { score += 45; notes.push('TLD'); }
       if (/\b(union\s+select|drop\s+table)\b/i.test(raw)) { score += 75; notes.push('SQLi'); }
       score = Math.min(100, score); const out = document.getElementById('smart-result'); out.classList.remove('hidden'); out.textContent = `Risk: ${toBn(score)}/100 (${notes.join(', ') || 'Clean'})`;
-      await dbAdd('scans', { type: 'SMART-v15', input: raw.slice(0, 120), score });
+      await dbAdd('scans', { type: 'SMART-v16', input: raw.slice(0, 120), score });
     };
 
-    document.getElementById('jwt-decode-btn').onclick = () => { const p = document.getElementById('jwt-in').value.trim().split('.'); if (p.length < 2) return; try { const pad = s => JSON.parse(decodeURIComponent(atob(s.replace(/-/g,'+').replace(/_/g,'/').padEnd(Math.ceil(s.length/4)*4,'=')).split('').map(c=>'%'+('00'+c.charCodeAt(0).toString(16)).slice(-2)).join(''))); document.getElementById('jwt-out').textContent = JSON.stringify({ header: pad(p[0]), payload: pad(p[1]) }, null, 2); } catch (e) { document.getElementById('jwt-out').textContent = e.message; } };
+    document.getElementById('jwt-decode-btn').onclick = () => { const p = document.getElementById('jwt-in').value.trim().split('.'); if (p.length < 2) return toast('Invalid JWT'); try { const pad = s => JSON.parse(decodeURIComponent(atob(s.replace(/-/g,'+').replace(/_/g,'/').padEnd(Math.ceil(s.length/4)*4,'=')).split('').map(c=>'%'+('00'+c.charCodeAt(0).toString(16)).slice(-2)).join(''))); document.getElementById('jwt-out').textContent = JSON.stringify({ header: pad(p[0]), payload: pad(p[1]) }, null, 2); } catch (e) { document.getElementById('jwt-out').textContent = e.message; } };
     const calcEntropy = str => { if (!str) return 0; const f = {}; for (const c of str) f[c] = (f[c]||0)+1; return Object.values(f).reduce((s,n)=>{const p=n/str.length;return s-p*Math.log2(p);},0); };
     document.getElementById('ent-calc-btn').onclick = () => { const s = document.getElementById('ent-in').value, e = calcEntropy(s); document.getElementById('ent-out').textContent = `Per-char: ${e.toFixed(2)} bits | Total: ${(e*s.length).toFixed(1)} bits`; };
     function stopCam() { clearInterval(qrTimer); qrTimer = null; if (camStream) { camStream.getTracks().forEach(t => t.stop()); camStream = null; } const v = document.getElementById('qr-vid'); v.pause(); v.srcObject = null; v.classList.add('hidden'); document.getElementById('qr-ph').classList.remove('hidden'); }
     async function openCam() { if (camBusy) return; camBusy = true; try { stopCam(); camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: camFacing } } }); const v = document.getElementById('qr-vid'); v.srcObject = camStream; v.classList.remove('hidden'); document.getElementById('qr-ph').classList.add('hidden'); await v.play(); const cvs = document.getElementById('qr-cvs'), ctx = cvs.getContext('2d'); qrTimer = setInterval(() => { if (v.readyState < 2 || !window.jsQR) return; cvs.width = v.videoWidth; cvs.height = v.videoHeight; ctx.drawImage(v,0,0); const code = jsQR(ctx.getImageData(0,0,cvs.width,cvs.height).data, cvs.width, cvs.height); if (code?.data) { document.getElementById('qr-out').textContent = code.data; pushQrHistory(code.data); stopCam(); } }, 350); } catch (e) { document.getElementById('cam-diag').textContent = e.message; } finally { camBusy = false; } }
     document.getElementById('cam-open-btn').onclick = openCam; document.getElementById('cam-flip-btn').onclick = () => { camFacing = camFacing === 'environment' ? 'user' : 'environment'; openCam(); }; document.getElementById('cam-stop-btn').onclick = stopCam;
     document.getElementById('qr-file').onchange = e => { const f = e.target.files?.[0]; if (!f || !window.jsQR) return; const url = URL.createObjectURL(f), img = new Image(); img.onload = () => { const cvs = document.getElementById('qr-cvs'), ctx = cvs.getContext('2d'); cvs.width = img.width; cvs.height = img.height; ctx.drawImage(img,0,0); const code = jsQR(ctx.getImageData(0,0,cvs.width,cvs.height).data, cvs.width, cvs.height); document.getElementById('qr-out').textContent = code ? code.data : 'No QR'; if (code?.data) pushQrHistory(code.data); URL.revokeObjectURL(url); }; img.src = url; };
-    const speeches = { awareness: 'ডিজিটাল নিরাপত্তায় সচেতনতা ও যাচাই সবচেয়ে জরুরি।', launch: 'Shurokkha Shield Pro v15.0 All-in-One চালু হলো।', english: 'Shurokkha Shield Pro v15.0 All-in-One ready.' };
+    const speeches = { awareness: 'ডিজিটাল নিরাপত্তায় সচেতনতা ও যাচাই সবচেয়ে জরুরি।', launch: 'Shurokkha Shield Pro v16.0 চালু হলো।', english: 'Shurokkha Shield Pro v16.0 ready.' };
     const speechEl = document.getElementById('speech-text'), loadSpeech = () => speechEl.value = speeches[document.getElementById('speech-topic').value] || '';
     document.getElementById('speech-topic').onchange = loadSpeech;
     document.getElementById('speech-speak-btn').onclick = () => { if ('speechSynthesis' in window) { speechSynthesis.cancel(); speechSynthesis.speak(new SpeechSynthesisUtterance(speechEl.value)); } };
@@ -745,7 +848,7 @@ export default {
 
     function getFilteredDbRows() { const storeName = document.getElementById('db-store-tab').value; const rows = storeName === 'audits' ? cachedAudits : cachedScans; const uf = document.getElementById('db-user-filter').value; const q = document.getElementById('db-search').value.trim().toLowerCase(); return { storeName, list: rows.filter(s => (uf === 'ALL' || s.user === uf) && (!q || JSON.stringify(s).toLowerCase().includes(q))) }; }
     window.__deleteDbRow = async (storeName, at, inputOrDetail) => {
-      const k = 'shurokkha_v15_' + storeName;
+      const k = 'shurokkha_v16_' + storeName;
       const arr = JSON.parse(localStorage.getItem(k) || '[]').filter(x => !(x.at === at && (x.input || `${x.action}: ${x.detail}`) === inputOrDetail));
       safeStorageSet(k, JSON.stringify(arr));
       if (db) {
@@ -766,20 +869,20 @@ export default {
       const { list } = getFilteredDbRows();
       document.getElementById('db-records').innerHTML = list.length ? list.map(s => {
         const text = s.input || `${s.action}: ${s.detail}`;
-        return `<div class="sub rounded-lg p-3 flex justify-between items-center gap-2"><span><span class="badge-info px-2 py-0.5 rounded mr-1.5">${esc(s.user)}</span>${esc(text)}</span><span class="flex items-center gap-2 shrink-0"><span class="badge-safe px-2 py-0.5 rounded-full">${toBn(s.score ?? 'LOG')}</span><button type="button" class="badge-danger px-2 py-0.5 rounded" onclick="window.__deleteDbRow('${storeName}','${esc(s.at)}','${esc(text)}')">×</button></span></div>`;
+        return `<div class="sub rounded-lg p-3 flex justify-between items-center gap-2"><span><span class="badge-info px-2 py-0.5 rounded mr-1.5">${esc(s.user)}</span>${esc(text)}</span><span class="flex items-center gap-2 shrink-0"><span class="badge-safe px-2 py-0.5 rounded-full">${toBn(s.score ?? 'LOG')}</span><button type="button" class="btn-clear px-2.5 py-1 rounded" onclick="window.__deleteDbRow('${storeName}','${esc(s.at)}','${esc(text)}')">×</button></span></div>`;
       }).join('') : '<div class="text-[var(--muted)]">No records.</div>';
     }
     ['db-store-tab','db-user-filter'].forEach(id => document.getElementById(id).onchange = renderMultiUserDB);
     document.getElementById('db-search').oninput = renderMultiUserDB;
-    document.getElementById('db-clear-btn').onclick = async () => { localStorage.removeItem('shurokkha_v15_scans'); localStorage.removeItem('shurokkha_v15_audits'); if (db) { try { db.transaction('scans','readwrite').objectStore('scans').clear(); db.transaction('audits','readwrite').objectStore('audits').clear(); } catch(_){} } renderMultiUserDB(); toast('Cleared'); };
-    document.getElementById('db-csv-btn').onclick = () => { const { storeName, list } = getFilteredDbRows(); const csv = storeName === 'audits' ? ['User,Action,Detail,At', ...list.map(s => [csvCell(s.user), csvCell(s.action), csvCell(s.detail), csvCell(s.at)].join(','))].join('\n') : ['User,Type,Score,At,Input', ...list.map(s => [csvCell(s.user), csvCell(s.type), csvCell(s.score), csvCell(s.at), csvCell(s.input)].join(','))].join('\n'); dlFile(`shurokkha-${storeName}-v15.csv`, '\uFEFF' + csv, 'text/csv'); };
-    document.getElementById('export-json-btn').onclick = async () => { dlFile('shurokkha-v15-backup.json', JSON.stringify({ version: '15.0', scans: await dbGetAll('scans'), audits: await dbGetAll('audits') }, null, 2), 'application/json'); };
+    document.getElementById('db-clear-btn').onclick = async () => { localStorage.removeItem('shurokkha_v16_scans'); localStorage.removeItem('shurokkha_v16_audits'); if (db) { try { db.transaction('scans','readwrite').objectStore('scans').clear(); db.transaction('audits','readwrite').objectStore('audits').clear(); } catch(_){} } renderMultiUserDB(); toast('Cleared'); };
+    document.getElementById('db-csv-btn').onclick = () => { const { storeName, list } = getFilteredDbRows(); const csv = storeName === 'audits' ? ['User,Action,Detail,At', ...list.map(s => [csvCell(s.user), csvCell(s.action), csvCell(s.detail), csvCell(s.at)].join(','))].join('\n') : ['User,Type,Score,At,Input', ...list.map(s => [csvCell(s.user), csvCell(s.type), csvCell(s.score), csvCell(s.at), csvCell(s.input)].join(','))].join('\n'); dlFile(`shurokkha-${storeName}-v16.csv`, '\uFEFF' + csv, 'text/csv'); };
+    document.getElementById('export-json-btn').onclick = async () => { dlFile('shurokkha-v16-backup.json', JSON.stringify({ version: '16.0', scans: await dbGetAll('scans'), audits: await dbGetAll('audits') }, null, 2), 'application/json'); };
     document.getElementById('import-json-file').onchange = async e => { const f = e.target.files?.[0]; if (!f) return; try { const d = JSON.parse(await f.text()); for (const s of (d.scans||[])) await dbAdd('scans', s, { preserveMeta: true, dedupe: true }); for (const a of (d.audits||[])) await dbAdd('audits', a, { preserveMeta: true, dedupe: true }); if (!document.getElementById('sec-db').classList.contains('hidden')) await renderMultiUserDB(); toast('Restored'); } catch (_) { toast('Invalid JSON'); } e.target.value = ''; };
 
     (async () => {
-      applyLang(localStorage.getItem('shurokkha_v15_lang') || 'bn'); await openDB(); loadSpeech();
+      applyLang(localStorage.getItem('shurokkha_v16_lang') || 'bn'); await openDB(); loadSpeech(); updateTotp();
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) { try { const reg = await navigator.serviceWorker.getRegistration('./sw.js'); if (!reg) await navigator.serviceWorker.register('./sw.js'); document.getElementById('pwa-status').textContent = 'Offline PWA Active'; } catch (_) {} }
-      const sess = JSON.parse(localStorage.getItem('shurokkha_v15_session') || 'null'); if (sess?.user) await loginSuccess(sess.user, sess.prov || 'Session');
+      const sess = JSON.parse(localStorage.getItem('shurokkha_v16_session') || 'null'); if (sess?.user) await loginSuccess(sess.user, sess.prov || 'Session');
     })();
   })();
   </script>
