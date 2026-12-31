@@ -559,6 +559,103 @@ function exportShieldBackup(){
   }
 })();
 
+// Update 4: Secret/API Key Scanner, Vault Copy+Auto-Lock, Audit Filter & Safe CSV
+(function wireUpdate4(){
+  const SAFE_CSV=v=>{
+    const s=String(v??'');
+    return `"${(/^[=+\-@\t\r]/.test(s)?"'"+s:s).replace(/"/g,'""')}"`;
+  };
+
+  const malRun=document.getElementById('malRun');
+  const malOut=document.getElementById('malOut');
+  if(malRun&&malOut&&!document.getElementById('u4SecretBox')){
+    const box=document.createElement('div');
+    box.id='u4SecretBox';box.className='mono';box.style.cssText='font-size:.78rem;margin-top:6px;color:var(--muted)';
+    malOut.parentElement.insertBefore(box,malOut.nextSibling);
+    const SECRET_PATTERNS=[
+      ['Google API Key',/\bAIza[0-9A-Za-z\-_]{35}\b/],
+      ['GitHub Token',/\b(ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}\b/],
+      ['OpenAI/Stripe-like Key',/\b(sk|rk)_(live|test)?_[A-Za-z0-9]{16,}\b/],
+      ['AWS Access Key',/\bAKIA[0-9A-Z]{16}\b/],
+      ['Private Key Block',/-----BEGIN (RSA|EC|OPENSSH|PGP) PRIVATE KEY-----/]
+    ];
+    malRun.addEventListener('click',()=>{
+      setTimeout(async()=>{
+        const f=document.getElementById('malFile')?.files?.[0];
+        let text=document.getElementById('malIn')?.value||'';
+        let magic='None';
+        if(f){
+          const head=new Uint8Array(await f.slice(0,8).arrayBuffer());
+          if(head[0]===0x4D&&head[1]===0x5A)magic='PE/EXE (Windows Binary)';
+          else if(head[0]===0x50&&head[1]===0x4B)magic='ZIP/APK/Archive';
+          else if(head[0]===0x25&&head[1]===0x50&&head[2]===0x44&&head[3]===0x46)magic='PDF Document';
+          else magic=Array.from(head.slice(0,4)).map(b=>b.toString(16).padStart(2,'0')).join(' ');
+          const sample=new TextDecoder('utf-8',{fatal:false}).decode(await f.slice(0,65536).arrayBuffer());
+          if(!/[\x00-\x08\x0E-\x1F]/.test(sample))text+='\n'+sample;
+        }
+        const found=SECRET_PATTERNS.filter(([,rx])=>rx.test(text)).map(([n])=>n);
+        box.innerHTML=`Magic: <b>${esc(magic)}</b> | Secrets: <span style="color:${found.length?'var(--bad)':'var(--ok)'}">${esc(found.join(', ')||'None')}</span>`;
+      },50);
+    });
+  }
+
+  const vOpen=document.getElementById('vOpen');
+  const vOut=document.getElementById('vOut');
+  let vaultLockTimer=null;
+  if(vOpen&&vOut){
+    vOpen.addEventListener('click',()=>{
+      clearTimeout(vaultLockTimer);
+      vaultLockTimer=setTimeout(()=>{
+        vOut.innerHTML='<span class="pill warn">Auto-Locked after 20s</span>';
+        const m=document.getElementById('vMaster');if(m)m.value='';
+      },20000);
+      setTimeout(()=>{
+        vOut.querySelectorAll('.mono').forEach(el=>{
+          if(el.dataset.copyWired)return;
+          el.dataset.copyWired='1';el.style.cursor='pointer';el.title='Click to copy';
+          el.onclick=async()=>{
+            try{await navigator.clipboard.writeText(el.textContent)}catch{}
+            el.textContent='Copied (clears in 15s)';
+            setTimeout(()=>{el.textContent='••••••'},15000);
+          };
+        });
+      },120);
+    });
+  }
+
+  const admView=document.getElementById('admView');
+  const admRows=document.getElementById('admRows');
+  const admActions=document.getElementById('admActions');
+  if(admView&&admRows&&admActions&&!document.getElementById('u4AuditFilter')){
+    const sel=document.createElement('select');
+    sel.id='u4AuditFilter';sel.style.cssText='width:auto;margin:0;padding:6px 8px;font-size:.8rem;';
+    sel.innerHTML=`<option value="ALL">All Logs</option><option value="SUCCESS">SUCCESS</option><option value="FAILED">FAILED</option><option value="OTP">OTP</option>`;
+    const csvBtn=document.createElement('button');
+    csvBtn.type='button';csvBtn.className='btn sec sm';csvBtn.textContent='Export CSV';
+    admActions.appendChild(sel);admActions.appendChild(csvBtn);
+    const getFiltered=()=>{
+      const f=sel.value,list=rd(K.audit,[]);
+      if(f==='ALL')return list;
+      return list.filter(r=>String(r.status).includes(f)||String(r.method).includes(f));
+    };
+    const repaint=()=>{
+      const rows=getFiltered();
+      if(!rows.length)return;
+      admRows.innerHTML=rows.map(r=>`<tr><td class="mono">${esc(r.time)}</td><td class="mono">${esc(r.user)}</td><td>${esc(r.method)}</td><td>${esc(r.status)}</td></tr>`).join('');
+    };
+    sel.onchange=repaint;
+    admView.addEventListener('click',()=>setTimeout(repaint,80));
+    csvBtn.onclick=()=>{
+      const rows=getFiltered();
+      const csv='Time,User,Method,Status\n'+rows.map(r=>[SAFE_CSV(r.time),SAFE_CSV(r.user),SAFE_CSV(r.method),SAFE_CSV(r.status)].join(',')).join('\n');
+      const a=document.createElement('a');
+      a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+      a.download='shield-audit-filtered.csv';a.click();
+      setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+    };
+  }
+})();
+
 applyLang(rd(K.lang,'en'));renderPref();
 const ex=rd(K.sess,null);if(ex&&Date.now()-ex.at<18e5)enterApp(ex.user,ex.method);
 </script>
