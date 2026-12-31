@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>সুরক্ষা শিল্ড PRO v2 — Global Cyber Defence</title>
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root,[data-theme="dark"]{--bg:#0f172a;--card:#1e293b;--border:#334155;--text:#f8fafc;--muted:#94a3b8;--pri:#3b82f6;--ok:#22c55e;--warn:#f59e0b;--bad:#ef4444}
+    [data-theme="light"]{--bg:#f1f5f9;--card:#ffffff;--border:#cbd5e1;--text:#0f172a;--muted:#475569;--pri:#2563eb;--ok:#16a34a;--warn:#d97706;--bad:#dc2626}
+    *{box-sizing:border-box;margin:0;padding:0;font-family:'Hind Siliguri',sans-serif}
+    body{background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:40px}
+    header{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--border);padding:12px 16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+    nav{display:flex;overflow-x:auto;gap:6px;padding:8px 16px;background:var(--card);border-bottom:1px solid var(--border)}
+    nav button{background:transparent;color:var(--muted);border:1px solid transparent;padding:6px 12px;border-radius:8px;cursor:pointer;font-weight:600;white-space:nowrap}
+    nav button.active{color:var(--pri);border-color:var(--pri);background:rgba(59,130,246,.14)}
+    main{max-width:980px;margin:16px auto;padding:0 14px}
+    .panel{display:none;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px}
+    .panel.active{display:block}
+    input,textarea{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:9px;padding:10px 12px;margin:8px 0;font-size:.92rem}
+    .row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+    button.btn{background:var(--pri);color:#fff;border:none;padding:9px 14px;border-radius:9px;font-weight:600;cursor:pointer}
+    button.sec{background:transparent;color:var(--text);border:1px solid var(--border)}
+    .res{margin-top:12px;padding:12px;border-radius:10px;background:var(--bg);border:1px solid var(--border);display:none;font-size:.88rem}
+    a.link{color:var(--pri);text-decoration:none;font-weight:600}
+  </style>
+</head>
+<body>
+  <header>
+    <div><b>🛡️ সুরক্ষা শিল্ড PRO v2</b> <span style="color:var(--muted);font-size:.82rem;">· সার্চ, ফিশিং, লগ ও কোড গার্ড</span></div>
+    <div class="row" style="margin:0">
+      <a class="link" href="./index.html">হোম</a>
+      <a class="link" href="./shield-v5.html">v5</a>
+      <button class="btn sec" id="themeBtn">☀️ লাইট</button>
+    </div>
+  </header>
+  <nav id="nav">
+    <button class="active" data-t="search">Google সার্চ</button>
+    <button data-t="phish">ফিশিং</button>
+    <button data-t="logs">লগ মনিটর</button>
+    <button data-t="code">কোড গার্ড</button>
+  </nav>
+  <main>
+    <section id="p-search" class="panel active">
+      <h2>🔎 Google লাইভ সিকিউরিটি সার্চ</h2>
+      <input id="gIn" type="text" placeholder="লিংক, ডোমেইন বা ফোন নম্বর..." />
+      <div class="row">
+        <button class="btn" id="gGo">Google-এ খুঁজুন</button>
+        <button class="btn sec" id="gScam">Scam/Review</button>
+        <button class="btn sec" id="gVt">VirusTotal</button>
+      </div>
+    </section>
+    <section id="p-phish" class="panel">
+      <h2>🎣 ফিশিং স্ক্যানার</h2>
+      <input id="phIn" type="text" placeholder="https://example.com বা মেসেজ..." />
+      <div class="row">
+        <button class="btn" id="phGo">স্ক্যান</button>
+        <button class="btn sec" id="phClr">ক্লিয়ার</button>
+      </div>
+      <div id="phOut" class="res"></div>
+    </section>
+    <section id="p-logs" class="panel">
+      <h2>📜 লগ মনিটর</h2>
+      <textarea id="lgIn" rows="5" placeholder="SSH বা Web লগ পেস্ট করুন..."></textarea>
+      <button class="btn" id="lgGo">বিশ্লেষণ</button>
+      <div id="lgOut" class="res"></div>
+    </section>
+    <section id="p-code" class="panel">
+      <h2>💻 কোড গার্ড</h2>
+      <textarea id="cdIn" rows="5" placeholder='const API_KEY = "12345"; el.innerHTML = x;'></textarea>
+      <button class="btn" id="cdGo">স্ক্যান</button>
+      <div id="cdOut" class="res"></div>
+    </section>
+  </main>
+  <script>
+    const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    document.getElementById('themeBtn').onclick = () => {
+      const d = document.documentElement, n = d.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      d.setAttribute('data-theme', n); document.getElementById('themeBtn').textContent = n === 'dark' ? '☀️ লাইট' : '🌙 ডার্ক';
+    };
+    document.querySelectorAll('#nav button').forEach(b => b.onclick = () => {
+      document.querySelectorAll('#nav button,.panel').forEach(e => e.classList.remove('active'));
+      b.classList.add('active'); document.getElementById('p-' + b.dataset.t).classList.add('active');
+    });
+    const q = () => document.getElementById('gIn').value.trim();
+    document.getElementById('gGo').onclick = () => { if (q()) window.open('https://www.google.com/search?q=' + encodeURIComponent(q()), '_blank', 'noopener'); };
+    document.getElementById('gScam').onclick = () => { if (q()) window.open('https://www.google.com/search?q=' + encodeURIComponent(q() + ' scam OR phishing'), '_blank', 'noopener'); };
+    document.getElementById('gVt').onclick = () => { if (q()) window.open('https://www.virustotal.com/gui/search/' + encodeURIComponent(q()), '_blank', 'noopener'); };
+    document.getElementById('phGo').onclick = () => {
+      const v = document.getElementById('phIn').value.trim(); if (!v) return;
+      let sc = 0, r = [];
+      if (/javascript:|data:/i.test(v)) { sc += 80; r.push('বিপজ্জনক প্রোটোকল'); }
+      if (/http:\/\//i.test(v)) { sc += 20; r.push('HTTP সংযোগ'); }
+      if (/(bkash|nagad|otp|pin|verify|free|bonus)/i.test(v)) { sc += 35; r.push('সন্দেহজনক শব্দ'); }
+      const o = document.getElementById('phOut'); o.style.display = 'block';
+      o.innerHTML = `<b>স্কোর: ${Math.min(100, sc)}/100</b><br>${esc(r.join(', ') || 'স্পষ্ট ঝুঁকি নেই')}`;
+    };
+    document.getElementById('phClr').onclick = () => { document.getElementById('phIn').value = ''; document.getElementById('phOut').style.display = 'none'; };
+    document.getElementById('lgGo').onclick = () => {
+      const lines = document.getElementById('lgIn').value.split('\n').filter(Boolean);
+      const hits = lines.filter(l => /(failed password|union\s+select|<script|\.\.\/|\/etc\/passwd)/i.test(l));
+      const o = document.getElementById('lgOut'); o.style.display = 'block';
+      o.textContent = `মোট লাইন: ${lines.length} | হুমকি: ${hits.length}`;
+    };
+    document.getElementById('cdGo').onclick = () => {
+      const c = document.getElementById('cdIn').value;
+      const rules = [
+        ['Hardcoded Secret', /(api[_-]?key|secret|password)\s*[:=]\s*['"`]/i],
+        ['SQLi Risk', /(SELECT|INSERT|UPDATE|DELETE).*(\+|\$\{)/i],
+        ['XSS / eval', /(innerHTML|eval\(|document\.write)/i]
+      ];
+      const f = rules.filter(x => x[1].test(c)).map(x => x[0]);
+      const o = document.getElementById('cdOut'); o.style.display = 'block';
+      o.textContent = f.length ? 'পাওয়া গেছে: ' + f.join(', ') : 'কোনো দুর্বলতা পাওয়া যায়নি।';
+    };
+  </script>
+</body>
+</html>
